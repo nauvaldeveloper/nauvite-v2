@@ -78,6 +78,10 @@ export const editorPayloadSchema = z.object({
   coverImage: mediaPath.optional(),
   music: mediaPath.optional(),
   youtubeUrl: webUrl(300),
+  /** Halaman terima kasih: tampil otomatis sehari setelah acara terakhir, kecuali dimatikan. */
+  thanksOff: z.boolean().default(false),
+  thanksMessage: optional(600),
+  thanksPhoto: mediaPath.optional(),
   /** Isian khusus template yang sedang dipakai (divalidasi terhadap manifest). */
   templateOptions: z.record(z.string(), z.unknown()).default({}),
 });

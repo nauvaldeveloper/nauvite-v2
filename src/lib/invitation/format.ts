@@ -11,11 +11,14 @@ const TZ = "Asia/Jakarta";
  */
 export function mediaUrl(src: string | undefined | null): string | undefined {
   if (!src) return undefined;
-  if (/^https?:\/\//.test(src) || src.startsWith("/")) return src;
-  return `${SUPABASE_URL}/storage/v1/object/public/invitation-media/${src
+  // Titik fokus (#f=x-y) ikut di ujung alamat; dibaca src/app/focus.css.
+  const hash = src.match(/#f=\d+-\d+$/)?.[0] ?? "";
+  const path = hash ? src.slice(0, -hash.length) : src;
+  if (/^https?:\/\//.test(path) || path.startsWith("/")) return path + hash;
+  return `${SUPABASE_URL}/storage/v1/object/public/invitation-media/${path
     .split("/")
     .map(encodeURIComponent)
-    .join("/")}`;
+    .join("/")}${hash}`;
 }
 
 /** "2027-02-14" + "08:00" -> Date di zona WIB. */
@@ -160,4 +163,24 @@ export function formatDayDate(date: Date): string {
     year: "numeric",
     timeZone: TZ,
   }).format(date);
+}
+
+/**
+ * Hari acara terakhir (tanggal paling akhir di daftar acara, atau weddingDate).
+ * Dipakai halaman terima kasih. null kalau tanggal tidak bisa dibaca.
+ */
+export function lastEventDate(content: InvitationContent): Date | null {
+  const dates = content.events.map((e) => toDate(e.date)).filter((d): d is Date => d !== null);
+  if (dates.length === 0) {
+    const w = toDate(content.weddingDate);
+    if (w) dates.push(w);
+  }
+  if (dates.length === 0) return null;
+  return new Date(Math.max(...dates.map((d) => d.getTime())));
+}
+
+/** true mulai pukul 00.00 WIB sehari setelah acara terakhir. */
+export function isAfterWedding(content: InvitationContent, now: Date): boolean {
+  const last = lastEventDate(content); // pukul 00.00 WIB di hari acara terakhir
+  return last !== null && now.getTime() >= last.getTime() + 24 * 3600_000;
 }

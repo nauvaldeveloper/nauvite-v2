@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { mediaUrl } from "@/lib/invitation/format";
 import { ACCEPT, uploadInvitationFile, type UploadKind } from "@/lib/invitation/upload";
+import { getFocus } from "@/lib/invitation/focus";
+import { FocusPicker } from "./focus-picker";
 
 /** Kotak unggah satu file (foto/video/lagu) dengan pratinjau dan tombol hapus. */
 export function MediaInput({
@@ -14,6 +16,7 @@ export function MediaInput({
   label = "Unggah foto",
   aspect = "aspect-[4/5]",
   className = "",
+  focus = false,
 }: {
   invitationId: string;
   value?: string | null;
@@ -24,10 +27,13 @@ export function MediaInput({
   label?: string;
   aspect?: string;
   className?: string;
+  /** Tampilkan tombol "Atur fokus" untuk foto (lihat focus-picker.tsx). */
+  focus?: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [picking, setPicking] = useState(false);
   const allowed = kinds ?? [kind];
   const url = mediaUrl(value);
   const isVideo = !!value && /\.(mp4|webm)$/i.test(value);
@@ -106,6 +112,16 @@ export function MediaInput({
           </button>
         ) : null}
       </div>
+      {focus && url && !isVideo && !busy ? (
+        <button
+          type="button"
+          onClick={() => setPicking(true)}
+          className="justify-self-start text-[13px] font-semibold text-brass underline decoration-brass/40 underline-offset-4 hover:text-ink"
+        >
+          {getFocus(value) ? "Ubah titik fokus" : "Atur titik fokus"}
+        </button>
+      ) : null}
+      {picking && value ? <FocusPicker value={value} onSave={(next) => onChange(next, "image")} onClose={() => setPicking(false)} /> : null}
       {error ? <p className="text-[13px] text-red-700">{error}</p> : null}
       <input
         ref={input}

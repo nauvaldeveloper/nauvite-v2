@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { mediaUrl } from "@/lib/invitation/format";
 import { ACCEPT, uploadInvitationFile } from "@/lib/invitation/upload";
+import { getFocus } from "@/lib/invitation/focus";
+import { FocusPicker } from "./focus-picker";
 
 /** Galeri: unggah banyak foto sekaligus, geser urutan, hapus. */
 export function GalleryInput({
@@ -19,6 +21,7 @@ export function GalleryInput({
   const input = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [picking, setPicking] = useState<number | null>(null);
 
   async function pick(files: FileList | null) {
     if (!files?.length) return;
@@ -60,6 +63,19 @@ export function GalleryInput({
                   &rarr;
                 </button>
               </span>
+              <span className="flex gap-1">
+              <button
+                type="button"
+                onClick={() => setPicking(i)}
+                aria-label="Atur titik fokus"
+                title="Atur titik fokus"
+                className={`grid size-7 place-items-center rounded-full shadow ${getFocus(src) ? "bg-brass text-white" : "bg-white/90 text-ink"}`}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="7" />
+                  <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+                </svg>
+              </button>
               <button
                 type="button"
                 onClick={() => onChange(value.filter((_, k) => k !== i))}
@@ -68,6 +84,7 @@ export function GalleryInput({
               >
                 &times;
               </button>
+              </span>
             </div>
           </div>
         ))}
@@ -83,9 +100,16 @@ export function GalleryInput({
         ) : null}
       </div>
       <p className="text-[13px] text-muted">
-        {value.length} dari {max} foto. Bisa pilih banyak foto sekaligus. Foto otomatis dikecilkan supaya undangan cepat dibuka.
+        {value.length} dari {max} foto. Bisa pilih banyak foto sekaligus. Foto otomatis dikecilkan supaya undangan cepat dibuka. Tombol bulat di tiap foto untuk mengatur titik fokus.
       </p>
       {error ? <p className="text-sm text-red-700">{error}</p> : null}
+      {picking !== null && value[picking] ? (
+        <FocusPicker
+          value={value[picking]}
+          onSave={(next) => onChange(value.map((v, k) => (k === picking ? next : v)))}
+          onClose={() => setPicking(null)}
+        />
+      ) : null}
       <input ref={input} type="file" hidden multiple accept={ACCEPT.image} onChange={(e) => pick(e.target.files)} />
     </div>
   );

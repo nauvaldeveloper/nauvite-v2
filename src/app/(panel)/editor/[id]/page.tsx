@@ -75,6 +75,9 @@ async function Content({ params }: PageProps<"/editor/[id]">) {
     coverImage: c.coverImage,
     music: c.music,
     youtubeUrl: c.youtubeUrl,
+    thanksOff: c.thanksOff ?? false,
+    thanksMessage: c.thanksMessage,
+    thanksPhoto: c.thanksPhoto,
     templateOptions: (allOptions[manifest.id] as Record<string, unknown>) ?? {},
   };
 

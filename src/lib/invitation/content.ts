@@ -162,6 +162,10 @@ export const invitationContentSchema = z
     ogImage: optStr,
     weddingDate: optStr,
     countdownDate: optStr,
+    /** Halaman terima kasih setelah acara (lihat thank-you.tsx). */
+    thanksOff: z.boolean().optional().catch(undefined),
+    thanksMessage: optStr,
+    thanksPhoto: optStr,
   })
   .catch({
     couple: { groom: EMPTY_PERSON, bride: EMPTY_PERSON },
@@ -177,6 +181,9 @@ export const invitationContentSchema = z
     ogImage: undefined,
     weddingDate: undefined,
     countdownDate: undefined,
+    thanksOff: undefined,
+    thanksMessage: undefined,
+    thanksPhoto: undefined,
   });
 
 export type InvitationContent = z.output<typeof invitationContentSchema>;

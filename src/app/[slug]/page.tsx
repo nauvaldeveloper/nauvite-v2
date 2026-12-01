@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { SampleBar } from "@/components/invitation/sample-bar";
-import { cleanGuestName, coupleTitle, formatLongDate, mainEventDate, mediaUrl } from "@/lib/invitation/format";
+import { ThankYou } from "@/components/invitation/thank-you";
+import { cleanGuestName, coupleTitle, formatLongDate, isAfterWedding, mainEventDate, mediaUrl } from "@/lib/invitation/format";
+import { stripFocus } from "@/lib/invitation/focus";
 import { getPublicInvitation } from "@/lib/invitation/public";
 import { getManifest } from "@/templates/registry";
 import { RenderTemplate } from "@/templates/renderers";
@@ -24,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
     : "Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami.";
   // Tema tanpa foto yang belum punya gambar: dibuat otomatis dari nama dan tanggal.
   const withPhoto = getManifest(invitation.templateId)?.withPhoto ?? true;
-  const image = mediaUrl(content.ogImage || content.coverImage) ?? (withPhoto ? undefined : `/og/${slug}`);
+  const image = mediaUrl(stripFocus(content.ogImage || content.coverImage)) ?? (withPhoto ? undefined : `/og/${slug}`);
 
   return {
     title,
@@ -53,11 +56,22 @@ async function Invitation({ params, searchParams }: PageProps<"/[slug]">) {
   const invitation = await getPublicInvitation(slug);
   if (!invitation) notFound();
 
-  const { to } = await searchParams;
+  const { to, undangan, terimakasih } = await searchParams;
+  const guestName = cleanGuestName(to);
+
+  // Mulai sehari setelah acara terakhir, tamu melihat halaman terima kasih.
+  // Undangan aslinya tetap bisa dibuka lewat ?undangan=1; ?terimakasih=1 untuk
+  // melihat halaman ini sebelum waktunya (tombol pratinjau di editor).
+  await connection();
+  const auto = !invitation.trial && !invitation.content.thanksOff && isAfterWedding(invitation.content, new Date());
+  if (terimakasih || (auto && !undangan)) {
+    return <ThankYou invitation={invitation} guestName={guestName} />;
+  }
+
   return (
     <>
       {invitation.trial ? <SampleBar text="Contoh, undangan ini belum terbit" href="/daftar" action="Buat juga" /> : null}
-      <RenderTemplate invitation={invitation} guestName={cleanGuestName(to)} />
+      <RenderTemplate invitation={invitation} guestName={guestName} />
     </>
   );
 }

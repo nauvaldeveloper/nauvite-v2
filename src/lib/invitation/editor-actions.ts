@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { cleanTemplateOptions, mergeTemplateOptions } from "@/templates/options";
 import { getManifest } from "@/templates/registry";
 import { editorPayloadSchema } from "./editor-schema";
+import { stripFocus } from "./focus";
 import { DEFAULT_MUSIC } from "./music";
 import { invitationTag } from "./public";
 
@@ -51,8 +52,12 @@ export async function saveInvitationContent(invitationId: string, payload: unkno
   const d = parsed.data;
 
   // File hanya boleh dari folder undangan ini, file bawaan situs, atau file yang memang sudah ada sebelumnya.
-  const known = collectStrings(inv.content);
-  const okPath = (p?: string) => !p || p.startsWith(`${invitationId}/`) || p.startsWith("/") || known.has(p);
+  // Titik fokus (#f=x-y) tidak dihitung saat mencocokkan file.
+  const known = new Set([...collectStrings(inv.content)].map((s) => stripFocus(s)));
+  const okPath = (raw?: string) => {
+    const p = stripFocus(raw);
+    return !p || p.startsWith(`${invitationId}/`) || p.startsWith("/") || known.has(p);
+  };
   const paths = [
     d.couple.groom.image,
     d.couple.bride.image,
@@ -60,6 +65,7 @@ export async function saveInvitationContent(invitationId: string, payload: unkno
     d.music === DEFAULT_MUSIC ? undefined : d.music,
     ...d.gallery,
     ...d.stories.map((s) => s.image),
+    d.thanksPhoto,
   ];
   if (!paths.every(okPath)) return { status: "error", message: "Ada file yang bukan milik undangan ini." };
 
@@ -99,6 +105,9 @@ export async function saveInvitationContent(invitationId: string, payload: unkno
     coverImage: d.coverImage,
     music: d.music,
     youtubeUrl: d.youtubeUrl,
+    thanksOff: d.thanksOff || undefined,
+    thanksMessage: d.thanksMessage,
+    thanksPhoto: d.thanksPhoto,
     weddingDate: firstEvent?.date ?? old.weddingDate,
     // Hitung mundur mengikuti acara pertama.
     countdownDate: firstEvent ? `${firstEvent.date} ${firstEvent.startTime || "08:00"}:00` : old.countdownDate,

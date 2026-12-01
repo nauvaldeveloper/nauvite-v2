@@ -18,6 +18,7 @@ const SECTIONS = [
   { id: "cerita", label: "Cerita" },
   { id: "galeri", label: "Galeri" },
   { id: "amplop", label: "Amplop digital" },
+  { id: "terima-kasih", label: "Setelah acara" },
   { id: "tema", label: "Pengaturan tema" },
 ];
 
@@ -155,6 +156,7 @@ export function InvitationEditor({
               }
             >
               <MediaInput
+                focus={withPhoto}
                 invitationId={invitationId}
                 value={data.coverImage}
                 onChange={(p) => update({ coverImage: p })}
@@ -186,7 +188,7 @@ export function InvitationEditor({
             render={(st, set) => (
               <div className={withPhoto ? "grid gap-4 sm:grid-cols-[140px_1fr]" : "grid gap-4"}>
                 {withPhoto ? (
-                  <MediaInput invitationId={invitationId} value={st.image} onChange={(p) => set({ ...st, image: p })} aspect="aspect-[4/3]" label="Foto" />
+                  <MediaInput focus invitationId={invitationId} value={st.image} onChange={(p) => set({ ...st, image: p })} aspect="aspect-[4/3]" label="Foto" />
                 ) : null}
                 <div className="grid gap-4">
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -233,6 +235,44 @@ export function InvitationEditor({
               </div>
             )}
           />
+        </Section>
+
+        <Section
+          id="terima-kasih"
+          title="Setelah acara"
+          hint="Sehari setelah acara terakhir, link undangan otomatis berubah jadi halaman terima kasih berisi pesan kalian dan semua ucapan tamu. Undangan aslinya tetap bisa dibuka dari halaman itu."
+        >
+          <div className={withPhoto ? "grid items-start gap-6 sm:grid-cols-[200px_1fr]" : "grid gap-5"}>
+            {withPhoto ? (
+              <Field label="Foto" hint="Opsional. Kalau kosong, memakai foto sampul.">
+                <MediaInput focus invitationId={invitationId} value={data.thanksPhoto} onChange={(p) => update({ thanksPhoto: p })} label="Foto terima kasih" />
+              </Field>
+            ) : null}
+            <div className="grid content-start gap-5">
+              <Field label="Halaman terima kasih">
+                <Select value={data.thanksOff ? "off" : "on"} onChange={(e) => update({ thanksOff: e.target.value === "off" })}>
+                  <option value="on">Tampil otomatis sehari setelah acara</option>
+                  <option value="off">Tidak dipakai, undangan tetap seperti biasa</option>
+                </Select>
+              </Field>
+              <Field label="Pesan terima kasih" hint="Opsional. Kalau kosong, memakai pesan bawaan.">
+                <Textarea
+                  rows={4}
+                  value={data.thanksMessage ?? ""}
+                  onChange={(e) => update({ thanksMessage: e.target.value })}
+                  placeholder="Terima kasih atas doa, kehadiran, dan ucapan yang Bapak/Ibu/Saudara/i berikan di hari pernikahan kami..."
+                />
+              </Field>
+              <a
+                href={`/${slug}?terimakasih=1`}
+                target="_blank"
+                rel="noreferrer"
+                className="justify-self-start text-[13px] font-semibold text-brass underline underline-offset-4 hover:text-ink"
+              >
+                Lihat halaman terima kasih
+              </a>
+            </div>
+          </div>
         </Section>
 
         <Section id="tema" title={`Pengaturan tema ${manifest.name}`} hint="Pengaturan khusus tema ini. Kalau dikosongkan, tema memakai pilihan bawaannya.">
@@ -316,7 +356,7 @@ function PersonForm({
       </p>
       <div className={withPhoto ? "grid grid-cols-[110px_1fr] gap-4" : "grid gap-4"}>
         {withPhoto ? (
-          <MediaInput invitationId={invitationId} value={value.image} onChange={(p) => set({ image: p })} label="Foto" />
+          <MediaInput focus invitationId={invitationId} value={value.image} onChange={(p) => set({ image: p })} label="Foto" />
         ) : null}
         <div className="grid content-start gap-4">
           <Field label="Nama panggilan">

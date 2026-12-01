@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./focus.css";
 
 export const metadata: Metadata = {
   // Dipakai untuk membuat alamat lengkap gambar preview (OG). Isi di .env / Vercel.
