@@ -30,9 +30,9 @@ import s from "./template.module.css";
 
 /** Tema Sampul Majalah: sampul edisi spesial dan halaman dalam ala majalah mode. */
 
-const display = Playfair_Display({ subsets: ["latin"], weight: ["700", "900"], style: ["normal", "italic"], variable: "--sm-display" });
-const body = Archivo({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--sm-body" });
-const narrow = Archivo_Narrow({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--sm-narrow" });
+const display = Playfair_Display({ preload: false, subsets: ["latin"], weight: ["700", "900"], style: ["normal", "italic"], variable: "--sm-display" });
+const body = Archivo({ preload: false, subsets: ["latin"], weight: ["400", "500", "600"], variable: "--sm-body" });
+const narrow = Archivo_Narrow({ preload: false, subsets: ["latin"], weight: ["500", "600", "700"], variable: "--sm-narrow" });
 
 const PALETTE: Record<string, string> = { merah: s.merah, monokrom: s.monokrom, "merah-muda": s.merahMuda };
 

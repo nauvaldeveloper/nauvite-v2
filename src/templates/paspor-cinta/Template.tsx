@@ -30,9 +30,9 @@ import s from "./template.module.css";
 
 /** Tema Paspor Cinta: paspor kulit, halaman data, stempel imigrasi, dan boarding pass. */
 
-const serif = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--pc-serif" });
-const sans = Work_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--pc-sans" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--pc-mono" });
+const serif = Young_Serif({ preload: false, subsets: ["latin"], weight: "400", variable: "--pc-serif" });
+const sans = Work_Sans({ preload: false, subsets: ["latin"], weight: ["400", "500", "600"], variable: "--pc-sans" });
+const mono = IBM_Plex_Mono({ preload: false, subsets: ["latin"], weight: ["400", "500", "600"], variable: "--pc-mono" });
 
 const PALETTE: Record<string, string> = { biru: s.biru, merah: s.merah, hijau: s.hijau };
 const TILT = [-3, 2.5, -1.5, 3, -2];

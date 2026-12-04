@@ -29,8 +29,8 @@ import s from "./template.module.css";
 
 /** Tema Lengkung Boho: warna tanah, foto berbingkai lengkung, matahari, dan pelangi boho. */
 
-const serif = Cormorant({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--lb-serif" });
-const sans = Jost({ subsets: ["latin"], weight: ["400", "500"], variable: "--lb-sans" });
+const serif = Cormorant({ preload: false, subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--lb-serif" });
+const sans = Jost({ preload: false, subsets: ["latin"], weight: ["400", "500"], variable: "--lb-sans" });
 
 const PALETTE: Record<string, string> = { terakota: s.terakota, zaitun: s.zaitun, mawar: s.mawar };
 const SHAPES = [s.shapeArch, s.shapeCircle, s.shapeSoft];

@@ -33,8 +33,8 @@ import s from "./template.module.css";
 
 /** Tema Piringan Hitam: undangan tanpa foto bergaya album 70-an. */
 
-const head = Shrikhand({ subsets: ["latin"], weight: "400", variable: "--ph-head" });
-const body = Figtree({ subsets: ["latin"], variable: "--ph-body" });
+const head = Shrikhand({ preload: false, subsets: ["latin"], weight: "400", variable: "--ph-head" });
+const body = Figtree({ preload: false, subsets: ["latin"], variable: "--ph-body" });
 
 const PALETTE: Record<string, string> = { senja: s.senja, laguna: s.laguna, anggrek: s.anggrek };
 

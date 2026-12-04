@@ -1,11 +1,17 @@
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { display, jakarta } from "@/app/fonts";
 import { formatLongDate, lastEventDate, mediaUrl } from "@/lib/invitation/format";
 import { getPublicWishes, type PublicInvitation } from "@/lib/invitation/public";
 import { resolveOptions } from "@/templates/options";
 import { getManifest } from "@/templates/registry";
 import s from "./thank-you.module.css";
+
+// Huruf identitas Nauvite, dideklarasikan di sini dengan preload: false. Kalau memakai
+// @/app/fonts, kedua font ikut dimuat duluan di SETIAP undangan (halaman ini diimpor
+// oleh /[slug]), padahal hanya dipakai setelah acara selesai.
+const display = Fraunces({ preload: false, subsets: ["latin"], style: ["normal", "italic"], variable: "--font-fraunces" });
+const jakarta = Plus_Jakarta_Sans({ preload: false, subsets: ["latin"], variable: "--font-panel" });
 
 export const DEFAULT_THANKS =
   "Terima kasih atas doa, kehadiran, dan ucapan yang Bapak/Ibu/Saudara/i berikan di hari pernikahan kami. Semua itu akan selalu kami ingat, dan semoga kebaikan kalian kembali berlipat ganda.";

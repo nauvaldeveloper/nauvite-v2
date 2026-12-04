@@ -32,9 +32,9 @@ import s from "./template.module.css";
 
 /** Tema Herbarium: undangan tanpa foto berbentuk buku bunga kering. */
 
-const head = IM_Fell_English({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--hb-head" });
-const body = Alegreya({ subsets: ["latin"], weight: ["400", "500", "700"], style: ["normal", "italic"], variable: "--hb-body" });
-const hand = Delicious_Handrawn({ subsets: ["latin"], weight: "400", variable: "--hb-hand" });
+const head = IM_Fell_English({ preload: false, subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--hb-head" });
+const body = Alegreya({ preload: false, subsets: ["latin"], weight: ["400", "500", "700"], style: ["normal", "italic"], variable: "--hb-body" });
+const hand = Delicious_Handrawn({ preload: false, subsets: ["latin"], weight: "400", variable: "--hb-hand" });
 
 const PALETTE: Record<string, string> = { lumut: s.lumut, bata: s.bata, nila: s.nila };
 

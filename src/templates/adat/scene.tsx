@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { preload } from "react-dom";
 import { useOpening } from "@/components/invitation/opening";
 import { IconEnvelope } from "@/components/invitation/icons";
 import type { IllustratedLabels } from "../illustrated/theme";
@@ -39,6 +40,10 @@ export function DoorCover({
   guestName: string | null;
   animate: boolean;
 }) {
+  // Pintu adalah yang pertama dilihat tamu: unduh paling dulu, sebelum lapisan
+  // pemandangan di belakangnya (dipasang sebagai <link rel="preload"> saat render server).
+  preload(sa.doorLeft, { as: "image", fetchPriority: "high" });
+  preload(sa.doorRight, { as: "image", fetchPriority: "high" });
   const { opened, open } = useOpening();
   const [gone, setGone] = useState(false);
 

@@ -31,9 +31,10 @@ import s from "./template.module.css";
  * seperti di Nauvite v1.
  */
 
-const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--sg-script" });
-const display = Cinzel({ subsets: ["latin"], weight: ["500", "600"], variable: "--sg-display" });
+const script = Great_Vibes({ preload: false, subsets: ["latin"], weight: "400", variable: "--sg-script" });
+const display = Cinzel({ preload: false, subsets: ["latin"], weight: ["500", "600"], variable: "--sg-display" });
 const body = Crimson_Pro({
+  preload: false,
   subsets: ["latin"],
   weight: ["400", "500"],
   style: ["normal", "italic"],

@@ -35,14 +35,15 @@ import s from "./template.module.css";
  * Foto yang mungkin sudah diunggah klien sengaja tidak ditampilkan di tema ini.
  */
 
-const script = Petit_Formal_Script({ subsets: ["latin"], weight: "400", variable: "--sc-script" });
+const script = Petit_Formal_Script({ preload: false, subsets: ["latin"], weight: "400", variable: "--sc-script" });
 const body = EB_Garamond({
+  preload: false,
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--sc-body",
 });
-const hand = La_Belle_Aurore({ subsets: ["latin"], weight: "400", variable: "--sc-hand" });
+const hand = La_Belle_Aurore({ preload: false, subsets: ["latin"], weight: "400", variable: "--sc-hand" });
 
 const PALETTE: Record<string, string> = { anggur: s.anggur, laut: s.laut, zaitun: s.zaitun };
 

@@ -28,12 +28,13 @@ import { Cover, MusicButton } from "./parts";
 import s from "./template.module.css";
 
 const serif = Cormorant_Garamond({
+  preload: false,
   subsets: ["latin"],
   weight: ["500", "600"],
   style: ["normal", "italic"],
   variable: "--se-serif",
 });
-const sans = DM_Sans({ subsets: ["latin"], variable: "--se-sans" });
+const sans = DM_Sans({ preload: false, subsets: ["latin"], variable: "--se-sans" });
 
 // Lapisan warna dibuat lebih tipis karena sudah dibantu bayangan gelap di atas dan bawah (.bgShade).
 const OVERLAY = { tipis: 0.2, sedang: 0.34, pekat: 0.55 } as const;

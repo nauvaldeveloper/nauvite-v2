@@ -30,9 +30,9 @@ import s from "./template.module.css";
 
 /** Tema Album Polaroid: album foto kenangan dengan polaroid, selotip, dan catatan tulisan tangan. */
 
-const hand = Kalam({ subsets: ["latin"], weight: ["400", "700"], variable: "--ap-hand" });
-const body = Karla({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--ap-body" });
-const typed = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--ap-typed" });
+const hand = Kalam({ preload: false, subsets: ["latin"], weight: ["400", "700"], variable: "--ap-hand" });
+const body = Karla({ preload: false, subsets: ["latin"], weight: ["400", "500", "600"], variable: "--ap-body" });
+const typed = Courier_Prime({ preload: false, subsets: ["latin"], weight: ["400", "700"], variable: "--ap-typed" });
 
 const PALETTE: Record<string, string> = { krem: s.krem, kraft: s.kraft, hitam: s.hitam };
 

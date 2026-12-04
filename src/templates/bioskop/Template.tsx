@@ -31,8 +31,8 @@ import s from "./template.module.css";
 /** Tema Bioskop: pemutaran perdana dengan tirai, poster, roll film, dan kredit penutup. */
 
 const title_ = DM_Serif_Display({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--bs-title" });
-const poster = Oswald({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--bs-poster" });
-const body = Figtree({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--bs-body" });
+const poster = Oswald({ preload: false, subsets: ["latin"], weight: ["400", "500", "600"], variable: "--bs-poster" });
+const body = Figtree({ preload: false, subsets: ["latin"], weight: ["400", "500", "600"], variable: "--bs-body" });
 
 const PALETTE: Record<string, string> = { beludru: s.beludru, malam: s.malam, sepia: s.sepia };
 

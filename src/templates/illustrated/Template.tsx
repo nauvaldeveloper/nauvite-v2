@@ -33,15 +33,15 @@ import s from "./template.module.css";
  * palet, dan label datang dari `theme` (lihat theme.ts dan src/templates/sage-garden).
  */
 
-const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--il-script" });
-const serif = Cormorant_Garamond({
+const script = Pinyon_Script({ preload: false, subsets: ["latin"], weight: "400", variable: "--il-script" });
+const serif = Cormorant_Garamond({ preload: false,
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--il-serif",
 });
-const sans = Mulish({ subsets: ["latin"], variable: "--il-sans" });
-const arabic = Amiri({ subsets: ["arabic"], weight: "400", variable: "--il-arabic" });
+const sans = Mulish({ preload: false, subsets: ["latin"], variable: "--il-sans" });
+const arabic = Amiri({ preload: false, subsets: ["arabic"], weight: "400", variable: "--il-arabic" });
 
 /** Penundaan animasi untuk efek muncul bergiliran. */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;

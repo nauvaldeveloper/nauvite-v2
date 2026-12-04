@@ -34,10 +34,10 @@ import s from "./template.module.css";
 
 /** Tema Koran Pagi: undangan tanpa foto berbentuk koran. */
 
-const gothic = Grenze_Gotisch({ subsets: ["latin"], weight: "600", variable: "--kp-mast" });
-const head = Frank_Ruhl_Libre({ subsets: ["latin"], weight: ["500", "800"], variable: "--kp-head" });
+const gothic = Grenze_Gotisch({ preload: false, subsets: ["latin"], weight: "600", variable: "--kp-mast" });
+const head = Frank_Ruhl_Libre({ preload: false, subsets: ["latin"], weight: ["500", "800"], variable: "--kp-head" });
 const body = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], style: ["normal", "italic"], variable: "--kp-body" });
-const label = Archivo_Narrow({ subsets: ["latin"], weight: ["500", "700"], variable: "--kp-label" });
+const label = Archivo_Narrow({ preload: false, subsets: ["latin"], weight: ["500", "700"], variable: "--kp-label" });
 
 const PALETTE: Record<string, string> = { klasik: s.klasik, salem: s.salem, melati: s.melati };
 

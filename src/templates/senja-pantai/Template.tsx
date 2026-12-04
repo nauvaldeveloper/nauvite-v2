@@ -29,8 +29,8 @@ import s from "./template.module.css";
 
 /** Tema Senja Pantai: langit senja, matahari di garis laut, dan ombak yang bergerak pelan. */
 
-const serif = DM_Serif_Display({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--sp-serif" });
-const sans = Figtree({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--sp-sans" });
+const serif = DM_Serif_Display({ preload: false, subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--sp-serif" });
+const sans = Figtree({ preload: false, subsets: ["latin"], weight: ["400", "500", "600"], variable: "--sp-sans" });
 
 const PALETTE: Record<string, string> = { jingga: s.jingga, lembayung: s.lembayung, toska: s.toska };
 

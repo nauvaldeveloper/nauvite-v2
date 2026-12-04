@@ -29,8 +29,8 @@ import s from "./template.module.css";
 
 /** Tema Galeri Seni: dinding pameran, lukisan berbingkai emas, lampu sorot, dan plakat museum. */
 
-const serif = Libre_Caslon_Text({ subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--gs-serif" });
-const sans = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--gs-sans" });
+const serif = Libre_Caslon_Text({ preload: false, subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--gs-serif" });
+const sans = Manrope({ preload: false, subsets: ["latin"], weight: ["400", "500", "600"], variable: "--gs-sans" });
 
 const PALETTE: Record<string, string> = { putih: s.putih, zamrud: s.zamrud, anggur: s.anggur };
 const FRAMES = [s.frameGold, s.frameBlack, s.frameWood];

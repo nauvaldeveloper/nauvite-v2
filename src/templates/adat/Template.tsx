@@ -47,15 +47,16 @@ import s from "./adat.module.css";
  * Aset, palet, label, dan aksara datang dari `theme` (lihat theme.ts dan src/templates/sundanese-elegance).
  */
 
-const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--il-script" });
+const script = Pinyon_Script({ preload: false, subsets: ["latin"], weight: "400", variable: "--il-script" });
 const serif = Cormorant_Garamond({
+  preload: false,
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--il-serif",
 });
-const sans = Mulish({ subsets: ["latin"], variable: "--il-sans" });
-const arabic = Amiri({ subsets: ["arabic"], weight: "400", variable: "--il-arabic" });
+const sans = Mulish({ preload: false, subsets: ["latin"], variable: "--il-sans" });
+const arabic = Amiri({ preload: false, subsets: ["arabic"], weight: "400", variable: "--il-arabic" });
 // Aksara daerah; dimuat hanya saat glyph-nya dipakai.
 const aksara = Noto_Sans_Sundanese({ subsets: ["sundanese"], weight: "400", variable: "--il-aksara", preload: false });
 
@@ -156,7 +157,7 @@ export default function Adat({
           <section className={`${s.section} ${s.hero}`}>
             <div className={s.paper} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={`${s.stain} ${s.drift}`} src={a.stain} alt="" />
+            <img className={`${s.stain} ${s.drift}`} src={a.stain} alt="" loading="lazy" />
 
             <div className={s.inner}>
               <Reveal className={s.rv}>
@@ -240,7 +241,7 @@ export default function Adat({
           <section className={s.section}>
             <div className={s.paper} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={`${s.stain} ${s.stainRight} ${s.drift}`} src={a.stain} alt="" />
+            <img className={`${s.stain} ${s.stainRight} ${s.drift}`} src={a.stain} alt="" loading="lazy" />
             <div className={s.inner}>
               <Reveal className={s.rv}>
                 <Heading orn={orn} script={aks("couple")}>{L.couple}</Heading>
@@ -267,7 +268,7 @@ export default function Adat({
                     return (
                       <Reveal key={i} className={`${s.card} ${s.eventCard} ${i % 2 ? s.rvRight : s.rvLeft}`} style={d(i * 120)}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img className={s.cardCluster} src={a.clusterA} alt="" />
+                        <img className={s.cardCluster} src={a.clusterA} alt="" loading="lazy" />
                         <h3 className={s.eventTitle}>{event.title}</h3>
                         <div className={s.eventRule} />
                         {date ? <p className={s.eventDate}>{date}</p> : null}
@@ -302,7 +303,7 @@ export default function Adat({
                   {content.stories.map((story, i) => (
                     <Reveal as="li" key={i} className={`${s.story} ${s.rv}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className={s.storyLeaf} src={a.petal2} alt="" />
+                      <img className={s.storyLeaf} src={a.petal2} alt="" loading="lazy" />
                       {story.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img className={s.storyImage} src={mediaUrl(story.image)} alt="" loading="lazy" />
@@ -363,7 +364,7 @@ export default function Adat({
                           {logo ? (
                             <span className={s.bankChip}>
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={logo} alt={gift.bank} />
+                              <img src={logo} alt={gift.bank} loading="lazy" />
                             </span>
                           ) : (
                             <p className={s.bankName}>{gift.bank}</p>
@@ -418,19 +419,19 @@ export default function Adat({
           <section className={`${s.section} ${s.closing}`}>
             <div className={s.paper} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={`${s.stain} ${s.drift}`} src={a.stain} alt="" />
+            <img className={`${s.stain} ${s.drift}`} src={a.stain} alt="" loading="lazy" />
             <Reveal className={`${s.closingFigure} ${s.closingFigureLeft} ${s.rvLeft}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={sa.figureLeft} alt="" />
+              <img src={sa.figureLeft} alt="" loading="lazy" />
             </Reveal>
             <Reveal className={`${s.closingFigure} ${s.closingFigureRight} ${s.rvRight}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={sa.figureRight} alt="" />
+              <img src={sa.figureRight} alt="" loading="lazy" />
             </Reveal>
             <div className={s.inner}>
               <Reveal className={s.rvBloom}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={s.closingCrown} src={orn.crown} alt="" />
+                <img className={s.closingCrown} src={orn.crown} alt="" loading="lazy" />
               </Reveal>
               <Reveal className={s.rv} style={d(150)}>
                 <p className={s.body}>
@@ -520,7 +521,7 @@ function Garland({ a }: { a: Assets }) {
   return (
     <Reveal className={`${s.garland} ${s.rvWide}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={a.divider} alt="" />
+      <img src={a.divider} alt="" loading="lazy" />
     </Reveal>
   );
 }
@@ -583,7 +584,7 @@ function Heading({
       ) : null}
       <h2 className={s.heading}>{children}</h2>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.headingDivider} src={orn.divider} alt="" />
+      <img className={s.headingDivider} src={orn.divider} alt="" loading="lazy" />
     </div>
   );
 }
@@ -607,22 +608,22 @@ function HouseFrame({ orn, a, src, small }: { orn: OrnamentAssets; a: Assets; sr
   return (
     <div className={`${s.house} ${small ? s.houseSmall : ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.houseRoof} src={orn.roof} alt="" />
+      <img className={s.houseRoof} src={orn.roof} alt="" loading="lazy" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={`${s.houseGarland} ${s.houseGarlandLeft}`} src={orn.garland} alt="" />
+      <img className={`${s.houseGarland} ${s.houseGarlandLeft}`} src={orn.garland} alt="" loading="lazy" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={`${s.houseGarland} ${s.houseGarlandRight}`} src={orn.garland} alt="" />
+      <img className={`${s.houseGarland} ${s.houseGarlandRight}`} src={orn.garland} alt="" loading="lazy" />
       <div className={s.houseBody}>
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt="" />
+          <img src={src} alt="" loading="lazy" />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className={s.houseEmpty} src={a.clusterA} alt="" />
+          <img className={s.houseEmpty} src={a.clusterA} alt="" loading="lazy" />
         )}
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.houseCluster} src={a.clusterB} alt="" />
+      <img className={s.houseCluster} src={a.clusterB} alt="" loading="lazy" />
     </div>
   );
 }

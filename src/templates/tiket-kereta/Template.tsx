@@ -32,9 +32,9 @@ import s from "./template.module.css";
 
 /** Tema Tiket Kereta: undangan tanpa foto dari karcis, papan keberangkatan, dan rute perjalanan. */
 
-const head = Besley({ subsets: ["latin"], weight: ["500", "700"], variable: "--tk-head" });
-const body = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--tk-body" });
-const cond = Barlow_Condensed({ subsets: ["latin"], weight: ["600"], variable: "--tk-cond" });
+const head = Besley({ preload: false, subsets: ["latin"], weight: ["500", "700"], variable: "--tk-head" });
+const body = Barlow({ preload: false, subsets: ["latin"], weight: ["400", "500", "600"], variable: "--tk-body" });
+const cond = Barlow_Condensed({ preload: false, subsets: ["latin"], weight: ["600"], variable: "--tk-cond" });
 
 const PALETTE: Record<string, string> = { jingga: s.jingga, biru: s.biru, jambu: s.jambu };
 
