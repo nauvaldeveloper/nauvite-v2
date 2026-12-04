@@ -92,7 +92,7 @@ async function Content({ params }: PageProps<"/editor/[id]">) {
       </Link>
       <PageHeader eyebrow={`Tema ${manifest.name}`} title={`Ubah undangan ${names}`} />
       <div className="pb-24">
-        <InvitationEditor invitationId={inv.id} slug={inv.slug} manifest={manifest} initial={initial} />
+        <InvitationEditor invitationId={inv.id} slug={inv.slug} manifest={manifest} initial={initial} aiFill={user.role === "admin"} />
       </div>
     </PanelShell>
   );

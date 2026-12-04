@@ -6,6 +6,7 @@ import { PhonePreview } from "@/components/panel/phone-preview";
 import { saveInvitationContent, type SaveState } from "@/lib/invitation/editor-actions";
 import type { EditorEvent, EditorGift, EditorPayload, EditorPerson, EditorStory } from "@/lib/invitation/editor-schema";
 import type { TemplateManifest } from "@/templates/manifest";
+import { AiFillButton } from "./ai-fill-button";
 import { GalleryInput } from "./gallery-input";
 import { MediaInput } from "./media-input";
 import { MusicInput } from "./music-input";
@@ -31,11 +32,14 @@ export function InvitationEditor({
   slug,
   manifest,
   initial,
+  aiFill = false,
 }: {
   invitationId: string;
   slug: string;
   manifest: TemplateManifest;
   initial: EditorPayload;
+  /** Tombol "Isi dari chat klien" (khusus admin). */
+  aiFill?: boolean;
 }) {
   const [data, setData] = useState<EditorPayload>(initial);
   const [dirty, setDirty] = useState(false);
@@ -88,6 +92,15 @@ export function InvitationEditor({
       </nav>
 
       <div className="grid min-w-0 content-start gap-5">
+        {aiFill ? (
+          <AiFillButton
+            data={data}
+            onApply={(next) => {
+              setData(next);
+              setDirty(true);
+            }}
+          />
+        ) : null}
         <Section id="mempelai" title="Mempelai" hint={
             withPhoto
               ? "Nama, orang tua, foto, dan akun media sosial."

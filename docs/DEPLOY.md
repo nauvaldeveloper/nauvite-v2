@@ -122,6 +122,22 @@ Website butuh 4 nilai ini. Di laptop disimpan di file `.env.local` (tidak ikut t
 
 Untuk lokal, nilainya didapat dari perintah `npx supabase status -o env` (pakai `API_URL`, `ANON_KEY`, `SERVICE_ROLE_KEY`). Untuk cloud, dari dashboard Supabase: **Project Settings > API**.
 
+### Kunci AI (opsional, fitur "Isi dari chat klien")
+Tombol **Isi dari chat klien** di editor sudah bisa dipakai tanpa kunci ini, lewat Project Claude (lihat `docs/ISI-DARI-CHAT.md`). Kunci ini hanya perlu kalau ingin menempel chat mentah langsung tanpa lewat Project Claude:
+
+| Nama | Isi | Rahasia? |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Kunci API dari Claude Console | **Ya.** Sama seperti service role key. |
+
+Cara mendapatkannya:
+1. Buka **platform.claude.com**, daftar atau masuk (akun Console ini terpisah dari akun claude.ai).
+2. Isi saldo di **Billing** (bisa mulai dari nominal kecil). Biaya baca satu chat klien kira-kira beberapa ratus rupiah.
+3. Buka **API Keys**, klik **Create Key**, beri nama mis. `nauvite-v2`, lalu salin kuncinya (hanya ditampilkan sekali).
+4. Lokal: tambahkan baris `ANTHROPIC_API_KEY=...` di `.env.local`, lalu jalankan ulang `npm run dev`.
+5. Rilis: Vercel **Settings > Environment Variables**, tambahkan `ANTHROPIC_API_KEY`, lalu **Redeploy**.
+
+Tanpa kunci ini website tetap jalan normal.
+
 ## Database
 Struktur database ada di `supabase/migrations/`. File `supabase/seed.sql` berisi data contoh dan **hanya untuk lokal**, jangan dijalankan di cloud.
 ### Menambah migration baru setelah rilis
