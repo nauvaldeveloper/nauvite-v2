@@ -227,6 +227,15 @@
   height: 178px;
 }
 
+/* Foto mempelai di perangko (opsional) */
+.stampPhoto {
+  display: block;
+  width: 100%;
+  height: 178px;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
 .stampSmall .stampArt {
   height: 100%;
 }

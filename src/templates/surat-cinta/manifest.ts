@@ -37,6 +37,22 @@ export default defineManifest({
       default: null,
     },
     {
+      key: "groomPhoto",
+      type: "media",
+      label: "Foto mempelai pria (opsional)",
+      help: "Tampil di perangko bagian Mempelai, menggantikan gambar bunga. Pakai foto setengah badan.",
+      accept: ["image"],
+      default: null,
+    },
+    {
+      key: "bridePhoto",
+      type: "media",
+      label: "Foto mempelai wanita (opsional)",
+      help: "Tampil di perangko bagian Mempelai, menggantikan gambar bunga. Pakai foto setengah badan.",
+      accept: ["image"],
+      default: null,
+    },
+    {
       key: "greeting",
       type: "select",
       label: "Salam pembuka",

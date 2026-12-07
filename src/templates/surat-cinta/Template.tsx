@@ -32,9 +32,9 @@ import s from "./template.module.css";
 
 /**
  * Tema Surat Cinta: undangan tanpa foto berbentuk surat pos.
- * Foto yang mungkin sudah diunggah klien sengaja tidak ditampilkan di tema ini,
- * kecuali satu foto berdua dari isian `photo` (layanan tambahan), yang tampil
- * sebagai foto cetak terselip menggantikan monogram di halaman pertama.
+ * Foto di data undangan sengaja tidak ditampilkan. Versi berfoto memakai isian
+ * tema sendiri (layanan tambahan): `photo` tampil sebagai foto cetak terselip
+ * menggantikan monogram, `groomPhoto`/`bridePhoto` mengisi perangko mempelai.
  */
 
 const script = Petit_Formal_Script({ preload: false, subsets: ["latin"], weight: "400", variable: "--sc-script" });
@@ -190,8 +190,8 @@ export default function SuratCinta({ invitation, guestName }: TemplateProps) {
 
           <section id="mempelai" className={s.section}>
             <h2 className={s.heading}>Mempelai</h2>
-            <Person person={groom} role="Putra" kind="kamboja" letter={gi} year={p?.year} />
-            <Person person={bride} role="Putri" kind="melati" letter={bi} year={p?.year} flip />
+            <Person person={groom} photo={o.groomPhoto?.src} role="Putra" kind="kamboja" letter={gi} year={p?.year} />
+            <Person person={bride} photo={o.bridePhoto?.src} role="Putri" kind="melati" letter={bi} year={p?.year} flip />
           </section>
 
           {content.stories.length > 0 ? (
@@ -354,6 +354,7 @@ export default function SuratCinta({ invitation, guestName }: TemplateProps) {
 
 function Person({
   person,
+  photo,
   role,
   kind,
   letter,
@@ -361,6 +362,7 @@ function Person({
   flip = false,
 }: {
   person: InvitationPerson;
+  photo?: string;
   role: "Putra" | "Putri";
   kind: "melati" | "kamboja";
   letter: string;
@@ -372,7 +374,11 @@ function Person({
     <Reveal className={`${s.person} ${s.reveal}`} data-flip={flip}>
       <div className={s.personStamp}>
         <div className={`${s.stamp} ${s.stampBig}`}>
-          <StampFlower kind={kind} />
+          {photo ? (
+            <img className={s.stampPhoto} src={mediaUrl(photo)} alt={person.fullname || person.name} loading="lazy" />
+          ) : (
+            <StampFlower kind={kind} />
+          )}
           <p className={s.stampCaption} aria-hidden="true">
             <b>{letter}</b>
             <span>{year}</span>
