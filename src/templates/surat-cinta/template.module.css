@@ -721,6 +721,39 @@
   color: var(--c-muted);
 }
 
+/* Foto berdua (opsional): foto cetak berbingkai putih, sedikit miring, ditempel selotip kertas */
+.print {
+  position: relative;
+  width: min(250px, 66vw);
+  margin: 0 auto 26px;
+  padding: 10px 10px 34px;
+  background: #fff;
+  rotate: -2.5deg;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 14px 30px -12px rgb(0 0 0 / 0.35);
+}
+
+.print img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  translate: -50% 0;
+  rotate: 4deg;
+  background: color-mix(in srgb, var(--c-env-2) 78%, transparent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
 .hero .names {
   margin: 8px 0 14px;
   color: var(--c-main);

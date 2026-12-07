@@ -29,6 +29,14 @@ export default defineManifest({
       default: "anggur",
     },
     {
+      key: "photo",
+      type: "media",
+      label: "Foto berdua (opsional)",
+      help: "Satu foto yang tampil seperti foto cetak terselip di surat, tepat setelah amplop dibuka. Kosongkan kalau undangan tanpa foto.",
+      accept: ["image"],
+      default: null,
+    },
+    {
       key: "greeting",
       type: "select",
       label: "Salam pembuka",

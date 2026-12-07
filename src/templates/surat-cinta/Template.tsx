@@ -32,7 +32,9 @@ import s from "./template.module.css";
 
 /**
  * Tema Surat Cinta: undangan tanpa foto berbentuk surat pos.
- * Foto yang mungkin sudah diunggah klien sengaja tidak ditampilkan di tema ini.
+ * Foto yang mungkin sudah diunggah klien sengaja tidak ditampilkan di tema ini,
+ * kecuali satu foto berdua dari isian `photo` (layanan tambahan), yang tampil
+ * sebagai foto cetak terselip menggantikan monogram di halaman pertama.
  */
 
 const script = Petit_Formal_Script({ preload: false, subsets: ["latin"], weight: "400", variable: "--sc-script" });
@@ -141,7 +143,14 @@ export default function SuratCinta({ invitation, guestName }: TemplateProps) {
           <section id="awal" className={s.hero}>
             <div className={s.heroMark}>{mark("cap-surat")}</div>
             <Reveal className={s.heroInner}>
-              <Crest left={gi} right={bi} />
+              {o.photo ? (
+                <figure className={s.print}>
+                  <span className={s.tape} aria-hidden="true" />
+                  <img src={mediaUrl(o.photo.src)} alt={title} fetchPriority="high" />
+                </figure>
+              ) : (
+                <Crest left={gi} right={bi} />
+              )}
               <p className={s.lead}>Kami akan menikah</p>
               <h2 className={s.names}>
                 <span>{groomName}</span>
