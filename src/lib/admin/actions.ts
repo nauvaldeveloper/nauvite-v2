@@ -12,7 +12,7 @@ import { SITE_SETTINGS_TAG } from "@/lib/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
-import { isTemplateId } from "@/templates/registry";
+import { getManifest, isTemplateId } from "@/templates/registry";
 
 /**
  * Aksi panel admin. Setiap aksi memanggil requireAdmin() lebih dulu, karena
@@ -58,6 +58,7 @@ export type CreateInvitationState = {
 const createSchema = z.object({
   slug: slugSchema,
   templateId: z.string().refine(isTemplateId, "Pilih tema"),
+  palette: z.string().trim().max(40).optional(),
   groomName: z.string().trim().max(40).optional(),
   brideName: z.string().trim().max(40).optional(),
   weddingDate: z
@@ -85,6 +86,7 @@ export async function createInvitation(
   const parsed = createSchema.safeParse({
     slug: formData.get("slug") ?? "",
     templateId: formData.get("templateId") ?? "",
+    palette: formData.get("palette") || undefined,
     groomName: formData.get("groomName") ?? undefined,
     brideName: formData.get("brideName") ?? undefined,
     weddingDate: formData.get("weddingDate") ?? undefined,
@@ -122,6 +124,11 @@ export async function createInvitation(
   };
   if (d.weddingDate) content.weddingDate = d.weddingDate;
 
+  // Warna tema yang dipilih di form, hanya kalau memang salah satu pilihan tema itu.
+  const paletteField = getManifest(d.templateId)?.fields.find((f) => f.key === "palette");
+  const palette =
+    paletteField?.type === "select" && d.palette && paletteField.options.some((o) => o.value === d.palette) ? d.palette : null;
+
   const { data: inv, error } = await supabase
     .from("invitations")
     .insert({
@@ -132,6 +139,7 @@ export async function createInvitation(
       status: d.activeDays > 0 ? "active" : "draft",
       active_until: d.activeDays > 0 ? addDays(new Date(), d.activeDays).toISOString() : null,
       content: content as { [key: string]: Json },
+      template_options: (palette ? { [d.templateId]: { palette } } : {}) as { [key: string]: Json },
     })
     .select("id")
     .single();

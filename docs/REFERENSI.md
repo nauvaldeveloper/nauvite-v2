@@ -120,3 +120,22 @@ Demo: https://digitalundangan.com/preview/d2-marmer-rose (tanpa foto, Rp25.000)
 
 - Yang disukai pemilik: setelah dibuka, halaman bergulir sendiri; bilah bawah berisi Daftar Isi, RSVP, Mulai/Stop, dan kecepatan.
 - Versi Nauvite: berhenti saat layar disentuh atau form diisi, berhenti di RSVP, dan klien bisa mematikannya.
+
+---
+
+## Kumpulan referensi tema (29 Nov 2026)
+Dikirim pemilik saat merasa tema Nauvite belum percaya diri dibanding pesaing.
+
+- kamarcetak.ajakan.id: https://kamarcetak.ajakan.id/ , demo https://kamarcetak.ajakan.id/theme/preview/melayu-heritage dan https://kamarcetak.ajakan.id/theme/preview/serene-bloom
+- dioendang.id: https://template.dioendang.id/ , demo tm03-barela dan tm06-azura
+- zeinvitation.com: https://zeinvitation.com/templates , demo puti-marandang
+
+**Yang disukai pemilik (dari screenshot)**
+- Sampul berupa satu ilustrasi besar yang dilukis penuh: rumah adat Melayu di antara bunga, gapura dan rumah gadang, kebun bunga, bingkai mutiara, istana India, motif daun gelap. Teksnya sederhana: label kecil "The Wedding of", nama dengan huruf sambung, tanggal, nama tamu, tombol.
+- Satu motif kuat per tema yang langsung terbaca (suntiang Minang, ondel-ondel dan kembang kelapa Betawi, gunungan, pasangan kartun garis).
+- Tema berfoto yang sederhana: foto pasangan penuh layar dengan gradasi warna (merah marun, biru) dan nama di atas.
+- Katalog dengan pil kategori (Floral, Garden, Gold, Illustrated Couple, Line Art, adat) dan kartu berisi nama tema, satu kalimat suasana, dan tombol Preview.
+
+**Catatan untuk Nauvite**
+- Kekuatan mereka ada di aset ilustrasi, bukan kode. Jangan menyalin gambar atau komposisinya; buat ilustrasi sendiri (Canva AI per lapisan atau ilustrator) dengan motif dan nama sendiri.
+- Aset Envato Elements tidak boleh dipakai di template yang dijual berulang ke banyak klien (lisensi per proyek, larangan redistribusi dalam template).

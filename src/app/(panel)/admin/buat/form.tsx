@@ -23,7 +23,15 @@ export function CreateInvitationForm({
   templates,
   partners,
 }: {
-  templates: { id: string; name: string; category: string }[];
+  templates: {
+    id: string;
+    name: string;
+    category: string;
+    palettes: {
+      default: string;
+      options: { value: string; label: string; color: { background: string; accent: string; text: string } }[];
+    } | null;
+  }[];
   partners: { id: string; name: string }[];
 }) {
   const [state, action, pending] = useActionState<CreateInvitationState, FormData>(createInvitation, {});
@@ -34,6 +42,10 @@ export function CreateInvitationForm({
   const [createAccount, setCreateAccount] = useState(true);
   const [login, setLogin] = useState("");
   const [loginTouched, setLoginTouched] = useState(false);
+  const [templateId, setTemplateId] = useState("royal-gold");
+  const [palette, setPalette] = useState<string | null>(null);
+  const palettes = templates.find((t) => t.id === templateId)?.palettes ?? null;
+  const chosenPalette = palettes ? (palette && palettes.options.some((o) => o.value === palette) ? palette : palettes.default) : null;
 
   const autoSlug = slugTouched ? slug : toSlug([groom, bride].filter(Boolean).join(" "));
   const autoLogin = loginTouched ? login : autoSlug;
@@ -102,14 +114,51 @@ export function CreateInvitationForm({
             </Field>
           </div>
           <Field label="Tema" htmlFor="templateId" error={fe.templateId}>
-            <Select id="templateId" name="templateId" defaultValue="royal-gold">
+            <Select
+              id="templateId"
+              name="templateId"
+              value={templateId}
+              onChange={(e) => {
+                setTemplateId(e.target.value);
+                setPalette(null);
+              }}
+            >
               {templates.map((t) => (
                 <option key={t.id} value={t.id}>
-                  {t.name} ({t.category})
+                  {t.name} ({t.category}){t.palettes ? `, ${t.palettes.options.length} warna` : ""}
                 </option>
               ))}
             </Select>
           </Field>
+          {palettes ? (
+            <Field label="Warna tema" hint="Bisa diganti lagi nanti di editor, bagian Pengaturan tema.">
+              <input type="hidden" name="palette" value={chosenPalette ?? ""} />
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Warna tema">
+                {palettes.options.map((o) => {
+                  const on = o.value === chosenPalette;
+                  return (
+                    <button
+                      key={o.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => setPalette(o.value)}
+                      className={`inline-flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold transition-colors ${
+                        on ? "border-ink bg-ink text-[#f6f1e7]" : "border-line bg-white hover:border-ink/30"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="size-6 rounded-full ring-1 ring-black/10"
+                        style={{ background: `linear-gradient(135deg, ${o.color.background} 0 55%, ${o.color.accent} 55% 100%)` }}
+                      />
+                      {o.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </Field>
+          ) : null}
           <Field label="Tanggal acara utama" htmlFor="weddingDate" hint="Boleh dikosongkan, bisa diisi klien nanti.">
             <Input id="weddingDate" name="weddingDate" type="date" />
           </Field>
