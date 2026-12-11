@@ -29,6 +29,7 @@ import { Barcode, Guilloche, HEART, SeatMap, seatOf, ticketNo, Train } from "./a
 import manifest from "./manifest";
 import { Board, Cover, Platform, Route } from "./parts";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /** Tema Tiket Kereta: undangan tanpa foto dari karcis, papan keberangkatan, dan rute perjalanan. */
 
@@ -302,18 +303,7 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
             <p>Terima kasih sudah mengantar kami. Sampai jumpa di peron.</p>
             {o.greeting === "islami" ? <p>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
             <p className={s.footerNames}>{title}</p>
-            {invitation.partner?.name ? (
-              <p>
-                Dipersembahkan oleh{" "}
-                {invitation.partner.url ? (
-                  <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                    {invitation.partner.name}
-                  </a>
-                ) : (
-                  invitation.partner.name
-                )}
-              </p>
-            ) : null}
+            <PartnerCredit partner={invitation.partner} />
             <p>
               Dibuat dengan <Link href="/">Nauvite</Link>
             </p>

@@ -27,6 +27,7 @@ import type { TemplateProps } from "../types";
 import manifest from "./manifest";
 import { Cover, HeroStage } from "./parts";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /** Tema Sampul Majalah: sampul edisi spesial dan halaman dalam ala majalah mode. */
 
@@ -282,18 +283,7 @@ export default function SampulMajalah({ invitation, guestName }: TemplateProps) 
             {o.greeting === "islami" ? <p>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
             <p className={s.footerNames}>{names}</p>
             <div className={s.made}>
-              {invitation.partner?.name ? (
-                <p>
-                  Dipersembahkan oleh{" "}
-                  {invitation.partner.url ? (
-                    <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                      {invitation.partner.name}
-                    </a>
-                  ) : (
-                    invitation.partner.name
-                  )}
-                </p>
-              ) : null}
+              <PartnerCredit partner={invitation.partner} />
               <p>
                 Dibuat dengan <Link href="/">Nauvite</Link>
               </p>

@@ -414,3 +414,47 @@ export async function saveSettings(_prev: SimpleState, formData: FormData): Prom
   updateTag(SITE_SETTINGS_TAG);
   return { ok: "Pengaturan tersimpan. Landing page ikut diperbarui." };
 }
+
+/**
+ * Simpan atau hapus logo mitra. Gambar sudah dipotong bulat dan dikecilkan di browser
+ * (WebP persegi), jadi di sini cukup dicek jenis dan ukurannya. Nama file selalu baru
+ * supaya tamu tidak melihat logo lama dari cache; file lama dihapus.
+ */
+export async function setPartnerLogo(partnerId: string, formData: FormData): Promise<SimpleState> {
+  await requireAdmin();
+  if (!uuid.safeParse(partnerId).success) return { error: "Mitra tidak dikenal" };
+  const file = formData.get("logo");
+  if (file !== null && !(file instanceof File)) return { error: "File logo tidak valid" };
+  if (file && (file.type !== "image/webp" || file.size > 300_000)) return { error: "Logo harus WebP, maksimal 300 KB" };
+
+  const supabase = await createClient();
+  const { data: before } = await supabase
+    .from("profiles")
+    .select("business_logo")
+    .eq("id", partnerId)
+    .eq("role", "partner")
+    .maybeSingle();
+  if (!before) return { error: "Mitra tidak ditemukan" };
+
+  let path: string | null = null;
+  if (file) {
+    path = `mitra/${partnerId}/logo-${Date.now().toString(36)}.webp`;
+    const { error } = await supabase.storage
+      .from("invitation-media")
+      .upload(path, file, { contentType: "image/webp", cacheControl: "31536000" });
+    if (error) return { error: `Gagal mengunggah logo: ${error.message}` };
+  }
+
+  const { error } = await supabase.from("profiles").update({ business_logo: path }).eq("id", partnerId);
+  if (error) {
+    if (path) await supabase.storage.from("invitation-media").remove([path]);
+    return { error: friendlyDbError(error.message, error.code) };
+  }
+  if (before.business_logo) await supabase.storage.from("invitation-media").remove([before.business_logo]);
+
+  // Undangan klien mitra ini langsung memakai logo baru.
+  const { data: invs } = await supabase.from("invitations").select("slug").eq("partner_id", partnerId);
+  for (const inv of invs ?? []) updateTag(invitationTag(inv.slug));
+  refresh();
+  return { ok: path ? "Logo disimpan" : "Logo dihapus" };
+}

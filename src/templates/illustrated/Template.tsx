@@ -27,6 +27,7 @@ import type { TemplateProps } from "../types";
 import { Cover, MusicButton, PagePetals, type Assets } from "./parts";
 import { ASSET_FILES, DEFAULT_LABELS, assetUrl, type AssetKey, type IllustratedFields, type IllustratedTheme } from "./theme";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /**
  * Kerangka tema ilustrasi (Premium). Satu tampilan untuk banyak tema: aset,
@@ -425,18 +426,7 @@ export default function Illustrated({
           </section>
 
           <footer className={s.footer}>
-            {invitation.partner?.name ? (
-              <p>
-                Dipersembahkan oleh{" "}
-                {invitation.partner.url ? (
-                  <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                    {invitation.partner.name}
-                  </a>
-                ) : (
-                  invitation.partner.name
-                )}
-              </p>
-            ) : null}
+            <PartnerCredit partner={invitation.partner} />
             <p>
               Dibuat dengan <Link href="/">Nauvite</Link>
             </p>

@@ -99,14 +99,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "business_name": string | null,"business_url": string | null,"created_at": string,"full_name": string | null,"id": string,"role": string,"updated_at": string,"whatsapp": string | null
+                    "business_logo": string | null,"business_name": string | null,"business_url": string | null,"created_at": string,"full_name": string | null,"id": string,"role": string,"updated_at": string,"whatsapp": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_name"?: string | null,"business_url"?: string | null,"created_at"?: string,"full_name"?: string | null,"id": string,"role"?: string,"updated_at"?: string,"whatsapp"?: string | null
+                    "business_logo"?: string | null,"business_name"?: string | null,"business_url"?: string | null,"created_at"?: string,"full_name"?: string | null,"id": string,"role"?: string,"updated_at"?: string,"whatsapp"?: string | null
                   }
                   Update: {
-                    "business_name"?: string | null,"business_url"?: string | null,"created_at"?: string,"full_name"?: string | null,"id"?: string,"role"?: string,"updated_at"?: string,"whatsapp"?: string | null
+                    "business_logo"?: string | null,"business_name"?: string | null,"business_url"?: string | null,"created_at"?: string,"full_name"?: string | null,"id"?: string,"role"?: string,"updated_at"?: string,"whatsapp"?: string | null
                   }
                   Relationships: [
                     

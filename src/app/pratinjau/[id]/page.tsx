@@ -36,14 +36,16 @@ async function Preview({ params, searchParams }: PageProps<"/pratinjau/[id]">) {
     .maybeSingle();
   if (!data) notFound();
 
-  let partner: { name: string | null; url: string | null } | null = null;
+  let partner: { name: string | null; url: string | null; logo: string | null } | null = null;
   if (data.partner_id) {
     const { data: p } = await supabase
       .from("profiles")
-      .select("business_name, business_url")
+      .select("business_name, business_url, business_logo")
       .eq("id", data.partner_id)
       .maybeSingle();
-    partner = p ? { name: p.business_name, url: p.business_url } : { name: "Mitra", url: null };
+    partner = p
+      ? { name: p.business_name, url: p.business_url, logo: p.business_logo }
+      : { name: "Mitra", url: null, logo: null };
   }
 
   const { to } = await searchParams;

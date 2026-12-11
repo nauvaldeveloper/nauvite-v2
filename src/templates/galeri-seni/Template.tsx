@@ -26,6 +26,7 @@ import type { TemplateProps } from "../types";
 import manifest from "./manifest";
 import { Cover, HeroStage } from "./parts";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /** Tema Galeri Seni: dinding pameran, lukisan berbingkai emas, lampu sorot, dan plakat museum. */
 
@@ -276,18 +277,7 @@ export default function GaleriSeni({ invitation, guestName }: TemplateProps) {
               {groomName} <i>&amp;</i> {brideName}
             </p>
             <div className={s.made}>
-              {invitation.partner?.name ? (
-                <p>
-                  Dipersembahkan oleh{" "}
-                  {invitation.partner.url ? (
-                    <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                      {invitation.partner.name}
-                    </a>
-                  ) : (
-                    invitation.partner.name
-                  )}
-                </p>
-              ) : null}
+              <PartnerCredit partner={invitation.partner} />
               <p>
                 Dibuat dengan <Link href="/">Nauvite</Link>
               </p>

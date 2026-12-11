@@ -6,6 +6,7 @@ import { getPublicWishes, type PublicInvitation } from "@/lib/invitation/public"
 import { resolveOptions } from "@/templates/options";
 import { getManifest } from "@/templates/registry";
 import s from "./thank-you.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 // Huruf identitas Nauvite, dideklarasikan di sini dengan preload: false. Kalau memakai
 // @/app/fonts, kedua font ikut dimuat duluan di SETIAP undangan (halaman ini diimpor
@@ -113,18 +114,7 @@ export async function ThankYou({ invitation, guestName }: { invitation: PublicIn
       </main>
 
       <footer className={s.footer}>
-        {invitation.partner?.name ? (
-          <p>
-            Dipersembahkan oleh{" "}
-            {invitation.partner.url ? (
-              <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                {invitation.partner.name}
-              </a>
-            ) : (
-              invitation.partner.name
-            )}
-          </p>
-        ) : null}
+        <PartnerCredit partner={invitation.partner} />
         <p>
           Dibuat dengan <Link href="/">Nauvite</Link>
         </p>

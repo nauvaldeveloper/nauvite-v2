@@ -1,0 +1,41 @@
+.credit {
+  margin: 0;
+}
+
+.link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Logo bulat seperti foto profil. Kelas ganda supaya aturan gambar di CSS tema
+   (mis. ".root img") tidak menimpa ukurannya. */
+.credit .logo {
+  display: block;
+  box-sizing: border-box;
+  width: 72px;
+  height: 72px;
+  padding: 2px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.credit .logo .logoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+}

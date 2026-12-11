@@ -11,7 +11,7 @@ export type PublicInvitation = {
   templateId: string;
   content: InvitationContent;
   templateOptions: Record<string, unknown>;
-  partner: { name: string | null; url: string | null } | null;
+  partner: { name: string | null; url: string | null; logo: string | null } | null;
   /** Draf uji coba: bisa dilihat, tapi belum terbit. */
   trial?: boolean;
 };
@@ -43,7 +43,7 @@ export async function getPublicInvitation(slug: string): Promise<PublicInvitatio
   if (!data || typeof data !== "object" || Array.isArray(data)) return null;
 
   const row = data as Record<string, unknown>;
-  const partner = row.partner as { name?: string | null; url?: string | null } | null;
+  const partner = row.partner as { name?: string | null; url?: string | null; logo?: string | null } | null;
   return {
     id: String(row.id),
     slug: String(row.slug),
@@ -51,7 +51,9 @@ export async function getPublicInvitation(slug: string): Promise<PublicInvitatio
     content: withMusic(parseContent(row.content), String(row.template_id)),
     templateOptions: (row.template_options as Record<string, unknown>) ?? {},
     trial: row.trial === true,
-    partner: partner ? { name: partner.name ?? null, url: safeWebUrl(partner.url) ?? null } : null,
+    partner: partner
+      ? { name: partner.name ?? null, url: safeWebUrl(partner.url) ?? null, logo: partner.logo ?? null }
+      : null,
   };
 }
 

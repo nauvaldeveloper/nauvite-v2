@@ -29,6 +29,7 @@ import { Bouquet, speciesList, Twig } from "./art";
 import manifest from "./manifest";
 import { Cover } from "./parts";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /** Tema Herbarium: undangan tanpa foto berbentuk buku bunga kering. */
 
@@ -271,18 +272,7 @@ export default function Herbarium({ invitation, guestName }: TemplateProps) {
             <p>Terima kasih sudah menjadi bagian dari halaman ini.</p>
             {o.greeting === "islami" ? <p>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
             <p className={s.footerNames}>{title}</p>
-            {invitation.partner?.name ? (
-              <p>
-                Dipersembahkan oleh{" "}
-                {invitation.partner.url ? (
-                  <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                    {invitation.partner.name}
-                  </a>
-                ) : (
-                  invitation.partner.name
-                )}
-              </p>
-            ) : null}
+            <PartnerCredit partner={invitation.partner} />
             <p>
               Dibuat dengan <Link href="/">Nauvite</Link>
             </p>

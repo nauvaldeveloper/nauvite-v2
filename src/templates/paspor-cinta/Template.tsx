@@ -27,6 +27,7 @@ import type { TemplateProps } from "../types";
 import manifest from "./manifest";
 import { Cover, HeroStage, MapBackdrop, Plane } from "./parts";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /** Tema Paspor Cinta: paspor kulit, halaman data, stempel imigrasi, dan boarding pass. */
 
@@ -317,18 +318,7 @@ export default function PasporCinta({ invitation, guestName }: TemplateProps) {
               {groomName} <i>&amp;</i> {brideName}
             </p>
             <div className={s.made}>
-              {invitation.partner?.name ? (
-                <p>
-                  Dipersembahkan oleh{" "}
-                  {invitation.partner.url ? (
-                    <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                      {invitation.partner.name}
-                    </a>
-                  ) : (
-                    invitation.partner.name
-                  )}
-                </p>
-              ) : null}
+              <PartnerCredit partner={invitation.partner} />
               <p>
                 Dibuat dengan <Link href="/">Nauvite</Link>
               </p>

@@ -31,6 +31,7 @@ import { buildCrossword } from "./crossword";
 import manifest from "./manifest";
 import { Cover, Crossword } from "./parts";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /** Tema Koran Pagi: undangan tanpa foto berbentuk koran. */
 
@@ -309,18 +310,7 @@ export default function KoranPagi({ invitation, guestName }: TemplateProps) {
             <p>Terima kasih sudah membaca sampai halaman terakhir. Sampai bertemu di hari bahagia kami.</p>
             {o.greeting === "islami" ? <p>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
             <p className={s.footerNames}>{title}</p>
-            {invitation.partner?.name ? (
-              <p className={s.credit}>
-                Dipersembahkan oleh{" "}
-                {invitation.partner.url ? (
-                  <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                    {invitation.partner.name}
-                  </a>
-                ) : (
-                  invitation.partner.name
-                )}
-              </p>
-            ) : null}
+            <PartnerCredit partner={invitation.partner} className={s.credit} />
             <p className={s.credit}>
               Dicetak oleh <Link href="/">Nauvite</Link>
             </p>

@@ -24,6 +24,7 @@ import {
 import type { TemplateProps } from "../types";
 import { BottomNav, Cover, MusicButton, type NavItem } from "./parts";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /**
  * Tampilan tema Signature (Royal Gold, Floral Light, Midnight Dark).
@@ -308,18 +309,7 @@ export default function Signature({
             <p>Terima kasih atas doa restu Anda</p>
             <p className={s.scriptNames}>{title}</p>
             <div className={s.credit}>
-              {invitation.partner?.name ? (
-                <p>
-                  Dipersembahkan oleh{" "}
-                  {invitation.partner.url ? (
-                    <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                      {invitation.partner.name}
-                    </a>
-                  ) : (
-                    invitation.partner.name
-                  )}
-                </p>
-              ) : null}
+              <PartnerCredit partner={invitation.partner} />
               <p>
                 Dibuat dengan <Link href="/">Nauvite</Link>
               </p>

@@ -3,6 +3,7 @@ import { Card, CardTitle, PageHeader } from "@/components/ui";
 import { shortDate } from "@/components/panel/format";
 import { countByPartner, getAccounts, listPartners } from "@/lib/admin/data";
 import { PartnerForm, PartnerResetPassword } from "./form";
+import { PartnerLogo } from "./logo";
 
 export const metadata: Metadata = { title: "Mitra | Admin Nauvite" };
 // Selalu butuh data login, jadi tidak disiapkan lebih dulu (lihat layout admin).
@@ -10,7 +11,10 @@ export const instant = false;
 
 export default async function PartnersPage() {
   const partners = await listPartners();
-  const [accounts, counts] = await Promise.all([getAccounts(partners.map((p) => p.id)), countByPartner()]);
+  const [accounts, counts] = await Promise.all([
+    getAccounts(partners.map((p) => p.id)),
+    countByPartner(),
+  ]);
 
   return (
     <>
@@ -21,9 +25,11 @@ export default async function PartnersPage() {
       <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
         <div className="overflow-x-auto rounded-xl border border-black/10 bg-white">
           {partners.length === 0 ? (
-            <p className="px-6 py-12 text-center text-[#5b655f]">Belum ada mitra.</p>
+            <p className="px-6 py-12 text-center text-[#5b655f]">
+              Belum ada mitra.
+            </p>
           ) : (
-            <table className="w-full min-w-[560px] text-left text-sm">
+            <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="border-b border-black/10 text-[13px] text-[#5b655f]">
                 <tr>
                   <th className="px-4 py-3 font-medium">Nama usaha</th>
@@ -37,17 +43,26 @@ export default async function PartnersPage() {
                 {partners.map((p) => (
                   <tr key={p.id}>
                     <td className="px-4 py-3">
-                      <span className="font-medium">{p.business_name}</span>
-                      {p.business_url ? (
-                        <a
-                          href={p.business_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="block truncate text-[13px] text-[#5b655f] hover:underline"
-                        >
-                          {p.business_url.replace(/^https?:\/\//, "")}
-                        </a>
-                      ) : null}
+                      <div className="flex items-center gap-3">
+                        <PartnerLogo
+                          partnerId={p.id}
+                          logo={p.business_logo}
+                          name={p.business_name ?? "mitra"}
+                        />
+                        <div className="min-w-0">
+                          <span className="font-medium">{p.business_name}</span>
+                          {p.business_url ? (
+                            <a
+                              href={p.business_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="block truncate text-[13px] text-[#5b655f] hover:underline"
+                            >
+                              {p.business_url.replace(/^https?:\/\//, "")}
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
                     </td>
                     <td className="px-4 py-3">
                       <PartnerResetPassword

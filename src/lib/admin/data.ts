@@ -148,7 +148,7 @@ export async function listPartners() {
   const supabase = await createClient();
   const { data } = await supabase
     .from("profiles")
-    .select("id, full_name, whatsapp, business_name, business_url, created_at")
+    .select("id, full_name, whatsapp, business_name, business_url, business_logo, created_at")
     .eq("role", "partner")
     .order("business_name");
   return data ?? [];

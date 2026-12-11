@@ -29,6 +29,7 @@ import { Crest, EventScene, Foliage, Postmark, Seal, StampFlower } from "./art";
 import manifest from "./manifest";
 import { Cover } from "./parts";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /**
  * Tema Surat Cinta: undangan tanpa foto berbentuk surat pos.
@@ -316,18 +317,7 @@ export default function SuratCinta({ invitation, guestName }: TemplateProps) {
             {o.greeting === "islami" ? <p>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
             <p className={s.footerNames}>{title}</p>
             <div className={s.credit}>
-              {invitation.partner?.name ? (
-                <p>
-                  Dipersembahkan oleh{" "}
-                  {invitation.partner.url ? (
-                    <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                      {invitation.partner.name}
-                    </a>
-                  ) : (
-                    invitation.partner.name
-                  )}
-                </p>
-              ) : null}
+              <PartnerCredit partner={invitation.partner} />
               <p>
                 Dibuat dengan <Link href="/">Nauvite</Link>
               </p>

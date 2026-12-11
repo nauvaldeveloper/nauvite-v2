@@ -26,6 +26,7 @@ import type { TemplateProps } from "../types";
 import manifest from "./manifest";
 import { Birds, Cover, HeroStage, Sea } from "./parts";
 import s from "./template.module.css";
+import { PartnerCredit } from "@/components/invitation/partner-credit";
 
 /** Tema Senja Pantai: langit senja, matahari di garis laut, dan ombak yang bergerak pelan. */
 
@@ -270,18 +271,7 @@ export default function SenjaPantai({ invitation, guestName }: TemplateProps) {
             </div>
             <Sea className={s.footerSea} />
             <div className={s.made}>
-              {invitation.partner?.name ? (
-                <p>
-                  Dipersembahkan oleh{" "}
-                  {invitation.partner.url ? (
-                    <a href={invitation.partner.url} target="_blank" rel="noreferrer">
-                      {invitation.partner.name}
-                    </a>
-                  ) : (
-                    invitation.partner.name
-                  )}
-                </p>
-              ) : null}
+              <PartnerCredit partner={invitation.partner} />
               <p>
                 Dibuat dengan <Link href="/">Nauvite</Link>
               </p>
