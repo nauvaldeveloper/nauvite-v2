@@ -300,7 +300,7 @@ export default function Signature({
                 name: s.wishName,
                 message: s.wishMessage,
                 date: s.wishDate,
-                empty: s.sectionLead,
+                empty: s.wishEmpty,
               }}
             />
           </section>

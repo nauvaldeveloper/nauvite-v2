@@ -292,7 +292,7 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
             </div>
             <WishList
               slug={slug}
-              cls={{ list: s.wishes, item: s.wish, name: s.wishName, message: s.wishMessage, date: s.wishDate, empty: s.lead }}
+              cls={{ list: s.wishes, item: s.wish, name: s.wishName, message: s.wishMessage, date: s.wishDate, empty: s.wishEmpty }}
             />
           </section>
 

@@ -1406,3 +1406,11 @@
     opacity: 0;
   }
 }
+
+/* Teks saat belum ada ucapan: diberi jarak dari kartu form di atasnya */
+.wishEmpty {
+  margin-top: 24px !important;
+  margin-bottom: 0 !important;
+  text-align: center !important;
+  color: var(--soft);
+}
