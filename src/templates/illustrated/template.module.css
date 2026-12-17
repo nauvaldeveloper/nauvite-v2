@@ -551,8 +551,9 @@
   top: -38px;
   left: -34px;
   width: 124px;
-  /* Sudut putar bisa diatur per tema (vars di theme.ts) sesuai arah gambar buketnya */
+  /* Sudut putar dan geserannya bisa diatur per tema (vars di theme.ts) sesuai bentuk gambar buketnya */
   rotate: var(--cluster-top-rotate, -82deg);
+  translate: var(--cluster-top-translate, 0 0);
 }
 
 .frameClusterBottom {
