@@ -7,6 +7,11 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Kutipan undangan: baris baru yang diketik klien ikut tampil (blockquote hanya dipakai untuk kutipan) */
+blockquote {
+  white-space: pre-line;
+}
+
 /* Identitas Nauvite: hijau tua + emas logo (lihat docs/IDENTITAS.md) */
 @theme {
   --color-ink: #17261f;
