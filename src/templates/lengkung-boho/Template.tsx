@@ -49,6 +49,8 @@ export default function LengkungBoho({ invitation, guestName }: TemplateProps) {
   const groomName = groom.name || "Mempelai Pria";
   const brideName = bride.name || "Mempelai Wanita";
   const cover = mediaUrl(content.coverImage);
+  // Halaman pertama memakai foto lain dari galeri supaya tidak mengulang foto sampul.
+  const heroPhoto = content.gallery.map((g) => mediaUrl(g)).find((g) => g && g !== cover) ?? cover;
   const video = youtubeId(content.youtubeUrl);
 
   const items = [
@@ -68,6 +70,7 @@ export default function LengkungBoho({ invitation, guestName }: TemplateProps) {
           <h1 className={s.coverNames}>
             {groomName} <i>&amp;</i> {brideName}
           </h1>
+          {longDate ? <p className={s.coverDate}>{longDate}</p> : null}
           <p className={s.coverTo}>Kepada Yth.</p>
           <p className={s.coverGuest}>{guestName ?? "Bapak/Ibu/Saudara/i"}</p>
         </Cover>
@@ -82,9 +85,9 @@ export default function LengkungBoho({ invitation, guestName }: TemplateProps) {
                 <path d="M43 440V150a107 107 0 0 1 214 0V440" pathLength={1} style={{ stroke: "var(--c3)" }} />
               </svg>
               <div className={s.heroArch}>
-                {cover ? (
+                {heroPhoto ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={cover} alt={title} />
+                  <img src={heroPhoto} alt={title} />
                 ) : null}
               </div>
               <Branch className={s.heroBranchL} />
