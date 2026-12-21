@@ -188,8 +188,8 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
 
           <section id="mempelai" className={s.section}>
             <h2 className={s.heading}>Mempelai</h2>
-            <Person person={groom} role="Putra" next={brideName} nameLen={signLen} />
-            <Person person={bride} role="Putri" next="Pelaminan" nameLen={signLen} />
+            <Person person={groom} role="Putra" label="Mempelai Pria" nameLen={signLen} />
+            <Person person={bride} role="Putri" label="Mempelai Wanita" nameLen={signLen} />
           </section>
 
           {content.stories.length > 0 ? (
@@ -322,12 +322,13 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
 function Person({
   person,
   role,
-  next,
+  label,
   nameLen,
 }: {
   person: InvitationPerson;
   role: "Putra" | "Putri";
-  next: string;
+  /** Label kecil di atas nama, seperti keterangan di papan stasiun (bukan tautan). */
+  label: string;
   /** Panjang nama terpanjang dari kedua mempelai, supaya ukuran huruf kedua papan sama. */
   nameLen: number;
 }) {
@@ -337,13 +338,8 @@ function Person({
   return (
     <Reveal className={`${s.station} ${s.reveal}`}>
       <div className={s.sign}>
+        <p className={s.signLabel}>{label}</p>
         <h3 style={{ "--name-len": nameLen } as CSSProperties}>{name}</h3>
-        <p className={s.nextStop}>
-          {next}
-          <svg viewBox="0 0 34 14" aria-hidden="true">
-            <path d="M0 7H30M24 1L31 7L24 13" fill="none" stroke="currentColor" strokeWidth="2.4" />
-          </svg>
-        </p>
       </div>
       <div className={s.stationInfo}>
         {parents ? (

@@ -943,17 +943,14 @@
   overflow-wrap: anywhere;
 }
 
-.nextStop {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 9px;
-  margin-top: 6px !important;
+.signLabel {
+  margin: 0 0 8px !important;
+  font-family: var(--tk-cond), sans-serif;
+  font-size: 13px;
   font-weight: 600;
-}
-
-.nextStop svg {
-  width: 30px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .stationInfo {
