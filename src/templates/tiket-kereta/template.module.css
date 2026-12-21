@@ -936,7 +936,11 @@
 }
 
 .sign h3 {
-  font-size: clamp(36px, 10.5vw, 50px);
+  /* Nama lengkap: makin panjang makin kecil (paling kecil 26px), dibagi rata kalau dua baris */
+  font-size: max(26px, calc(clamp(36px, 10.5vw, 50px) * min(1, 11 / var(--name-len, 1))));
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .nextStop {
@@ -955,15 +959,6 @@
 .stationInfo {
   padding: 18px 8px 0;
   text-align: center;
-}
-
-.fullname {
-  font-family: var(--tk-head), serif;
-  font-weight: 700;
-  font-size: 22px;
-  line-height: 1.3;
-  color: var(--accent);
-  overflow-wrap: anywhere;
 }
 
 .stationInfo a {

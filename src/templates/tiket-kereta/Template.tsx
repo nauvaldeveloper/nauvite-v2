@@ -1,5 +1,6 @@
 import { Barlow, Barlow_Condensed, Besley } from "next/font/google";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { OpeningProvider } from "@/components/invitation/opening";
 import { Countdown } from "@/components/invitation/countdown";
 import { CopyButton } from "@/components/invitation/copy-button";
@@ -58,6 +59,8 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
   const dateText = main ? formatLongDate(main) : content.weddingDate;
   const groomName = groom.name || "Mempelai Pria";
   const brideName = bride.name || "Mempelai Wanita";
+  // Papan stasiun memuat nama lengkap; ukuran hurufnya mengikuti nama terpanjang dari keduanya
+  const signLen = Math.max((groom.fullname || groom.name || "").length, (bride.fullname || bride.name || "").length, 1);
   const pair = groomName + brideName;
   const video = youtubeId(content.youtubeUrl);
   const guest = guestName ?? "Tamu Undangan";
@@ -185,8 +188,8 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
 
           <section id="mempelai" className={s.section}>
             <h2 className={s.heading}>Mempelai</h2>
-            <Person person={groom} role="Putra" next={brideName} />
-            <Person person={bride} role="Putri" next="Pelaminan" />
+            <Person person={groom} role="Putra" next={brideName} nameLen={signLen} />
+            <Person person={bride} role="Putri" next="Pelaminan" nameLen={signLen} />
           </section>
 
           {content.stories.length > 0 ? (
@@ -316,13 +319,25 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
   );
 }
 
-function Person({ person, role, next }: { person: InvitationPerson; role: "Putra" | "Putri"; next: string }) {
+function Person({
+  person,
+  role,
+  next,
+  nameLen,
+}: {
+  person: InvitationPerson;
+  role: "Putra" | "Putri";
+  next: string;
+  /** Panjang nama terpanjang dari kedua mempelai, supaya ukuran huruf kedua papan sama. */
+  nameLen: number;
+}) {
   const parents = parentsText(person, role);
-  const name = person.name || person.fullname || role;
+  // Papan stasiun memuat nama lengkap saja (tidak diulang di bawah), ukurannya menyesuaikan panjang nama.
+  const name = person.fullname || person.name || role;
   return (
     <Reveal className={`${s.station} ${s.reveal}`}>
       <div className={s.sign}>
-        <h3>{name}</h3>
+        <h3 style={{ "--name-len": nameLen } as CSSProperties}>{name}</h3>
         <p className={s.nextStop}>
           {next}
           <svg viewBox="0 0 34 14" aria-hidden="true">
@@ -331,7 +346,6 @@ function Person({ person, role, next }: { person: InvitationPerson; role: "Putra
         </p>
       </div>
       <div className={s.stationInfo}>
-        <p className={s.fullname}>{person.fullname || person.name}</p>
         {parents ? (
           <p>
             {parents.prefix} {parents.names}
