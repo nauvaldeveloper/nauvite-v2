@@ -6,15 +6,13 @@ import { IconEnvelope } from "@/components/invitation/icons";
 import s from "./template.module.css";
 
 /**
- * Urutan buka di CSS: tirai terbuka (0,3 - 1,5 dtk), hitung mundur pita film 3-2-1
- * (1,2 - 2,7 dtk), lalu sampul memudar (2,7 - 3 dtk) dan poster menyala seperti proyektor.
+ * Urutan buka di CSS: tiket dan papan memudar, kamera masuk ke poster berlampu (0,1 - 1,2 dtk),
+ * hitung mundur pita film 3-2-1 (1,2 - 2,7 dtk), lalu sampul memudar (2,7 - 3 dtk) dan poster menyala seperti proyektor.
  */
 const OPEN_MS = 3050;
 
-const BULBS = 14;
-
-/** Sampul berupa panggung bioskop: lampu sorot, tirai, papan nama berlampu, dan tiket untuk tamu. */
-export function Cover({ children, guest }: { children: ReactNode; guest: ReactNode }) {
+/** Sampul berupa lorong bioskop: papan "Sedang tayang", poster berlampu bohlam berisi foto, karpet merah, dan tiket tamu. */
+export function Cover({ children, guest, photo }: { children: ReactNode; guest: ReactNode; photo?: string }) {
   const { opened, open } = useOpening();
   const [gone, setGone] = useState(false);
 
@@ -29,25 +27,22 @@ export function Cover({ children, guest }: { children: ReactNode; guest: ReactNo
 
   return (
     <section className={s.cover} data-opened={opened} aria-hidden={opened}>
-      <div className={`${s.curtain} ${s.curtainLeft}`} aria-hidden="true" />
-      <div className={`${s.curtain} ${s.curtainRight}`} aria-hidden="true" />
-      <span className={`${s.beam} ${s.beamLeft}`} aria-hidden="true" />
-      <span className={`${s.beam} ${s.beamRight}`} aria-hidden="true" />
-      <div className={s.valance} aria-hidden="true" />
-      <div className={s.stageFloor} aria-hidden="true" />
+      <span className={s.hallFloor} aria-hidden="true" />
+      <span className={s.carpet} aria-hidden="true" />
       <div className={s.coverStage}>
-        <div className={s.board}>
-          <span className={s.bulbs} aria-hidden="true">
-            {Array.from({ length: BULBS }, (_, i) => (
-              <i key={i} style={{ animationDelay: `${(i % 4) * 0.45}s` }} />
-            ))}
-          </span>
-          {children}
-          <span className={s.bulbs} aria-hidden="true">
-            {Array.from({ length: BULBS }, (_, i) => (
-              <i key={i} style={{ animationDelay: `${((i + 2) % 4) * 0.45}s` }} />
-            ))}
-          </span>
+        <p className={s.nowShowing}>Sedang tayang</p>
+        <div className={s.lightbox}>
+          <span className={s.lightBulbs} aria-hidden="true" />
+          <span className={s.lightBulbs} aria-hidden="true" />
+          <div className={s.lightInner}>
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={photo} alt="" fetchPriority="high" />
+            ) : (
+              <div className={s.lightBlank} />
+            )}
+            <div className={s.lightCaption}>{children}</div>
+          </div>
         </div>
         {guest}
         <button type="button" className={`${s.button} ${s.coverButton}`} onClick={open} disabled={opened}>
@@ -97,9 +92,9 @@ export function Laurel({ className }: { className?: string }) {
           ))}
         </g>
       ))}
-      <text x="60" y="29" textAnchor="middle">PILIHAN</text>
-      <text x="60" y="41.5" textAnchor="middle">KELUARGA</text>
-      <text x="60" y="54" textAnchor="middle" className={s.laurelYear}>
+      <text x="60" y="30" textAnchor="middle">PILIHAN</text>
+      <text x="60" y="40" textAnchor="middle">KELUARGA</text>
+      <text x="60" y="50" textAnchor="middle" className={s.laurelYear}>
         TERBAIK
       </text>
     </svg>

@@ -50,6 +50,8 @@ export default function Bioskop({ invitation, guestName }: TemplateProps) {
   const groomName = groom.name || "Mempelai Pria";
   const brideName = bride.name || "Mempelai Wanita";
   const cover = mediaUrl(content.coverImage);
+  // Poster halaman pertama memakai foto lain dari galeri supaya tidak mengulang foto sampul.
+  const heroPhoto = content.gallery.map((g) => mediaUrl(g)).find((g) => g && g !== cover) ?? cover;
   const video = youtubeId(content.youtubeUrl);
   const families = [parentsText(groom, "Putra")?.names, parentsText(bride, "Putri")?.names].filter(Boolean);
 
@@ -70,6 +72,7 @@ export default function Bioskop({ invitation, guestName }: TemplateProps) {
         data-grain={o.filmGrain}
       >
         <Cover
+          photo={cover}
           guest={
             <div className={s.ticket}>
               <div className={s.ticketMain}>
@@ -83,23 +86,18 @@ export default function Bioskop({ invitation, guestName }: TemplateProps) {
             </div>
           }
         >
-          <div className={s.marquee}>
-            <p className={s.marqueeKicker}>Pemutaran perdana</p>
-            <h1 className={s.marqueeNames}>
-              {groomName}
-              <span>&amp;</span>
-              {brideName}
-            </h1>
-            {shortDate ? <p className={s.marqueeDate}>{shortDate}</p> : null}
-          </div>
+          <h1 className={s.lbNames}>
+            {groomName} <i>&amp;</i> {brideName}
+          </h1>
+          {shortDate ? <p className={s.lbDate}>{shortDate}</p> : null}
         </Cover>
 
         <main className={s.main}>
           <PosterStage id="awal" className={s.poster}>
             <div className={s.posterFrame}>
-              {cover ? (
+              {heroPhoto ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className={s.posterImage} src={cover} alt={title} />
+                <img className={s.posterImage} src={heroPhoto} alt={title} />
               ) : (
                 <div className={s.posterBlank} aria-hidden="true" />
               )}
