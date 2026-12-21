@@ -19,7 +19,37 @@ Folder: `public/demo/signature/`
 
 | File | Sumber | Catatan |
 |---|---|---|
-| `mempelai-*.webp`, `story*.webp`, `gallery*.webp`, `og.jpg` | Foto demo Nauvite v1 (`config.js`, dulu di-host di i.ibb.co) | Milik Nauvite. Dikompres ke WebP, lebar maks 900px. |
+Sejak 21 Des 2026 foto lama (foto AI dari Nauvite v1) diganti foto asli dari Pexels (lisensi Pexels), satu pasangan berhijab, fotografer Mahmoud Elbakstani. Dipakai demo utama semua tema Basic. Dikompres ke WebP: galeri lebar maks 900px, mempelai 600x800, cerita 900x600.
+
+| File | Sumber |
+|---|---|
+| `gallery1.webp` | https://www.pexels.com/photo/31619509/ |
+| `gallery2.webp` (sampul), `og.jpg` | https://www.pexels.com/photo/31619520/ |
+| `gallery3.webp` | https://www.pexels.com/photo/31619512/ |
+| `gallery4.webp` | https://www.pexels.com/photo/31619516/ |
+| `gallery5.webp` | https://www.pexels.com/photo/31619530/ |
+| `gallery6.webp` | https://www.pexels.com/photo/31619536/ |
+| `mempelai-pria.webp` | https://www.pexels.com/photo/31619528/ |
+| `mempelai-wanita.webp` | https://www.pexels.com/photo/31619527/ |
+| `story1.webp` | https://www.pexels.com/photo/31619513/ |
+| `story2.webp` | https://www.pexels.com/photo/31619522/ |
+| `story3.webp` | https://www.pexels.com/photo/31619533/ |
+| `story4.webp` | https://www.pexels.com/photo/31619510/ |
+
+## Foto demo pasangan kedua (`public/demo/pasangan-2/`)
+Pexels (lisensi Pexels), satu pasangan tanpa hijab, fotografer casper somia. Nama file sama dengan `signature/`. Dipakai pilihan warna kedua tema Basic: `contoh-bioskop-sepia`, `contoh-album-polaroid-kraft`, `contoh-lengkung-boho-zaitun`, `contoh-senja-pantai-lembayung`, `contoh-galeri-seni-zamrud`, `contoh-paspor-cinta-merah`, `contoh-sampul-majalah-monokrom`, `contoh-midnight-dark`.
+
+| File | Sumber |
+|---|---|
+| `gallery1.webp`, `story3.webp`, `mempelai-pria.webp` (dipotong dari foto ini) | https://www.pexels.com/photo/26665088/ |
+| `gallery2.webp` (sampul), `story4.webp`, `og.jpg` | https://www.pexels.com/photo/26665086/ |
+| `gallery3.webp` | https://www.pexels.com/photo/26665087/ |
+| `gallery4.webp` | https://www.pexels.com/photo/26665089/ |
+| `gallery5.webp` | https://www.pexels.com/photo/26665096/ |
+| `gallery6.webp` | https://www.pexels.com/photo/26665097/ |
+| `mempelai-wanita.webp` | https://www.pexels.com/photo/26665085/ |
+| `story1.webp` | https://www.pexels.com/photo/26665098/ |
+| `story2.webp` | https://www.pexels.com/photo/26665099/ |
 
 ## Foto undangan demo Clean (`dimas-laras`)
 Folder: `public/demo/`. Semua dari Pexels (lisensi Pexels), dikompres ke WebP.
