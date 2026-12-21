@@ -593,6 +593,170 @@
   transform: translateY(0);
 }
 
+/* Sampul berfoto: foto mengisi langit, diberi warna senja; teks putih; tamu dan tombol di atas laut. */
+.coverPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: coverZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes coverZoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.cover[data-photo="true"] {
+  --horizon: 27%;
+  background: var(--sea-deep);
+}
+
+.cover[data-photo="true"] .coverSky {
+  bottom: calc(var(--horizon) - 46px);
+  overflow: hidden;
+  background: var(--sky3);
+}
+
+/* Warna senja di atas foto: gelap di atas untuk nama, hangat ke arah laut. */
+.cover[data-photo="true"] .coverSky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sea-deep) 72%, transparent) 0%,
+      color-mix(in srgb, var(--sea-deep) 30%, transparent) 26%,
+      transparent 46%,
+      color-mix(in srgb, var(--sky3) 38%, transparent) 76%,
+      color-mix(in srgb, var(--sun) 70%, transparent) 100%
+    );
+}
+
+.cover[data-photo="true"] .coverPhoto {
+  filter: saturate(0.9) sepia(0.18);
+}
+
+.cover[data-photo="true"] .coverSky::after {
+  z-index: 2;
+}
+
+.cover[data-photo="true"] .cloud {
+  display: none;
+}
+
+/* Matahari menjadi cahaya lembut di garis laut, bukan bulatan di depan foto. */
+.cover[data-photo="true"] .coverSun {
+  bottom: 46px;
+  z-index: 1;
+  width: min(120vw, 560px);
+  aspect-ratio: 2 / 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--sun-core) 85%, transparent),
+    color-mix(in srgb, var(--sun) 50%, transparent) 45%,
+    transparent 100%
+  );
+  box-shadow: none;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.cover[data-photo="true"] .coverSun::after {
+  display: none;
+}
+
+.cover[data-photo="true"] .bird {
+  stroke: #fff;
+  opacity: 0.75;
+}
+
+.cover[data-photo="true"] .coverBirds {
+  top: 2.5%;
+}
+
+.cover[data-photo="true"] .coverText {
+  bottom: max(5svh, 26px);
+  grid-template-rows: auto auto auto 1fr auto auto;
+  color: #fff;
+}
+
+.cover[data-photo="true"] .coverKicker {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.cover[data-photo="true"] .coverNames {
+  color: #fff;
+  text-shadow: 0 2px 26px rgb(0 0 0 / 0.35);
+}
+
+.cover[data-photo="true"] .coverNames i {
+  color: var(--sun);
+}
+
+.cover[data-photo="true"] .coverDate {
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.4);
+}
+
+.cover[data-photo="true"] .guestCard {
+  grid-row: 5;
+  align-self: end;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.cover[data-photo="true"] .coverTo {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.cover[data-photo="true"] .coverGuest {
+  font-size: 27px;
+  color: #fff;
+}
+
+.cover[data-photo="true"] .coverButton {
+  grid-row: 6;
+  justify-self: center;
+  align-self: end;
+  margin-top: 14px;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.45),
+    0 10px 26px rgb(0 0 0 / 0.3);
+}
+
+.cover[data-photo="true"] .glint {
+  display: none;
+}
+
+/* Layar lebar: foto sampul dibatasi selebar kolom HP di tengah, sisi kiri kanan tetap langit senja. */
+@media (min-aspect-ratio: 4 / 5) {
+  .cover[data-photo="true"] .coverPhoto {
+    left: 50%;
+    width: min(100%, calc(100svh * 0.62));
+    transform-origin: center;
+    translate: -50% 0;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  }
+}
+
 /* ---------- Halaman ---------- */
 .main {
   max-width: 540px;

@@ -36,8 +36,11 @@ export function Birds({ className }: { className?: string }) {
   );
 }
 
-/** Sampul: langit senja berawan, burung, matahari di garis laut beserta kilaunya, dan ombak. */
-export function Cover({ children, guest }: { children: ReactNode; guest: string }) {
+/**
+ * Sampul: langit senja, burung, matahari di garis laut beserta kilaunya, dan ombak.
+ * Kalau ada foto sampul, foto itu mengisi langit dengan warna senja dan matahari jadi cahaya hangat di garis laut.
+ */
+export function Cover({ children, guest, photo }: { children: ReactNode; guest: string; photo?: string }) {
   const { opened, open } = useOpening();
   const [gone, setGone] = useState(false);
 
@@ -51,8 +54,12 @@ export function Cover({ children, guest }: { children: ReactNode; guest: string 
   if (gone) return null;
 
   return (
-    <section className={s.cover} data-opened={opened} aria-hidden={opened}>
+    <section className={s.cover} data-opened={opened} data-photo={Boolean(photo)} aria-hidden={opened}>
       <div className={s.coverSky} aria-hidden="true">
+        {photo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={s.coverPhoto} src={photo} alt="" fetchPriority="high" />
+        ) : null}
         <span className={`${s.cloud} ${s.cloud1}`} />
         <span className={`${s.cloud} ${s.cloud2}`} />
         <span className={`${s.cloud} ${s.cloud3}`} />

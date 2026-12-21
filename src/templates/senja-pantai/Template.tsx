@@ -48,6 +48,8 @@ export default function SenjaPantai({ invitation, guestName }: TemplateProps) {
   const groomName = groom.name || "Mempelai Pria";
   const brideName = bride.name || "Mempelai Wanita";
   const cover = mediaUrl(content.coverImage);
+  // Halaman pertama memakai foto lain dari galeri supaya tidak mengulang foto sampul.
+  const heroPhoto = content.gallery.map((g) => mediaUrl(g)).find((g) => g && g !== cover) ?? cover;
   const video = youtubeId(content.youtubeUrl);
 
   const items = [
@@ -66,7 +68,7 @@ export default function SenjaPantai({ invitation, guestName }: TemplateProps) {
         className={`${s.root} ${PALETTE[o.palette] ?? s.jingga} ${serif.variable} ${sans.variable}`}
         data-waves={o.waves}
       >
-        <Cover guest={guestName ?? "Bapak/Ibu/Saudara/i"}>
+        <Cover guest={guestName ?? "Bapak/Ibu/Saudara/i"} photo={cover}>
           <p className={s.coverKicker}>Undangan pernikahan</p>
           <h1 className={s.coverNames}>
             <span>{groomName}</span>
@@ -79,9 +81,9 @@ export default function SenjaPantai({ invitation, guestName }: TemplateProps) {
         <main className={s.main}>
           <HeroStage id="awal" className={s.hero}>
             <div className={s.heroScene}>
-              {cover ? (
+              {heroPhoto ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className={s.heroPhoto} src={cover} alt={title} />
+                <img className={s.heroPhoto} src={heroPhoto} alt={title} />
               ) : (
                 <div className={s.heroPhoto} />
               )}
