@@ -52,6 +52,20 @@ Pexels (lisensi Pexels), satu pasangan tanpa hijab, fotografer casper somia. Nam
 | `story1.webp` | https://www.pexels.com/photo/26665098/ |
 | `story2.webp` | https://www.pexels.com/photo/26665099/ |
 
+## Foto demo pasangan ketiga, berhijab (`public/demo/pasangan-3/`)
+Pexels (lisensi Pexels), satu pasangan dengan pengantin wanita berhijab, fotografer Mahmoud Elbakstani (https://www.pexels.com/@mahmoud-elbakstani-2151329526/). Diunduh 21 Des 2026, file asli di `aset-mentah/pasangan-3/`. Nama file sama dengan `pasangan-2/`. Dipakai `contoh-islami-zamrud`.
+
+| File | Sumber |
+|---|---|
+| `gallery1.webp` (sampul), `og.jpg` | https://www.pexels.com/photo/31619534/ |
+| `gallery2.webp` | https://www.pexels.com/photo/31619509/ |
+| `gallery3.webp` | https://www.pexels.com/photo/31619511/ |
+| `gallery4.webp` | https://www.pexels.com/photo/31619512/ |
+| `gallery5.webp` | https://www.pexels.com/photo/31619522/ |
+| `gallery6.webp` | https://www.pexels.com/photo/31619536/ |
+| `story1.webp`, `mempelai-pria.webp`, `mempelai-wanita.webp` (dipotong dari foto ini) | https://www.pexels.com/photo/31619526/ |
+| `story2.webp` | https://www.pexels.com/photo/31619535/ |
+
 ## Foto undangan demo Clean (`dimas-laras`)
 Folder: `public/demo/`. Semua dari Pexels (lisensi Pexels), dikompres ke WebP.
 
@@ -164,6 +178,9 @@ Folder: `public/templates/batak-ulos/`. Ilustrasi dibuat Claude lewat konektor *
 
 ### Minang Songket
 Folder: `public/templates/minang-songket/`. Ilustrasi dibuat Claude lewat konektor **Figma AI**, 21 Des 2026: langit, Gunung Marapi dan Singgalang, rumah gadang dengan sawah, tanaman depan (padi dan kembang sepatu), pintu berukir Minang, penari tari piring perempuan dan laki-laki, pita songket, serta buket bunga. File mentah di `aset-mentah/minang-songket/` (tidak ikut Git). `pintu-kanan` dan `buket-kanan` = cermin sisi kirinya. Kertas, awan, kelopak, dan noda dipakai ulang dari Batak Ulos. Ornamen SVG di `ornamen/` (atap bergonjong, suntiang, pita songket) digambar lewat kode.
+
+### Islami Zamrud
+Folder: `public/templates/islami-zamrud/`. Ilustrasi dibuat Claude lewat konektor **Figma AI**, 21 Des 2026: langit fajar dengan bulan sabit, bukit berkabut dengan kubah jauh, masjid berkubah hijau dengan taman dan kolam, tanaman depan, lentera kuningan (dipakai sebagai "tokoh", tanpa ilustrasi manusia), pintu kayu berpola bintang delapan, buket mawar putih dan blush, untaian bunga, serta pita hijau bersulam. File mentah di `aset-mentah/islami-zamrud/` (tidak ikut Git). `pintu-kanan`, `tokoh-kanan`, dan `buket-kanan` = cermin sisi kirinya. Kertas, awan, kelopak, dan noda dipakai ulang dari Minang Songket (`kelopak-3` diwarnai ulang jadi merah muda). Ornamen SVG di `ornamen/` (kubah, bulan sabit, bintang delapan, lentera gantung) digambar lewat kode.
 
 ## Lagu demo
 `demo/lagu-demo-1.mp3` di storage Supabase (bucket `invitation-media`), dipakai 22 demo non-adat sejak 25 Nov 2026. Judul belum diketahui; file diunduh pemilik dari `our-wedding.link`. **Lisensi belum dipastikan**, dipakai atas keputusan pemilik. Cara mengganti: `node scripts/lagu-demo.mjs <file.mp3> <nama-baru.mp3> <slug ...>`.

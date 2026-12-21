@@ -32,6 +32,8 @@ import batakUlos from "./batak-ulos/manifest";
 import batakUlosTheme from "./batak-ulos/theme";
 import minangSongket from "./minang-songket/manifest";
 import minangSongketTheme from "./minang-songket/theme";
+import islamiZamrud from "./islami-zamrud/manifest";
+import islamiZamrudTheme from "./islami-zamrud/theme";
 
 /**
  * Panjang nama terpanjang (utuh dan per kata), dipakai CSS tema untuk mengecilkan
@@ -82,6 +84,8 @@ function Template(props: TemplateProps) {
       return <Adat {...props} theme={batakUlosTheme} manifest={batakUlos} />;
     case "minang-songket":
       return <Adat {...props} theme={minangSongketTheme} manifest={minangSongket} />;
+    case "islami-zamrud":
+      return <Adat {...props} theme={islamiZamrudTheme} manifest={islamiZamrud} />;
     case "koran-pagi":
       return <KoranPagi {...props} />;
     case "piringan-hitam":

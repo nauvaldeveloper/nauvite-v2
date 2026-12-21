@@ -804,7 +804,8 @@
 
 .cardCluster {
   position: absolute;
-  top: -26px;
+  /* Tema yang mawarnya ada di bagian bawah gambar buket menaikkan posisinya (mis. Islami Zamrud) */
+  top: var(--cluster-top, -26px);
   right: -14px;
   width: 104px;
   transform: rotate(18deg);
@@ -1379,7 +1380,8 @@
 
 .aksara {
   margin: 0 0 2px;
-  font-family: var(--il-aksara), serif;
+  /* Huruf Arab (tema Islami) jatuh ke Amiri karena aksara daerah tidak punya glyph-nya */
+  font-family: var(--il-aksara), var(--il-arabic), serif;
   font-size: 17px;
   line-height: 1.5;
   letter-spacing: 0.04em;
