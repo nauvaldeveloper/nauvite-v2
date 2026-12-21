@@ -12,7 +12,7 @@ import s from "./template.module.css";
  */
 const OPEN_MS = 1450;
 
-/** Sampul: majalah di meja kafe bermarmer, secangkir kopi, dan label alamat bertuliskan nama tamu. */
+/** Sampul: majalah di atas tumpukan edisi lain di meja kafe bermarmer, secangkir kopi, dan label alamat bertuliskan nama tamu. */
 export function Cover({
   magazine,
   photo,
@@ -53,6 +53,10 @@ export function Cover({
         <span className={`${s.steam} ${s.steam1}`} />
         <span className={`${s.steam} ${s.steam2}`} />
       </div>
+      <span className={`${s.stack} ${s.stack1}`} aria-hidden="true" />
+      <span className={`${s.stack} ${s.stack2}`} aria-hidden="true">
+        <span>{magazine}</span>
+      </span>
       <div className={s.mag} style={{ "--len": Math.max(magazine.length, 4) } as CSSProperties}>
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element

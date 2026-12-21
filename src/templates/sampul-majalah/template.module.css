@@ -147,9 +147,9 @@
 
 /* ---------- Sampul: meja marmer ---------- */
 .cover {
-  --mw: min(70vw, 300px, calc((100svh - 230px) * 0.75));
+  --mw: min(84vw, 350px, calc((100svh - 200px) * 0.75));
   --mh: calc(var(--mw) * 4 / 3);
-  --mt: calc(50% - var(--mh) / 2 - 36px);
+  --mt: calc(50% - var(--mh) / 2 - 14px);
   --ml: calc(50% - var(--mw) / 2);
   position: fixed;
   inset: 0;
@@ -252,6 +252,54 @@
     opacity: 0;
     transform: translate(-14px, -36px) scale(1.25);
   }
+}
+
+/* Tumpukan edisi lain di bawah majalah: tepi halaman putih dan sampul berwarna yang mengintip. */
+.stack {
+  position: absolute;
+  top: var(--mt);
+  left: var(--ml);
+  z-index: 1;
+  width: var(--mw);
+  height: var(--mh);
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 16px 34px rgb(0 0 0 / 0.2);
+  transition: opacity 0.35s ease;
+}
+
+.stack1 {
+  background: linear-gradient(90deg, #fbfaf7, #eeebe5);
+  transform: translate(10px, 8px) rotate(5deg);
+}
+
+.stack2 {
+  container-type: inline-size;
+  background: var(--accent);
+  transform: translate(-8px, 12px) rotate(-10deg);
+}
+
+.monokrom .stack2 {
+  background: #3a3a3a;
+}
+
+.stack2 span {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  right: 0;
+  font-family: var(--sm-display), serif;
+  font-weight: 900;
+  font-size: 15cqw;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.cover[data-opened="true"] .stack {
+  opacity: 0;
 }
 
 /* Majalah di atas meja yang membesar memenuhi layar saat dibuka. */
@@ -408,7 +456,7 @@
 
 .coverButton {
   position: absolute;
-  top: calc(var(--mt) + var(--mh) + 34px);
+  top: calc(var(--mt) + var(--mh) + 46px);
   left: 50%;
   z-index: 3;
   white-space: nowrap;
