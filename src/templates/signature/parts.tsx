@@ -15,8 +15,11 @@ import {
 } from "@/components/invitation/icons";
 import s from "./template.module.css";
 
-/** Sampul berbentuk lengkung dengan foto berbingkai dan tombol buka. */
-export function Cover({ children }: { children: ReactNode }) {
+/**
+ * Sampul: foto pengantin penuh layar dengan bingkai lengkung tipis, nama dan tamu
+ * di bagian bawah. Tanpa foto, sampul memakai latar warna tema.
+ */
+export function Cover({ photo, kicker, children }: { photo?: string; kicker: string; children: ReactNode }) {
   const { opened, open } = useOpening();
   const [gone, setGone] = useState(false);
 
@@ -29,7 +32,16 @@ export function Cover({ children }: { children: ReactNode }) {
   if (gone) return null;
 
   return (
-    <section className={s.cover} data-opened={opened} aria-hidden={opened}>
+    <section className={s.cover} data-opened={opened} data-photo={photo ? "true" : "false"} aria-hidden={opened}>
+      {photo ? (
+        <div className={s.coverPhoto}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photo} alt="" fetchPriority="high" />
+        </div>
+      ) : null}
+      <div className={s.coverShade} />
+      <div className={s.coverFrame} aria-hidden="true" />
+      <p className={`${s.kicker} ${s.coverKicker}`}>{kicker}</p>
       <div className={s.coverCard}>
         {children}
         <button type="button" className={s.primaryButton} onClick={open} disabled={opened}>

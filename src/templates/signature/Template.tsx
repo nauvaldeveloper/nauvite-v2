@@ -61,6 +61,8 @@ export default function Signature({
   const main = mainEventDate(content);
   const dateText = main ? formatLongDate(main) : content.weddingDate;
   const cover = mediaUrl(content.coverImage);
+  // Halaman pembuka memakai foto lain dari galeri supaya tidak sama dengan sampul
+  const heroPhoto = content.gallery.map((g) => mediaUrl(g)).find((g) => g && g !== cover) ?? cover;
   const video = youtubeId(content.youtubeUrl);
 
   const nav: NavItem[] = [
@@ -77,32 +79,22 @@ export default function Signature({
       <div
         className={`${s.root} ${VARIANT_CLASS[variant]} ${script.variable} ${display.variable} ${body.variable}`}
       >
-        <Cover>
-          <p className={s.kicker}>Undangan Pernikahan</p>
-          {cover ? (
-            <div className={s.archPhoto}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cover} alt={title} />
-            </div>
-          ) : null}
+        <Cover photo={cover} kicker="Undangan Pernikahan">
           <h1 className={s.scriptNames}>{title}</h1>
+          {dateText ? <p className={s.coverDate}>{dateText}</p> : null}
           <Flourish />
           <p className={s.to}>Kepada Yth.</p>
           <p className={s.guestName}>{guestName ?? "Bapak/Ibu/Saudara/i"}</p>
-          <p className={s.coverMessage}>
-            Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di hari pernikahan kami.
-          </p>
-          {dateText ? <p className={s.coverDate}>{dateText}</p> : null}
         </Cover>
 
         <main className={s.main}>
           <section id="awal" className={s.hero}>
-            <div className={s.heroCard}>
+            <div className={s.heroInner}>
               <p className={s.kicker}>Kami akan menikah</p>
-              {cover ? (
-                <div className={s.archPhoto}>
+              {heroPhoto ? (
+                <div className={s.heroArch}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={cover} alt={title} />
+                  <img src={heroPhoto} alt={title} />
                 </div>
               ) : null}
               <h2 className={s.scriptNames}>{title}</h2>
