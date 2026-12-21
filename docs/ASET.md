@@ -96,7 +96,7 @@ Diproses: ruang kosong transparan dipotong, diperkecil, diubah ke WebP. Total 37
 | `noda.webp` | `07-noda.png` | Noda cat air samar yang bergeser pelan |
 | `kelopak-1..3.webp` | `08-..10-kelopak-*.png` | Animasi kelopak jatuh, penanda timeline cerita |
 
-Foto demo `contoh-sage-garden` memakai foto Pexels yang sama dengan `dimas-laras`.
+Foto demo `contoh-sage-garden` memakai foto Pexels `public/demo/pasangan-2/` (sejak 21 Des 2026).
 
 ## Template Premium Dusty Rose (`dusty-rose`)
 Folder: `public/templates/dusty-rose/`. Ilustrasi dibuat pemilik dengan **Canva AI** (13 Nov 2026), prompt di `docs/PROMPT-CANVA-TEMA.md`. File mentah di `aset-mentah/dusty-rose/` (tidak ikut Git).
