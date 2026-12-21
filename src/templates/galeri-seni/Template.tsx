@@ -65,14 +65,13 @@ export default function GaleriSeni({ invitation, guestName }: TemplateProps) {
   return (
     <OpeningProvider music={mediaUrl(content.music)}>
       <div className={`${s.root} ${PALETTE[o.palette] ?? s.putih} ${serif.variable} ${sans.variable}`}>
-        <Cover guest={guestName ?? "Bapak/Ibu/Saudara/i"}>
+        <Cover guest={guestName ?? "Bapak/Ibu/Saudara/i"} photo={cover}>
           <p className={s.kicker}>Pameran tunggal</p>
           <h1 className={s.coverNames}>
             <span>{groomName}</span>
             <i>&amp;</i>
             <span>{brideName}</span>
           </h1>
-          <p className={s.coverSub}>Sebuah kisah cinta</p>
           {longDate ? <p className={s.coverDate}>{longDate}</p> : null}
         </Cover>
 

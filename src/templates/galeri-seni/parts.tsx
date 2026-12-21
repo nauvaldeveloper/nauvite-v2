@@ -23,8 +23,11 @@ function Lamps() {
   );
 }
 
-/** Sampul: dinding galeri bertuliskan nama, tali pembatas beludru, dan papan undangan untuk tamu. */
-export function Cover({ children, guest }: { children: ReactNode; guest: string }) {
+/**
+ * Sampul: dinding galeri bertuliskan nama, lukisan (foto pengantin) yang masih ditutup kain
+ * beludru, tali pembatas, dan papan undangan untuk tamu. Saat dibuka kain tersingkap.
+ */
+export function Cover({ children, guest, photo }: { children: ReactNode; guest: string; photo?: string }) {
   const { opened, open } = useOpening();
   const [gone, setGone] = useState(false);
 
@@ -43,6 +46,19 @@ export function Cover({ children, guest }: { children: ReactNode; guest: string 
       <span className={s.floor} aria-hidden="true" />
       <span className={s.grain} aria-hidden="true" />
       <div className={s.coverText}>{children}</div>
+      <div className={s.veiled}>
+        <div className={`${s.frame} ${s.frameGold}`}>
+          <div className={s.mat}>
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={photo} alt="" />
+            ) : (
+              <div className={s.blank} />
+            )}
+          </div>
+        </div>
+        <span className={s.veil} aria-hidden="true" />
+      </div>
       <div className={s.rope}>
         <span className={`${s.post} ${s.postLeft}`} aria-hidden="true" />
         <span className={`${s.post} ${s.postRight}`} aria-hidden="true" />
