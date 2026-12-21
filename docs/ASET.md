@@ -101,12 +101,12 @@ Foto demo `contoh-sage-garden` memakai foto Pexels yang sama dengan `dimas-laras
 ## Template Premium Dusty Rose (`dusty-rose`)
 Folder: `public/templates/dusty-rose/`. Ilustrasi dibuat pemilik dengan **Canva AI** (13 Nov 2026), prompt di `docs/PROMPT-CANVA-TEMA.md`. File mentah di `aset-mentah/dusty-rose/` (tidak ikut Git).
 Nama file dan kegunaan sama dengan Sage Garden. Latar putih `02` dan `07` dihapus lewat skrip; warna `04` diredupkan supaya serasi. Total 509 KB.
-Demo `contoh-dusty-rose` memakai foto Pexels yang sama dengan `dimas-laras`.
+Demo `contoh-dusty-rose` memakai foto Pexels `public/demo/signature/` (sejak 21 Des 2026).
 
 ## Template Premium Lavender Mist (`lavender-mist`)
 Folder: `public/templates/lavender-mist/`. Ilustrasi dibuat pemilik dengan **Canva AI** lewat prompt singkat "versi ungu soft dari Sage" (13 Nov 2026). File mentah di `aset-mentah/lavender-mist/` (tidak ikut Git), sudah diberi nama standar; tiga gambar tambahan disimpan dengan awalan `cadangan-`.
 Semua latar putih dihapus lewat skrip. `buket-kanan` = cermin dari `03` (aslinya buket sudut kiri). Belum ada gambar kertas dan kelopak ke-3 dari Canva: `kertas.webp` dibuat dari kertas Sage Garden yang warnanya digeser ke lilac, `kelopak-3.webp` dari kelopak 1 yang dicerminkan dan diberi warna lebih merah muda. Total 438 KB.
-Demo `contoh-lavender-mist` memakai foto Pexels `galeri-5` dari set yang sama.
+Demo `contoh-lavender-mist` memakai foto Pexels `public/demo/signature/`, sampul `gallery1.webp` (sejak 21 Des 2026).
 
 ## Tema Tiket Kereta (`tiket-kereta`)
 Tanpa file gambar: ilustrasi SVG buatan sendiri di `src/templates/tiket-kereta/art.tsx`. Font Besley, Barlow, Barlow Condensed dari Google Fonts (OFL).
