@@ -794,8 +794,8 @@
 
 .dateStamp {
   position: absolute;
-  right: 26px;
-  bottom: 66px;
+  right: 40px;
+  bottom: 72px;
   z-index: 2;
   font-family: var(--ap-typed), monospace;
   font-weight: 700;

@@ -57,7 +57,10 @@ export default function AlbumPolaroid({ invitation, guestName }: TemplateProps) 
   const cover = mediaUrl(content.coverImage);
   const video = youtubeId(content.youtubeUrl);
   // Dua foto galeri mengintip di belakang polaroid utama.
-  const backs = content.gallery.filter((g) => mediaUrl(g) !== cover).slice(0, 2).map((g) => mediaUrl(g));
+  const others = content.gallery.map((g) => mediaUrl(g)).filter((g) => g && g !== cover);
+  // Halaman pertama memakai foto lain dari galeri supaya tidak mengulang foto sampul.
+  const heroMain = others[0] ?? cover;
+  const backs = others.length > 2 ? others.slice(1, 3) : others.slice(0, 2);
 
   const items = [
     { id: "awal", label: "Awal" },
@@ -111,7 +114,7 @@ export default function AlbumPolaroid({ invitation, guestName }: TemplateProps) 
                 </div>
               ))}
               <div className={s.heroPhoto}>
-                <Polaroid src={cover} alt={title} style={tilt(0)} big />
+                <Polaroid src={heroMain} alt={title} style={tilt(0)} big />
                 {stamp ? <span className={s.dateStamp}>{stamp}</span> : null}
               </div>
             </div>
