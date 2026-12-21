@@ -31,6 +31,7 @@ export default defineAdatTheme({
     wishes: "Du'a sareng Pangdu'a",
     closingKicker: "Hatur Nuhun",
   },
+  sceneLook: "papan",
   scene: {
     greeting: "Sampurasun",
     kicker: "Uleman Nikah",

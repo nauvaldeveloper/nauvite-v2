@@ -33,6 +33,10 @@ export default defineAdatTheme({
     closingKicker: "Makasih Banyak",
   },
   vars: {
+    // Papan nama hijau tua, serasi dengan pintu hijau Betawi
+    "--plaque-top": "#2c4a22",
+    "--plaque-bottom": "#1a3014",
+    "--door-wall": "#15240f",
     // Kembang kelapa melebar seperti siger
     "--crown-h": "56px",
     // Monas tinggi di sisi kiri: lapisan dibuat lebih tinggi dan tidak dipaksa selebar layar.
@@ -42,6 +46,7 @@ export default defineAdatTheme({
     "--mountain-size": "auto 100%",
     "--mountain-pos": "18% bottom",
   },
+  sceneLook: "papan",
   scene: {
     greeting: "Selamet Dateng",
     kicker: "Undangan Kawinan",

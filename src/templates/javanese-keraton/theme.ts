@@ -37,6 +37,7 @@ export default defineAdatTheme({
     // Di desktop kaki gunung diturunkan supaya tertutup sawah
     "--mountain-shift-side": "-6%",
   },
+  sceneLook: "papan",
   scene: {
     greeting: "Sugeng Rawuh",
     kicker: "Pawiwahan",

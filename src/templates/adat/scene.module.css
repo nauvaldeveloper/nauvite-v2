@@ -505,3 +505,411 @@
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Gaya "papan": pintu penuh layar dengan papan nama berukir, tanpa kartu.
+   Dipakai tema yang memasang sceneLook: "papan".
+   ========================================================================== */
+
+/* Pintu lebih gelap di atas dan bawah supaya salam dan nama tamu terbaca */
+.doors[data-look="papan"] .doorShade {
+  background:
+    linear-gradient(180deg, rgba(22, 11, 4, 0.72) 0%, rgba(22, 11, 4, 0.1) 30%, rgba(22, 11, 4, 0.1) 62%, rgba(22, 11, 4, 0.8) 100%),
+    radial-gradient(ellipse at center, transparent 40%, rgba(22, 11, 4, 0.45) 100%);
+}
+
+.board {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: max(28px, 5svh) 22px max(30px, 5.5svh);
+  color: #f4e6c8;
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s ease;
+}
+
+.boardTop {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  animation: boardIn 1.2s var(--ease-out, ease) 0.2s both;
+}
+
+/* Mahkota duduk di puncak lengkung papan */
+.boardCrown {
+  height: calc(var(--crown-h, 58px) * 1.05);
+  width: auto;
+  margin: calc(var(--crown-h, 58px) * -1.05 - 30px) 0 8px;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+}
+
+.boardGreeting {
+  margin: 0 0 4px;
+  font-family: var(--il-serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #f1dcae;
+}
+
+/* Papan nama: kayu gelap berbingkai emas, puncak melengkung seperti ambang gapura */
+.plaque {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(80vw, 316px);
+  margin-top: calc(var(--crown-h, 58px) * 0.6);
+  padding: 40px 22px 32px;
+  border-radius: 170px 170px 14px 14px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 214, 150, 0.16), transparent 60%),
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, var(--plaque-top, #4b2d17) 0%, var(--plaque-bottom, #351f0f) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px #d6b066,
+    inset 0 0 0 7px var(--plaque-bottom, #3a2211),
+    inset 0 0 0 8px rgba(214, 176, 102, 0.55),
+    0 30px 60px -20px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+  animation: boardIn 1.3s var(--ease-out, ease) 0.45s both;
+}
+
+.plaqueCorner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: var(--o-corner) center / contain no-repeat;
+  opacity: 0.9;
+}
+
+.plaqueCorner[data-c="tl"],
+.plaqueCorner[data-c="tr"] {
+  display: none;
+}
+
+.plaqueCorner[data-c="bl"] {
+  left: 10px;
+  bottom: 10px;
+  transform: rotate(-90deg);
+}
+
+.plaqueCorner[data-c="br"] {
+  right: 10px;
+  bottom: 10px;
+  transform: rotate(180deg);
+}
+
+.plaqueKicker {
+  margin: 0;
+  font-family: var(--il-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #cfb07a;
+}
+
+.plaqueNames h1 {
+  margin: 8px 0 6px;
+  font-size: calc(clamp(44px, 13vw, 56px) * min(1, 11 / var(--name-len, 1)));
+  color: #f6dfa6;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.plaqueNames h1 > span:nth-child(2) {
+  color: #d6b066;
+}
+
+.plaqueDate {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(214, 176, 102, 0.4);
+  font-family: var(--il-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ead8b4;
+}
+
+.boardBottom {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 13px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  animation: boardIn 1.2s var(--ease-out, ease) 0.7s both;
+}
+
+.boardBottom p {
+  margin: 0;
+}
+
+.boardGuest {
+  font-family: var(--il-serif);
+  font-size: 23px;
+  font-weight: 600;
+  color: #fff4dc;
+}
+
+.boardButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 13px 26px;
+  border: 1px solid #f0d58f;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e2bd6c, #b98d3c);
+  color: #2b180a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: none;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.8);
+  transition: transform 0.3s ease;
+}
+
+.boardButton:hover {
+  transform: translateY(-2px);
+}
+
+.boardButton svg {
+  font-size: 16px;
+}
+
+@keyframes boardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.doors[data-opened="true"] .board {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* Layar pendek (HP kecil, laptop): papan dan jarak dirapatkan */
+@media (max-height: 700px) {
+  .plaque {
+    padding: 34px 20px 26px;
+  }
+  .plaque {
+    margin-top: 20px;
+  }
+}
+
+/* ---------- Pemandangan gaya papan ---------- */
+.scene[data-look="papan"] {
+  --text-top: 6.5%;
+  --mountain-bottom: 33%;
+  --hills-bottom: 9%;
+  --hills-height: 34%;
+  --photo-bottom: 13%;
+  --photo-height: 42%;
+  --figure-bottom: 7%;
+  --figure-height: 27%;
+  --front-bottom: -3%;
+  --front-height: 17%;
+}
+
+/* Langit lebih kalem: warna diredam dan ditutup kabut krem di bagian atas */
+.scene[data-look="papan"] .sky {
+  filter: saturate(0.6) brightness(1.08) sepia(0.12);
+}
+
+.scene[data-look="papan"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 42%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cream) 78%, transparent) 0%, color-mix(in srgb, var(--cream) 30%, transparent) 60%, transparent);
+  pointer-events: none;
+}
+
+/* Bagian bawah menyatu ke kertas undangan: tekstur kertas yang sama dengan bagian
+   berikutnya, muncul pelan lewat mask, jadi tidak ada garis sambungan */
+.scene[data-look="papan"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 5;
+  height: 24%;
+  background: var(--paper) var(--a-paper) center bottom / 720px auto repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.35) 35%, rgb(0 0 0 / 0.85) 70%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.35) 35%, rgb(0 0 0 / 0.85) 70%, #000 100%);
+  pointer-events: none;
+}
+
+/* Tanpa tokoh wayang di gaya papan */
+.scene[data-look="papan"] .figure {
+  display: none;
+}
+
+.scene[data-look="papan"] .cloudsImg {
+  opacity: 0.6;
+}
+
+.scene[data-look="papan"] .mountain,
+.scene[data-look="papan"] .hills {
+  filter: saturate(0.75);
+}
+
+.scene[data-look="papan"] .text h1 {
+  font-size: calc(clamp(46px, 13vw, 60px) * min(1, 11 / var(--name-len, 1)));
+}
+
+/* Foto besar: lengkung tinggi berbingkai emas, sedikit melayang di atas kebun teh */
+.scene[data-look="papan"] .photoBody {
+  border-width: 2px;
+  border-radius: 999px 999px 10px 10px;
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--cream) 85%, transparent),
+    0 0 0 7px color-mix(in srgb, var(--gold) 60%, transparent),
+    0 30px 50px -18px rgb(40 20 5 / 0.65);
+}
+
+.scene[data-look="papan"] .photoRoof {
+  width: 128%;
+  margin-bottom: -16%;
+}
+
+/* Tokoh berdiri di kebun teh paling depan: kaki tertutup, tidak terlihat seperti tempelan */
+.scene[data-look="papan"] .figure {
+  z-index: 3;
+  filter: saturate(0.85) drop-shadow(0 10px 12px rgb(40 30 10 / 0.35));
+}
+
+.scene[data-look="papan"] .figureLeft {
+  left: 2%;
+}
+
+.scene[data-look="papan"] .figureRight {
+  right: 2%;
+}
+
+.scene[data-look="papan"] .frontImg {
+  background-size: 120% auto;
+  background-position: center top;
+  transform: scaleX(-1);
+  filter: saturate(0.8) brightness(0.92);
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boardTop,
+  .plaque,
+  .boardBottom {
+    animation: none !important;
+  }
+}
+
+/* Gaya papan: ukiran setiap daun pintu tampil di tengah, engsel di sisi luar */
+.doors[data-look="papan"] .door {
+  background-position: center;
+}
+
+/* Layar lebar: satu pasang pintu di tengah, sisi kiri-kanan dinding kayu gelap */
+@media (min-aspect-ratio: 4 / 5) {
+  .doors[data-look="papan"] .door {
+    background-color: var(--door-wall, #2a170b);
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+  }
+  .doors[data-look="papan"] .doorLeft {
+    background-position: right center;
+  }
+  .doors[data-look="papan"] .doorRight {
+    background-position: left center;
+  }
+}
+
+/* ---------- Latar pemandangan di bagian pembuka (gaya papan, HP) ---------- */
+.backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: min(78svh, 700px);
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgb(0 0 0 / 0.5) 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgb(0 0 0 / 0.5) 72%, transparent 100%);
+  opacity: 0;
+  transition: opacity 1.6s ease 0.3s;
+}
+
+.backdrop[data-opened="true"] {
+  opacity: 1;
+}
+
+/* Kabut krem supaya pemandangan jadi latar, bukan pusat perhatian */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cream) 55%, transparent) 0%, color-mix(in srgb, var(--cream) 20%, transparent) 40%, color-mix(in srgb, var(--cream) 45%, transparent) 100%);
+}
+
+.backdropSky {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center bottom;
+  filter: saturate(0.55) brightness(1.08) sepia(0.12);
+}
+
+.backdropClouds {
+  position: absolute;
+  top: 2%;
+  left: -15%;
+  width: 130%;
+  opacity: 0.55;
+  animation: cloudDrift 46s ease-in-out infinite alternate;
+}
+
+.backdropMountain,
+.backdropHills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-repeat: no-repeat;
+  background-size: var(--mountain-size, cover);
+  background-position: var(--mountain-pos, center bottom);
+  filter: saturate(0.65);
+}
+
+.backdropMountain {
+  bottom: 30%;
+  height: calc(18% * var(--mountain-scale, 1));
+}
+
+.backdropHills {
+  bottom: 0;
+  height: 40%;
+  background-size: cover;
+  background-position: center top;
+}
+
+@media (min-width: 1024px) {
+  .backdrop {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdropClouds {
+    animation: none;
+  }
+  .backdrop {
+    transition: none;
+  }
+}

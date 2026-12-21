@@ -29,6 +29,8 @@ export function DoorCover({
   names,
   guestName,
   animate,
+  look,
+  date,
 }: {
   sa: SceneAssets;
   orn: OrnamentAssets;
@@ -39,6 +41,8 @@ export function DoorCover({
   names: ReactNode;
   guestName: string | null;
   animate: boolean;
+  look?: "papan";
+  date?: string | null;
 }) {
   // Pintu adalah yang pertama dilihat tamu: unduh paling dulu, sebelum lapisan
   // pemandangan di belakangnya (dipasang sebagai <link rel="preload"> saat render server).
@@ -56,30 +60,61 @@ export function DoorCover({
   if (gone) return null;
 
   return (
-    <section className={s.doors} data-opened={opened} data-animate={animate} aria-hidden={opened}>
+    <section className={s.doors} data-opened={opened} data-animate={animate} data-look={look} aria-hidden={opened}>
       <div className={`${s.door} ${s.doorLeft}`} style={{ backgroundImage: `url("${sa.doorLeft}")` }} />
       <div className={`${s.door} ${s.doorRight}`} style={{ backgroundImage: `url("${sa.doorRight}")` }} />
       <div className={s.doorShade} />
 
-      <div className={s.card}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.cardCrown} src={orn.crown} alt="" />
-        {script ? (
-          <p className={s.script} lang="su">
-            {script}
-          </p>
-        ) : null}
-        <p className={s.greeting}>{scene.greeting}</p>
-        <p className={s.cardKicker}>{scene.kicker}</p>
-        <div className={s.cardNames}>{names}</div>
-        <div className={s.guest}>
-          <p>{labels.coverGuest}</p>
-          <p className={s.guestName}>{guestName ?? labels.coverGuestFallback}</p>
+      {look === "papan" ? (
+        <div className={s.board}>
+          <span />
+          <div className={s.plaque}>
+            <span className={s.plaqueCorner} data-c="tl" />
+            <span className={s.plaqueCorner} data-c="tr" />
+            <span className={s.plaqueCorner} data-c="bl" />
+            <span className={s.plaqueCorner} data-c="br" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={s.boardCrown} src={orn.crown} alt="" />
+            {script ? (
+              <p className={s.script} lang="su">
+                {script}
+              </p>
+            ) : null}
+            <p className={s.boardGreeting}>{scene.greeting}</p>
+            <p className={s.plaqueKicker}>{scene.kicker}</p>
+            <div className={s.plaqueNames}>{names}</div>
+            {date ? <p className={s.plaqueDate}>{date}</p> : null}
+          </div>
+
+          <div className={s.boardBottom}>
+            <p>{labels.coverGuest}</p>
+            <p className={s.boardGuest}>{guestName ?? labels.coverGuestFallback}</p>
+            <button type="button" className={s.boardButton} onClick={open} disabled={opened}>
+              <IconEnvelope /> {labels.open}
+            </button>
+          </div>
         </div>
-        <button type="button" className={s.openButton} onClick={open} disabled={opened}>
-          <IconEnvelope /> {labels.open}
-        </button>
-      </div>
+      ) : (
+        <div className={s.card}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={s.cardCrown} src={orn.crown} alt="" />
+          {script ? (
+            <p className={s.script} lang="su">
+              {script}
+            </p>
+          ) : null}
+          <p className={s.greeting}>{scene.greeting}</p>
+          <p className={s.cardKicker}>{scene.kicker}</p>
+          <div className={s.cardNames}>{names}</div>
+          <div className={s.guest}>
+            <p>{labels.coverGuest}</p>
+            <p className={s.guestName}>{guestName ?? labels.coverGuestFallback}</p>
+          </div>
+          <button type="button" className={s.openButton} onClick={open} disabled={opened}>
+            <IconEnvelope /> {labels.open}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
@@ -93,6 +128,7 @@ export function SceneHero({
   date,
   photo,
   className,
+  look,
 }: {
   sa: SceneAssets;
   orn: OrnamentAssets;
@@ -102,10 +138,11 @@ export function SceneHero({
   /** Foto pasangan di tengah, di antara kedua tokoh (hanya bila gaya sampul "Foto"). */
   photo?: string;
   className?: string;
+  look?: "papan";
 }) {
   const { opened } = useOpening();
   return (
-    <section className={`${s.scene} ${className ?? ""}`} data-opened={opened} aria-label={scene.kicker}>
+    <section className={`${s.scene} ${className ?? ""}`} data-opened={opened} data-look={look} aria-label={scene.kicker}>
       <div className={`${s.layer} ${s.sky}`} style={{ ...delay(0), backgroundImage: `url("${sa.sky}")` }} />
 
       <div className={`${s.layer} ${s.clouds}`} style={delay(0.2)}>
@@ -147,8 +184,25 @@ export function SceneHero({
       </div>
 
       <div className={`${s.layer} ${s.front}`} style={delay(0.85)}>
-        <div className={s.frontImg} style={{ backgroundImage: `url("${sa.front}")` }} />
+        <div className={s.frontImg} style={{ backgroundImage: `url("${look === "papan" ? sa.hills : sa.front}")` }} />
       </div>
     </section>
+  );
+}
+
+/**
+ * Gaya papan di HP: pemandangan tidak jadi bagian sendiri, tapi latar lembut di
+ * belakang bagian pembuka (foto, nama, hitung mundur), memudar ke kertas.
+ */
+export function HeroBackdrop({ sa }: { sa: SceneAssets }) {
+  const { opened } = useOpening();
+  return (
+    <div className={s.backdrop} data-opened={opened} aria-hidden="true">
+      <div className={s.backdropSky} style={{ backgroundImage: `url("${sa.sky}")` }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={s.backdropClouds} src={sa.clouds} alt="" />
+      <div className={s.backdropMountain} style={{ backgroundImage: `url("${sa.mountain}")` }} />
+      <div className={s.backdropHills} style={{ backgroundImage: `url("${sa.hills}")` }} />
+    </div>
   );
 }

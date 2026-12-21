@@ -59,6 +59,12 @@ export type AdatTheme = IllustratedTheme & {
   scene: SceneConfig;
   /** Tulisan aksara daerah per judul (opsional). Harus dicek penutur asli. */
   aksara?: Partial<Record<HeadingKey, string>>;
+  /**
+   * Gaya sampul dan pemandangan. "papan": pintu penuh layar dengan papan nama berukir
+   * (tanpa kartu), foto besar di pemandangan, tokoh lebih kecil, tanpa bunga depan.
+   * Kosong: gaya lama (kartu krem di atas pintu).
+   */
+  sceneLook?: "papan";
 };
 
 export function defineAdatTheme(theme: AdatTheme) {

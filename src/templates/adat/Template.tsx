@@ -26,7 +26,7 @@ import type { TemplateManifest } from "../manifest";
 import type { TemplateProps } from "../types";
 import { MusicButton, PagePetals, type Assets } from "../illustrated/parts";
 import { ASSET_FILES, DEFAULT_LABELS, assetUrl, type AssetKey } from "../illustrated/theme";
-import { DoorCover, SceneHero, type OrnamentAssets, type SceneAssets } from "./scene";
+import { DoorCover, HeroBackdrop, SceneHero, type OrnamentAssets, type SceneAssets } from "./scene";
 import {
   ORNAMENT_FILES,
   SCENE_FILES,
@@ -108,6 +108,8 @@ export default function Adat({
   ) as OrnamentAssets;
   const aks = (key: HeadingKey) => theme.aksara?.[key];
   const framePhoto = opt.coverStyle === "foto" ? photo : undefined;
+  // Gaya papan: di HP langsung ke bagian pembuka (foto sekali saja), pemandangan jadi latarnya
+  const papan = theme.sceneLook === "papan";
 
   const names = (
     <h1 className={s.names}>
@@ -132,6 +134,8 @@ export default function Adat({
           names={names}
           guestName={guestName}
           animate={opt.openingAnimation}
+          look={theme.sceneLook}
+          date={main ? formatLongDate(main) : null}
         />
         {opt.petals ? <PagePetals a={a} /> : null}
 
@@ -144,19 +148,23 @@ export default function Adat({
             scene={theme.scene}
             names={names}
             date={main ? formatLongDate(main) : null}
-            photo={framePhoto}
+            photo={papan ? undefined : framePhoto}
+            look={theme.sceneLook}
             className={s.sideScene}
           />
         </aside>
 
         <main className={s.main}>
-          <div className={s.mainScene}>
-            <SceneHero sa={sa} orn={orn} scene={theme.scene} names={names} date={main ? formatLongDate(main) : null} photo={framePhoto} />
-          </div>
+          {papan ? null : (
+            <div className={s.mainScene}>
+              <SceneHero sa={sa} orn={orn} scene={theme.scene} names={names} date={main ? formatLongDate(main) : null} photo={framePhoto} look={theme.sceneLook} />
+            </div>
+          )}
 
           {/* ---------- Pembuka: foto berbingkai, nama, hitung mundur ---------- */}
-          <section className={`${s.section} ${s.hero}`}>
+          <section className={`${s.section} ${s.hero}`} data-look={theme.sceneLook}>
             <div className={s.paper} />
+            {papan ? <HeroBackdrop sa={sa} /> : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={`${s.stain} ${s.drift}`} src={a.stain} alt="" loading="lazy" />
 
