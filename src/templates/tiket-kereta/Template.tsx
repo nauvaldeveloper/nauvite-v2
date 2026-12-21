@@ -119,7 +119,7 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
             <>
               <Guilloche />
               <p>
-                Untuk penumpang
+                {o.salutation === "yth" ? "Kepada Yth." : "Untuk penumpang"}
                 <b data-long={guest.length > 20}>{guest}</b>
               </p>
               <div className={s.stubCode}>
@@ -151,7 +151,9 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
           <section className={`${s.section} ${s.letter}`}>
             <Reveal className={s.reveal}>
               {o.greeting === "islami" ? <p>Assalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
-              <p className={s.to}>Untuk {guestName ?? "Bapak/Ibu/Saudara/i"},</p>
+              <p className={s.to}>
+                {o.salutation === "yth" ? "Yth." : "Untuk"} {guestName ?? "Bapak/Ibu/Saudara/i"},
+              </p>
               {o.opening.split(/\n\s*\n/).map((t, i) => (
                 <p key={i}>{t}</p>
               ))}

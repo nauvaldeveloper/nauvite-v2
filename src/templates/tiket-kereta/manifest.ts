@@ -39,6 +39,17 @@ export default defineManifest({
       default: "umum",
     },
     {
+      key: "salutation",
+      type: "select",
+      label: "Sapaan untuk tamu",
+      help: "Tulisan sebelum nama tamu di karcis dan di awal surat.",
+      options: [
+        { value: "untuk", label: "Untuk (santai)" },
+        { value: "yth", label: "Yth. (resmi)" },
+      ],
+      default: "untuk",
+    },
+    {
       key: "opening",
       type: "textarea",
       label: "Kalimat pembuka",
