@@ -14,11 +14,14 @@ export function Cover({
   center,
   guestName,
   background,
+  photo,
 }: {
   top: ReactNode;
   center: ReactNode;
   guestName: string | null;
   background: ReactNode;
+  /** Foto sampul pasangan; tampil sebagai potret editorial di tengah, di atas latar. */
+  photo?: string;
 }) {
   const { opened, open } = useOpening();
   const [gone, setGone] = useState(false);
@@ -32,11 +35,19 @@ export function Cover({
   if (gone) return null;
 
   return (
-    <section className={s.cover} data-opened={opened} aria-hidden={opened}>
+    <section className={s.cover} data-opened={opened} data-photo={Boolean(photo)} aria-hidden={opened}>
       {background}
       <div className={s.coverInner}>
         <div className={`${s.coverTop} ${s.rise}`}>{top}</div>
-        <div className={`${s.coverCenter} ${s.rise}`}>{center}</div>
+        <div className={`${s.coverCenter} ${s.rise}`}>
+          {photo ? (
+            <figure className={s.portrait}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt="" fetchPriority="high" />
+            </figure>
+          ) : null}
+          {center}
+        </div>
         <div className={`${s.coverBottom} ${s.rise}`}>
           <div className={s.guest}>
             <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>

@@ -54,12 +54,29 @@ export default function SolidEditorial({ invitation, guestName }: TemplateProps)
   } as CSSProperties;
 
   const background = <Background media={opt.background} />;
+  // Potret pasangan hanya tampil di sampul kalau latarnya masih video bunga bawaan.
+  // Kalau klien memasang foto/video sendiri (mis. video prewedding), latar itulah yang jadi sampulnya.
+  const defaultBg = manifest.fields.find((f) => f.key === "background")?.default as MediaValue | undefined;
+  const ownBackground = Boolean(opt.background && opt.background.src !== defaultBg?.src);
+  // "menyatu": satu latar tetap di belakang seluruh halaman, isi bergulir di atasnya.
+  const fixedBg = opt.backgroundMode !== "sampul";
+  const sectionBg = fixedBg ? null : background;
 
   return (
     <OpeningProvider music={mediaUrl(content.music)}>
-      <div className={`${s.root} ${serif.variable} ${sans.variable}`} style={style}>
+      <div
+        className={`${s.root} ${serif.variable} ${sans.variable}`}
+        style={style}
+        data-latar={fixedBg ? "menyatu" : "sampul"}
+      >
+        {fixedBg ? (
+          <div className={s.fixedBg} aria-hidden="true">
+            {background}
+          </div>
+        ) : null}
         <Cover
           background={background}
+          photo={ownBackground ? undefined : mediaUrl(content.coverImage)}
           guestName={guestName}
           top={<Ornament label="Undangan Pernikahan" />}
           center={
@@ -72,7 +89,7 @@ export default function SolidEditorial({ invitation, guestName }: TemplateProps)
 
         {/* Panel kiri di layar lebar: latar + nama, tetap di tempat saat isi di-scroll */}
         <aside className={s.side} aria-hidden="true">
-          {background}
+          {sectionBg}
           <div className={s.sideInner}>
             <Ornament label="Undangan Pernikahan" />
             <Names groom={groom.name} bride={bride.name} />
@@ -82,7 +99,7 @@ export default function SolidEditorial({ invitation, guestName }: TemplateProps)
 
         <main className={s.main}>
           <section className={s.hero}>
-            {background}
+            {sectionBg}
             <div className={s.heroInner}>
               <Ornament label="Kami akan menikah" />
               <Names groom={groom.name} bride={bride.name} as="h2" />
@@ -257,7 +274,7 @@ export default function SolidEditorial({ invitation, guestName }: TemplateProps)
           </section>
 
           <section className={s.closing}>
-            {background}
+            {sectionBg}
             <div className={s.heroInner}>
               <p className={s.lead}>
                 Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa

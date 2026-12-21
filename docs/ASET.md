@@ -13,6 +13,7 @@ Folder: `public/templates/solid-editorial/`
 |---|---|---|---|
 | `latar-bunga-putih.mp4` + `.webp` | https://www.pexels.com/video/delicate-white-flowers-swaying-in-breeze-38493676/ | Pexels | **Latar bawaan.** Dikompres ke 720x1280, diputar maju-mundur supaya loop mulus (19 detik, 0,6 MB). |
 | `latar-ranting-bunga.mp4` + `.webp` | https://www.pexels.com/video/spring-blossom-branches-in-gentle-breeze-31251227/ | Pexels | Alternatif. 720x1280, loop maju-mundur, 2,1 MB. |
+| `prewed.mp4` + `prewed.webp` (storage undangan demo `dimas-laras`, bukan di `public/`) | https://www.pexels.com/video/romantic-wedding-couple-embracing-outdoors-28952503/ | Pexels | **Latar video prewedding untuk demo Minimalist.** Diunggah ke storage `invitation-media/<id undangan>/` seperti unggahan klien. 12 detik pertama, 720x1280, loop maju-mundur 24 detik, 1,5 MB. |
 
 ## Template Signature (Royal Gold, Floral Light, Midnight Dark)
 Folder: `public/demo/signature/`

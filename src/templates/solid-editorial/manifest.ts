@@ -24,6 +24,17 @@ export default defineManifest({
       },
     },
     {
+      key: "backgroundMode",
+      type: "select",
+      label: "Tampilan latar",
+      help: "Latar foto/video bisa ikut terlihat di semua halaman, atau hanya di sampul dan pembuka.",
+      options: [
+        { value: "menyatu", label: "Tampil di semua halaman" },
+        { value: "sampul", label: "Hanya sampul dan pembuka" },
+      ],
+      default: "menyatu",
+    },
+    {
       key: "overlayColor",
       type: "color",
       label: "Warna lapisan",

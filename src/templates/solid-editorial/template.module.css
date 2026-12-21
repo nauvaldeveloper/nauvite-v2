@@ -67,6 +67,77 @@
   );
 }
 
+/* ---------- Latar menyatu: satu foto/video tetap di belakang seluruh halaman ---------- */
+.fixedBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.root[data-latar="menyatu"] {
+  --muted: rgb(244 239 230 / 0.74);
+  --line: rgb(244 239 230 / 0.18);
+  --paper-2: rgb(244 239 230 / 0.08);
+  background: var(--se-accent);
+}
+
+.root[data-latar="menyatu"] .main,
+.root[data-latar="menyatu"] .side {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bagian isi diberi lapisan warna tembus pandang supaya teks terbaca, latar tetap terlihat samar. */
+.root[data-latar="menyatu"] .section {
+  background: color-mix(in srgb, var(--se-accent) 58%, transparent);
+  color: var(--light);
+}
+
+.root[data-latar="menyatu"] .section + .section:not(.dark) {
+  border-top: 0;
+}
+
+/* Semua bagian memakai lapisan yang sama supaya tidak ada garis batas antarbagian. */
+.root[data-latar="menyatu"] .dark {
+  background: color-mix(in srgb, var(--se-accent) 58%, transparent);
+}
+
+.root[data-latar="menyatu"] .choice:not([data-checked="true"]) {
+  color: var(--ink);
+}
+
+/* Logo bank diberi alas terang supaya logo berwarna gelap tetap terlihat. */
+.root[data-latar="menyatu"] .giftLogo {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgb(244 239 230 / 0.94);
+  box-sizing: content-box;
+}
+
+.root[data-latar="menyatu"] .ampersand {
+  color: var(--light);
+}
+
+.root[data-latar="menyatu"] .story::before {
+  background: var(--light);
+}
+
+.root[data-latar="menyatu"] .gift {
+  border: 1px solid var(--line);
+}
+
+.root[data-latar="menyatu"] .button {
+  background: var(--light);
+  border-color: var(--light);
+  color: var(--se-accent) !important;
+}
+
+.root[data-latar="menyatu"] .buttonGhost {
+  border-color: rgb(244 239 230 / 0.6);
+  color: var(--light) !important;
+}
+
 /* ---------- Sampul ---------- */
 .cover {
   position: fixed;
@@ -101,6 +172,69 @@
 
 .coverCenter {
   margin: auto 0;
+}
+
+/* Sampul berfoto: potret pasangan bergaya editorial di atas latar, nama satu baris di bawahnya. */
+.portrait {
+  position: relative;
+  width: min(64vw, 290px, calc((100svh - 400px) * 0.75));
+  margin: 0 auto;
+  padding: 7px;
+  background: rgb(244 239 230 / 0.92);
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.4);
+  animation: portraitIn 1.2s var(--ease) both;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+@keyframes portraitIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.cover[data-photo="true"] .coverInner {
+  padding-top: max(30px, 4.5svh);
+  padding-bottom: max(26px, 4svh);
+}
+
+.cover[data-photo="true"] .names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.24em;
+  margin: 18px 0 10px;
+  font-size: calc(clamp(40px, 11.5vw, 56px) * min(1, 9 / var(--name-len, 1)));
+  line-height: 1.05;
+}
+
+.cover[data-photo="true"] .namesAmp {
+  margin: 0;
+}
+
+.cover[data-photo="true"] .coverBottom {
+  gap: 16px;
+}
+
+.cover .guest {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+/* Sampul tanpa potret (latar foto/video milik klien): nama naik ke sepertiga atas supaya tidak menutup wajah di latar. */
+.cover[data-photo="false"] .coverCenter {
+  margin: 4svh 0 auto;
 }
 
 .coverBottom {
