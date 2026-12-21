@@ -28,6 +28,8 @@ import javaneseKeraton from "./javanese-keraton/manifest";
 import javaneseKeratonTheme from "./javanese-keraton/theme";
 import betawiHeritage from "./betawi-heritage/manifest";
 import betawiHeritageTheme from "./betawi-heritage/theme";
+import batakUlos from "./batak-ulos/manifest";
+import batakUlosTheme from "./batak-ulos/theme";
 
 /**
  * Panjang nama terpanjang (utuh dan per kata), dipakai CSS tema untuk mengecilkan
@@ -74,6 +76,8 @@ function Template(props: TemplateProps) {
       return <Adat {...props} theme={javaneseKeratonTheme} manifest={javaneseKeraton} />;
     case "betawi-heritage":
       return <Adat {...props} theme={betawiHeritageTheme} manifest={betawiHeritage} />;
+    case "batak-ulos":
+      return <Adat {...props} theme={batakUlosTheme} manifest={batakUlos} />;
     case "koran-pagi":
       return <KoranPagi {...props} />;
     case "piringan-hitam":

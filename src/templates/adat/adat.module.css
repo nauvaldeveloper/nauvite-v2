@@ -812,9 +812,12 @@
 
 .eventTitle {
   margin: 0;
+  /* Judul panjang (mis. "Pemberkatan Nikah") mengecil supaya tidak tertutup buket di sudut kartu */
+  padding: 0 18px;
+  text-wrap: balance;
   font-family: var(--il-script);
   font-weight: 400;
-  font-size: 40px;
+  font-size: calc(40px * min(1, 12 / var(--title-len, 1)));
   line-height: 1.2;
   color: var(--dark);
 }

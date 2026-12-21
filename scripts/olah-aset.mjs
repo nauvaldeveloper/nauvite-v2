@@ -70,6 +70,17 @@ const DAFTAR = {
     { dari: "18-pintu-kiri", ke: "pintu-kiri", maks: [600, 1300] },
     { dari: "19-pintu-kanan", ke: "pintu-kanan", maks: [600, 1300] },
   ],
+  "batak-ulos": [
+    { dari: "11-langit", ke: "langit", mode: "penuh", maks: [720, 1280] },
+    { dari: "12-awan", ke: "awan", maks: [900, 600] },
+    { dari: "13-gunung", ke: "gunung", maks: [1000, 500] },
+    { dari: "14-toba", ke: "bukit", maks: [1000, 500] },
+    { dari: "15-depan", ke: "depan", maks: [1000, 500] },
+    { dari: "16-tortor-kiri", ke: "tokoh-kiri", maks: [400, 900], rongga: 300 },
+    { dari: "17-tortor-kanan", ke: "tokoh-kanan", maks: [400, 900], rongga: 300 },
+    { dari: "18-pintu-kiri", ke: "pintu-kiri", maks: [600, 1300] },
+    { dari: "19-pintu-kanan", ke: "pintu-kanan", maks: [600, 1300] },
+  ],
 };
 
 const [, , tema, satu] = process.argv;

@@ -278,7 +278,9 @@ export default function Adat({
                       <Reveal key={i} className={`${s.card} ${s.eventCard} ${i % 2 ? s.rvRight : s.rvLeft}`} style={d(i * 120)}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img className={s.cardCluster} src={a.clusterA} alt="" loading="lazy" />
-                        <h3 className={s.eventTitle}>{event.title}</h3>
+                        <h3 className={s.eventTitle} style={{ "--title-len": event.title.length } as CSSProperties}>
+                          {event.title}
+                        </h3>
                         <div className={s.eventRule} />
                         {date ? <p className={s.eventDate}>{date}</p> : null}
                         {time ? <p>{time}</p> : null}

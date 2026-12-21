@@ -15,6 +15,7 @@ const DEMO_SLUG: Record<string, string> = {
   "sundanese-elegance": "contoh-sundanese-elegance",
   "javanese-keraton": "contoh-javanese-keraton",
   "betawi-heritage": "contoh-betawi-heritage",
+  "batak-ulos": "contoh-batak-ulos",
   "tiket-kereta": "contoh-tiket-kereta",
   bioskop: "contoh-bioskop",
   "album-polaroid": "contoh-album-polaroid",

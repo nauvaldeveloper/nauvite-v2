@@ -159,6 +159,9 @@ Hiasan bunga di landing memakai aset tema Sage Garden (`public/templates/sage-ga
 ## Logo dan identitas (`public/brand/`)
 Logo asli Nauvite dari v1 (`nauvite/assets/images/logo-nauvite.png`, milik Nauvite), dipisahkan dari latar hitam menjadi versi emas/gelap/terang transparan, plus ikon dan gambar preview link. Rincian di `docs/IDENTITAS.md`.
 
+### Batak Ulos
+Folder: `public/templates/batak-ulos/`. Ilustrasi dibuat Claude lewat konektor **Canva AI** (langit, awan, gunung, Danau Toba dengan rumah bolon, tanaman depan, pintu gorga, penari laki-laki) dan **Figma AI** (penari perempuan), 21 Des 2026. File mentah di `aset-mentah/batak-ulos/` (tidak ikut Git). `pintu-kanan` = cermin `pintu-kiri`. Buket, kertas, kelopak, pembatas, dan noda dipakai ulang dari Javanese Keraton. Ornamen SVG di `ornamen/` digambar lewat kode.
+
 ## Lagu demo
 `demo/lagu-demo-1.mp3` di storage Supabase (bucket `invitation-media`), dipakai 22 demo non-adat sejak 25 Nov 2026. Judul belum diketahui; file diunduh pemilik dari `our-wedding.link`. **Lisensi belum dipastikan**, dipakai atas keputusan pemilik. Cara mengganti: `node scripts/lagu-demo.mjs <file.mp3> <nama-baru.mp3> <slug ...>`.
 
