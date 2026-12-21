@@ -42,6 +42,8 @@ export default defineAdatTheme({
     // ke belakang rumah bolon supaya tidak ada celah langit di antaranya
     "--mountain-scale-side": "1.9",
     "--mountain-shift-side": "-12%",
+    // Lapisan depan di desktop memakai bagian bawah gambar (sawah/tepi danau), bukan ujung atap
+    "--front-papan-pos": "bottom",
   },
   sceneLook: "papan",
   scene: {

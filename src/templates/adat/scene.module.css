@@ -799,7 +799,9 @@
 
 .scene[data-look="papan"] .frontImg {
   background-size: 120% auto;
-  background-position: center top;
+  /* Tema yang gambar bukitnya berisi atap rumah adat di bagian atas (Batak, Minang) memakai bagian bawahnya */
+  background-position: center var(--front-papan-pos, top);
+  display: var(--front-papan-display, block);
   transform: scaleX(-1);
   filter: saturate(0.8) brightness(0.92);
   animation: none;

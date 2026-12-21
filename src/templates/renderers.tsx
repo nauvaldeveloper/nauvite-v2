@@ -30,6 +30,8 @@ import betawiHeritage from "./betawi-heritage/manifest";
 import betawiHeritageTheme from "./betawi-heritage/theme";
 import batakUlos from "./batak-ulos/manifest";
 import batakUlosTheme from "./batak-ulos/theme";
+import minangSongket from "./minang-songket/manifest";
+import minangSongketTheme from "./minang-songket/theme";
 
 /**
  * Panjang nama terpanjang (utuh dan per kata), dipakai CSS tema untuk mengecilkan
@@ -78,6 +80,8 @@ function Template(props: TemplateProps) {
       return <Adat {...props} theme={betawiHeritageTheme} manifest={betawiHeritage} />;
     case "batak-ulos":
       return <Adat {...props} theme={batakUlosTheme} manifest={batakUlos} />;
+    case "minang-songket":
+      return <Adat {...props} theme={minangSongketTheme} manifest={minangSongket} />;
     case "koran-pagi":
       return <KoranPagi {...props} />;
     case "piringan-hitam":

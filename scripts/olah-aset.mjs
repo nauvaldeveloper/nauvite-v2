@@ -81,6 +81,17 @@ const DAFTAR = {
     { dari: "18-pintu-kiri", ke: "pintu-kiri", maks: [600, 1300] },
     { dari: "19-pintu-kanan", ke: "pintu-kanan", maks: [600, 1300] },
   ],
+  "minang-songket": [
+    { dari: "02-buket-kiri-atas", ke: "buket-kiri", maks: [700, 900] },
+    { dari: "03-buket-kanan-atas", ke: "buket-kanan", maks: [700, 900] },
+    { dari: "04-buket-bingkai-a", ke: "buket-bingkai-a", maks: [520, 560] },
+    { dari: "05-buket-bingkai-b", ke: "buket-bingkai-b", maks: [620, 420] },
+    { dari: "11-langit", ke: "langit", mode: "penuh", maks: [720, 1280] },
+    { dari: "13-gunung", ke: "gunung", maks: [1000, 500] },
+    { dari: "14-rumah-gadang", ke: "bukit", maks: [1000, 500] },
+    // Penari, tanaman depan, pembatas, dan pintu dari Figma AI sudah transparan: diolah langsung
+    // (lihat docs/ASET.md), tidak lewat skrip ini supaya piring putih penari tidak ikut terbuang.
+  ],
 };
 
 const [, , tema, satu] = process.argv;
