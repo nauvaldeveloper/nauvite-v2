@@ -50,6 +50,8 @@ export default function GaleriSeni({ invitation, guestName }: TemplateProps) {
   const groomName = groom.name || "Mempelai Pria";
   const brideName = bride.name || "Mempelai Wanita";
   const cover = mediaUrl(content.coverImage);
+  // Halaman pertama memakai foto lain dari galeri supaya tidak mengulang foto sampul.
+  const heroPhoto = content.gallery.map((g) => mediaUrl(g)).find((g) => g && g !== cover) ?? cover;
   const video = youtubeId(content.youtubeUrl);
 
   const items = [
@@ -66,13 +68,10 @@ export default function GaleriSeni({ invitation, guestName }: TemplateProps) {
     <OpeningProvider music={mediaUrl(content.music)}>
       <div className={`${s.root} ${PALETTE[o.palette] ?? s.putih} ${serif.variable} ${sans.variable}`}>
         <Cover guest={guestName ?? "Bapak/Ibu/Saudara/i"} photo={cover}>
-          <p className={s.kicker}>Pameran tunggal</p>
-          <h1 className={s.coverNames}>
-            <span>{groomName}</span>
-            <i>&amp;</i>
-            <span>{brideName}</span>
+          <h1 className={s.brassNames}>
+            {groomName} <i>&amp;</i> {brideName}
           </h1>
-          {longDate ? <p className={s.coverDate}>{longDate}</p> : null}
+          {longDate ? <p className={s.brassDate}>{longDate}</p> : null}
         </Cover>
 
         <main className={s.main}>
@@ -89,9 +88,9 @@ export default function GaleriSeni({ invitation, guestName }: TemplateProps) {
             <div className={s.painting}>
               <div className={`${s.frame} ${s.frameGold} ${s.frameBig}`}>
                 <div className={s.mat}>
-                  {cover ? (
+                  {heroPhoto ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={cover} alt={title} />
+                    <img src={heroPhoto} alt={title} />
                   ) : (
                     <div className={s.blank} />
                   )}

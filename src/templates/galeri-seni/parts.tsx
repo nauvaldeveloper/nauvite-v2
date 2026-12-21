@@ -6,7 +6,7 @@ import { IconEnvelope } from "@/components/invitation/icons";
 import s from "./template.module.css";
 
 /**
- * Urutan buka di CSS: tali beludru terlepas dan jatuh (0 - 0,8 dtk), lampu padam,
+ * Urutan buka di CSS: plakat dan tulisan memudar, lukisan mendekat (0,1 - 1,2 dtk),
  * layar menggelap penuh (0,6 - 1,15 dtk). Di halaman pertama lampu galeri lalu menyala berkedip.
  */
 const OPEN_MS = 1250;
@@ -24,8 +24,8 @@ function Lamps() {
 }
 
 /**
- * Sampul: dinding galeri bertuliskan nama, lukisan (foto pengantin) yang masih ditutup kain
- * beludru, tali pembatas, dan papan undangan untuk tamu. Saat dibuka kain tersingkap.
+ * Sampul: lukisan close-up (foto pengantin) dalam bingkai emas tebal di bawah lampu sorot,
+ * plakat kuningan berisi nama dan tanggal, lalu nama tamu. Saat dibuka lukisan mendekat dan lampu padam.
  */
 export function Cover({ children, guest, photo }: { children: ReactNode; guest: string; photo?: string }) {
   const { opened, open } = useOpening();
@@ -42,36 +42,23 @@ export function Cover({ children, guest, photo }: { children: ReactNode; guest: 
 
   return (
     <section className={s.cover} data-opened={opened} aria-hidden={opened}>
-      <Lamps />
-      <span className={s.floor} aria-hidden="true" />
+      <span className={s.coverSpot} aria-hidden="true" />
       <span className={s.grain} aria-hidden="true" />
-      <div className={s.coverText}>{children}</div>
-      <div className={s.veiled}>
-        <div className={`${s.frame} ${s.frameGold}`}>
-          <div className={s.mat}>
-            {photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={photo} alt="" />
-            ) : (
-              <div className={s.blank} />
-            )}
-          </div>
+      <p className={`${s.kicker} ${s.coverText}`}>Pameran tunggal</p>
+      <div className={s.closeFrame}>
+        <div className={s.closeInner}>
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photo} alt="" fetchPriority="high" />
+          ) : (
+            <div className={s.blank} />
+          )}
         </div>
-        <span className={s.veil} aria-hidden="true" />
       </div>
-      <div className={s.rope}>
-        <span className={`${s.post} ${s.postLeft}`} aria-hidden="true" />
-        <span className={`${s.post} ${s.postRight}`} aria-hidden="true" />
-        <div className={s.swing}>
-          <svg className={s.ropeLine} viewBox="0 0 340 80" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 4Q170 80 340 4" vectorEffect="non-scaling-stroke" />
-            <path className={s.ropeSheen} d="M0 2Q170 76 340 2" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <div className={s.sign}>
-            <p>Undangan khusus untuk</p>
-            <p className={s.signName}>{guest}</p>
-          </div>
-        </div>
+      <div className={s.brass}>{children}</div>
+      <div className={s.coverGuest}>
+        <p>Kepada Yth.</p>
+        <p>{guest}</p>
       </div>
       <button type="button" className={`${s.button} ${s.coverButton}`} onClick={open} disabled={opened}>
         <IconEnvelope /> Buka undangan
