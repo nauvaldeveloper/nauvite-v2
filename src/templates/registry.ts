@@ -12,6 +12,7 @@ import islamiZamrud from "./islami-zamrud/manifest";
 import baliDewata from "./bali-dewata/manifest";
 import sageGarden from "./sage-garden/manifest";
 import dustyRose from "./dusty-rose/manifest";
+import dustyBlue from "./dusty-blue/manifest";
 import lavenderMist from "./lavender-mist/manifest";
 import koranPagi from "./koran-pagi/manifest";
 import piringanHitam from "./piringan-hitam/manifest";
@@ -47,6 +48,7 @@ export const TEMPLATES = [
   baliDewata,
   sageGarden,
   dustyRose,
+  dustyBlue,
   lavenderMist,
   suratCinta,
   koranPagi,

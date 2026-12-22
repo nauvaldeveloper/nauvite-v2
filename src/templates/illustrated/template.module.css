@@ -999,6 +999,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+.giftLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.giftAddress {
+  max-width: 320px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
 .giftCard .buttonGhost {
   margin-top: 12px;
 }

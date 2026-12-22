@@ -83,6 +83,8 @@ export default function Illustrated({
   const calendar = firstEvent ? googleCalendarUrl(firstEvent, `${groom.name} & ${bride.name}`) : null;
   const video = youtubeId(content.youtubeUrl);
   const islami = opt.greeting === "islami";
+  const gAddr = content.giftAddress;
+  const hasGifts = content.gifts.length > 0 || Boolean(gAddr);
 
   const names = (
     <h1 className={s.names}>
@@ -329,7 +331,7 @@ export default function Illustrated({
             <Wave />
             <div className={s.leafTexture} />
             <div className={s.inner}>
-              {content.gifts.length > 0 ? (
+              {hasGifts ? (
                 <>
                   <Reveal className={s.rv}>
                     <h2 className={s.heading}>{L.gifts}</h2>
@@ -356,12 +358,25 @@ export default function Illustrated({
                         </Reveal>
                       );
                     })}
+                    {gAddr ? (
+                      <Reveal className={`${s.card} ${s.giftCard} ${s.rvZoom}`} style={d(content.gifts.length * 120)}>
+                        <p className={s.giftLabel}>Kirim hadiah</p>
+                        {gAddr.recipient ? <p className={s.bankName}>{gAddr.recipient}</p> : null}
+                        <p className={`${s.muted} ${s.giftAddress}`}>{gAddr.address}</p>
+                        {gAddr.phone ? <p className={s.muted}>{gAddr.phone}</p> : null}
+                        <CopyButton
+                          value={[gAddr.recipient, gAddr.address, gAddr.phone].filter(Boolean).join("\n")}
+                          className={s.buttonGhost}
+                          label="Salin Alamat"
+                        />
+                      </Reveal>
+                    ) : null}
                   </div>
                 </>
               ) : null}
 
               <Reveal className={s.rv}>
-                <h2 className={`${s.heading} ${content.gifts.length ? s.headingGap : ""}`}>{L.wishes}</h2>
+                <h2 className={`${s.heading} ${hasGifts ? s.headingGap : ""}`}>{L.wishes}</h2>
               </Reveal>
               <Reveal className={`${s.card} ${s.formCard} ${s.rv}`} style={d(100)}>
                 <WishForm

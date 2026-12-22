@@ -21,6 +21,8 @@ import sageGarden from "./sage-garden/manifest";
 import sageGardenTheme from "./sage-garden/theme";
 import dustyRose from "./dusty-rose/manifest";
 import dustyRoseTheme from "./dusty-rose/theme";
+import dustyBlue from "./dusty-blue/manifest";
+import dustyBlueTheme from "./dusty-blue/theme";
 import lavenderMist from "./lavender-mist/manifest";
 import lavenderMistTheme from "./lavender-mist/theme";
 import sundaneseElegance from "./sundanese-elegance/manifest";
@@ -75,6 +77,8 @@ function Template(props: TemplateProps) {
       return <Illustrated {...props} theme={sageGardenTheme} manifest={sageGarden} />;
     case "dusty-rose":
       return <Illustrated {...props} theme={dustyRoseTheme} manifest={dustyRose} />;
+    case "dusty-blue":
+      return <Illustrated {...props} theme={dustyBlueTheme} manifest={dustyBlue} />;
     case "lavender-mist":
       return <Illustrated {...props} theme={lavenderMistTheme} manifest={lavenderMist} />;
     case "sundanese-elegance":
