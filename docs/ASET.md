@@ -66,6 +66,20 @@ Pexels (lisensi Pexels), satu pasangan dengan pengantin wanita berhijab, fotogra
 | `story1.webp`, `mempelai-pria.webp`, `mempelai-wanita.webp` (dipotong dari foto ini) | https://www.pexels.com/photo/31619526/ |
 | `story2.webp` | https://www.pexels.com/photo/31619535/ |
 
+## Foto demo pasangan berbusana adat Bali (`public/demo/pasangan-4/`)
+Pexels (lisensi Pexels), beberapa fotografer (sebagian besar Ricky S, `story2` oleh Arjun Adinata), lihat tautan per file. Diunduh 22 Des 2026. Nama file sama dengan `pasangan-2/`. Dipakai `contoh-bali-dewata`.
+
+| File | Sumber |
+|---|---|
+| `gallery1.webp` (sampul), `og.jpg` | https://www.pexels.com/photo/34932592/ |
+| `gallery2.webp` | https://www.pexels.com/photo/992711/ |
+| `gallery3.webp`, `mempelai-wanita.webp` (dipotong) | https://www.pexels.com/photo/34905640/ |
+| `gallery4.webp` | https://www.pexels.com/photo/34885369/ |
+| `gallery5.webp` | https://www.pexels.com/photo/30700718/ |
+| `gallery6.webp`, `mempelai-pria.webp` (dipotong) | https://www.pexels.com/photo/34905639/ |
+| `story1.webp` | https://www.pexels.com/photo/31659394/ |
+| `story2.webp` | https://www.pexels.com/photo/30720681/ |
+
 ## Foto undangan demo Clean (`dimas-laras`)
 Folder: `public/demo/`. Semua dari Pexels (lisensi Pexels), dikompres ke WebP.
 
@@ -181,6 +195,9 @@ Folder: `public/templates/minang-songket/`. Ilustrasi dibuat Claude lewat konekt
 
 ### Islami Zamrud
 Folder: `public/templates/islami-zamrud/`. Ilustrasi dibuat Claude lewat konektor **Figma AI**, 21 Des 2026: langit fajar dengan bulan sabit, bukit berkabut dengan kubah jauh, masjid berkubah hijau dengan taman dan kolam, tanaman depan, lentera kuningan (dipakai sebagai "tokoh", tanpa ilustrasi manusia), pintu kayu berpola bintang delapan, buket mawar putih dan blush, untaian bunga, serta pita hijau bersulam. File mentah di `aset-mentah/islami-zamrud/` (tidak ikut Git). `pintu-kanan`, `tokoh-kanan`, dan `buket-kanan` = cermin sisi kirinya. Kertas, awan, kelopak, dan noda dipakai ulang dari Minang Songket (`kelopak-3` diwarnai ulang jadi merah muda). Ornamen SVG di `ornamen/` (kubah, bulan sabit, bintang delapan, lentera gantung) digambar lewat kode.
+
+### Bali Dewata
+Folder: `public/templates/bali-dewata/`. Ilustrasi dibuat Claude lewat konektor **Figma AI**, 22 Des 2026: langit fajar, Gunung Agung, sawah bertingkat dengan candi bentar, meru, dan penjor, tanaman depan (kamboja dan kembang sepatu), pintu kori merah berukir emas, penari Legong (kiri) dan Baris (kanan), buket kamboja dengan janur, kamboja dengan kain poleng, untaian kamboja, serta pita poleng. File mentah di `aset-mentah/bali-dewata/` (tidak ikut Git). `pintu-kanan` dan `buket-kanan` = cermin sisi kirinya. Kertas, awan, kelopak, dan noda dipakai ulang dari Islami Zamrud. Ornamen SVG di `ornamen/` (atap meru bertingkat, kamboja emas, patra, lamak janur) digambar lewat kode.
 
 ## Lagu demo
 `demo/lagu-demo-1.mp3` di storage Supabase (bucket `invitation-media`), dipakai 22 demo non-adat sejak 25 Nov 2026. Judul belum diketahui; file diunduh pemilik dari `our-wedding.link`. **Lisensi belum dipastikan**, dipakai atas keputusan pemilik. Cara mengganti: `node scripts/lagu-demo.mjs <file.mp3> <nama-baru.mp3> <slug ...>`.

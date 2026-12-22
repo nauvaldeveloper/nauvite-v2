@@ -34,6 +34,8 @@ import minangSongket from "./minang-songket/manifest";
 import minangSongketTheme from "./minang-songket/theme";
 import islamiZamrud from "./islami-zamrud/manifest";
 import islamiZamrudTheme from "./islami-zamrud/theme";
+import baliDewata from "./bali-dewata/manifest";
+import baliDewataTheme from "./bali-dewata/theme";
 
 /**
  * Panjang nama terpanjang (utuh dan per kata), dipakai CSS tema untuk mengecilkan
@@ -86,6 +88,8 @@ function Template(props: TemplateProps) {
       return <Adat {...props} theme={minangSongketTheme} manifest={minangSongket} />;
     case "islami-zamrud":
       return <Adat {...props} theme={islamiZamrudTheme} manifest={islamiZamrud} />;
+    case "bali-dewata":
+      return <Adat {...props} theme={baliDewataTheme} manifest={baliDewata} />;
     case "koran-pagi":
       return <KoranPagi {...props} />;
     case "piringan-hitam":

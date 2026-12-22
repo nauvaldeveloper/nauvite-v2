@@ -9,6 +9,7 @@ import javaneseKeraton from "./javanese-keraton/manifest";
 import batakUlos from "./batak-ulos/manifest";
 import minangSongket from "./minang-songket/manifest";
 import islamiZamrud from "./islami-zamrud/manifest";
+import baliDewata from "./bali-dewata/manifest";
 import sageGarden from "./sage-garden/manifest";
 import dustyRose from "./dusty-rose/manifest";
 import lavenderMist from "./lavender-mist/manifest";
@@ -42,6 +43,7 @@ export const TEMPLATES = [
   batakUlos,
   minangSongket,
   islamiZamrud,
+  baliDewata,
   sageGarden,
   dustyRose,
   lavenderMist,
