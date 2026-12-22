@@ -14,6 +14,7 @@ import sageGarden from "./sage-garden/manifest";
 import dustyRose from "./dusty-rose/manifest";
 import dustyBlue from "./dusty-blue/manifest";
 import melatiPutih from "./melati-putih/manifest";
+import burgundy from "./burgundy/manifest";
 import lavenderMist from "./lavender-mist/manifest";
 import koranPagi from "./koran-pagi/manifest";
 import piringanHitam from "./piringan-hitam/manifest";
@@ -51,6 +52,7 @@ export const TEMPLATES = [
   dustyRose,
   dustyBlue,
   melatiPutih,
+  burgundy,
   lavenderMist,
   suratCinta,
   koranPagi,

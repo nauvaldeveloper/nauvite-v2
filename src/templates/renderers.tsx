@@ -25,6 +25,8 @@ import dustyBlue from "./dusty-blue/manifest";
 import dustyBlueTheme from "./dusty-blue/theme";
 import melatiPutih from "./melati-putih/manifest";
 import melatiPutihTheme from "./melati-putih/theme";
+import burgundy from "./burgundy/manifest";
+import burgundyTheme from "./burgundy/theme";
 import lavenderMist from "./lavender-mist/manifest";
 import lavenderMistTheme from "./lavender-mist/theme";
 import sundaneseElegance from "./sundanese-elegance/manifest";
@@ -83,6 +85,8 @@ function Template(props: TemplateProps) {
       return <Illustrated {...props} theme={dustyBlueTheme} manifest={dustyBlue} />;
     case "melati-putih":
       return <Illustrated {...props} theme={melatiPutihTheme} manifest={melatiPutih} />;
+    case "burgundy":
+      return <Illustrated {...props} theme={burgundyTheme} manifest={burgundy} />;
     case "lavender-mist":
       return <Illustrated {...props} theme={lavenderMistTheme} manifest={lavenderMist} />;
     case "sundanese-elegance":
