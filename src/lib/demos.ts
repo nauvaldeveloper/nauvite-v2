@@ -12,6 +12,7 @@ const DEMO_SLUG: Record<string, string> = {
   "sage-garden": "contoh-sage-garden",
   "dusty-rose": "contoh-dusty-rose",
   "dusty-blue": "contoh-dusty-blue",
+  "melati-putih": "contoh-melati-putih",
   "lavender-mist": "contoh-lavender-mist",
   "sundanese-elegance": "contoh-sundanese-elegance",
   "javanese-keraton": "contoh-javanese-keraton",

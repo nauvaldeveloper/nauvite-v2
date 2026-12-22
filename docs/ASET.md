@@ -135,6 +135,9 @@ Demo `contoh-dusty-rose` memakai foto Pexels `public/demo/signature/` (sejak 21 
 ## Template Premium Dusty Blue (`dusty-blue`)
 Folder: `public/templates/dusty-blue/`. Ilustrasi dibuat Claude lewat konektor **Figma AI** (22 Des 2026): buket sudut kiri dan kanan (hortensia biru, mawar putih, eukaliptus, pampas), rangkaian bingkai A dan B, pembatas, noda, kertas, serta kelopak hortensia dan mawar putih. File mentah di `aset-mentah/dusty-blue/` (tidak ikut Git). `kelopak-2` (daun eukaliptus) dipakai ulang dari Dusty Rose. Demo `contoh-dusty-blue` memakai foto Pexels `public/demo/pasangan-2/`.
 
+
+## Template Premium Melati Putih (`melati-putih`)
+Folder: `public/templates/melati-putih/`. Ilustrasi dibuat Claude lewat konektor **Figma AI** (22 Des 2026): buket sudut kiri dan kanan (melati, sedap malam, mawar putih, anggrek, daun pandan, roncean melati menjuntai), rangkaian bingkai A dan B, pembatas roncean melati, noda, kertas, serta kelopak melati, daun, dan kelopak mawar putih. File mentah di `aset-mentah/melati-putih/` (tidak ikut Git). Demo `contoh-melati-putih` memakai foto Pexels `public/demo/pasangan-3/`.
 ## Template Premium Lavender Mist (`lavender-mist`)
 Folder: `public/templates/lavender-mist/`. Ilustrasi dibuat pemilik dengan **Canva AI** lewat prompt singkat "versi ungu soft dari Sage" (13 Nov 2026). File mentah di `aset-mentah/lavender-mist/` (tidak ikut Git), sudah diberi nama standar; tiga gambar tambahan disimpan dengan awalan `cadangan-`.
 Semua latar putih dihapus lewat skrip. `buket-kanan` = cermin dari `03` (aslinya buket sudut kiri). Belum ada gambar kertas dan kelopak ke-3 dari Canva: `kertas.webp` dibuat dari kertas Sage Garden yang warnanya digeser ke lilac, `kelopak-3.webp` dari kelopak 1 yang dicerminkan dan diberi warna lebih merah muda. Total 438 KB.
