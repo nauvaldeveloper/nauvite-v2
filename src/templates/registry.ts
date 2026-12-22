@@ -22,6 +22,7 @@ import bioskop from "./bioskop/manifest";
 import albumPolaroid from "./album-polaroid/manifest";
 import lengkungBoho from "./lengkung-boho/manifest";
 import senjaPantai from "./senja-pantai/manifest";
+import kebunTeh from "./kebun-teh/manifest";
 import galeriSeni from "./galeri-seni/manifest";
 import pasporCinta from "./paspor-cinta/manifest";
 import sampulMajalah from "./sampul-majalah/manifest";
@@ -56,6 +57,7 @@ export const TEMPLATES = [
   albumPolaroid,
   lengkungBoho,
   senjaPantai,
+  kebunTeh,
   galeriSeni,
   pasporCinta,
   sampulMajalah,

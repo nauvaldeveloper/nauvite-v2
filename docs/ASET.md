@@ -167,6 +167,9 @@ Tanpa file gambar: ilustrasi SVG buatan sendiri di `src/templates/herbarium/art.
 ## Tema Piringan Hitam (`piringan-hitam`)
 Tanpa file gambar: ilustrasi SVG buatan sendiri di `src/templates/piringan-hitam/art.tsx`. Font Shrikhand dan Figtree dari Google Fonts (OFL).
 
+## Tema Kebun Teh (`kebun-teh`)
+Tanpa file gambar: bukit teh, pohon pelindung, pondok, kabut, dan pucuk teh semuanya SVG/CSS buatan sendiri di `src/templates/kebun-teh/`. Font Lora dan Nunito Sans dari Google Fonts (lisensi OFL). Demo memakai foto `signature/`, `pasangan-2/`, dan `pasangan-3/`.
+
 ## Tema Koran Pagi (`koran-pagi`)
 Tanpa file gambar: ilustrasi SVG buatan sendiri di `src/templates/koran-pagi/art.tsx`. Font Grenze Gotisch, Frank Ruhl Libre, Source Serif 4, Archivo Narrow dari Google Fonts (OFL).
 

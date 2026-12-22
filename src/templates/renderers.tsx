@@ -13,6 +13,7 @@ import Bioskop from "./bioskop/Template";
 import AlbumPolaroid from "./album-polaroid/Template";
 import LengkungBoho from "./lengkung-boho/Template";
 import SenjaPantai from "./senja-pantai/Template";
+import KebunTeh from "./kebun-teh/Template";
 import GaleriSeni from "./galeri-seni/Template";
 import PasporCinta from "./paspor-cinta/Template";
 import SampulMajalah from "./sampul-majalah/Template";
@@ -108,6 +109,8 @@ function Template(props: TemplateProps) {
       return <LengkungBoho {...props} />;
     case "senja-pantai":
       return <SenjaPantai {...props} />;
+    case "kebun-teh":
+      return <KebunTeh {...props} />;
     case "galeri-seni":
       return <GaleriSeni {...props} />;
     case "paspor-cinta":
