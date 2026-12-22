@@ -128,6 +128,13 @@ const gift = z
   }))
   .refine((g) => g.accountNumber !== "");
 
+/** Alamat kirim kado. Kosong (tanpa alamat) dianggap tidak ada. */
+const giftAddress = z
+  .object({ recipient: optStr, address: str, phone: optStr })
+  .refine((a) => a.address !== "")
+  .optional()
+  .catch(undefined);
+
 /** Array yang membuang item rusak satu per satu, bukan seluruh array. */
 function list<T extends z.ZodType>(item: T) {
   return z
@@ -154,6 +161,7 @@ export const invitationContentSchema = z
       z.union([z.string().min(1), z.object({ url: z.string().min(1) }).transform((g) => g.url)]),
     ),
     gifts: list(gift),
+    giftAddress,
     music: optStr,
     youtubeUrl: optStr,
     quotes: optStr,
@@ -173,6 +181,7 @@ export const invitationContentSchema = z
     stories: [],
     gallery: [],
     gifts: [],
+    giftAddress: undefined,
     music: undefined,
     youtubeUrl: undefined,
     quotes: undefined,

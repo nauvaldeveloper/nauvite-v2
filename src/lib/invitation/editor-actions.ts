@@ -100,6 +100,9 @@ export async function saveInvitationContent(invitationId: string, payload: unkno
     stories: d.stories,
     gallery: d.gallery,
     gifts: d.gifts.filter((g) => g.accountNumber),
+    giftAddress: d.giftAddress?.address
+      ? { recipient: d.giftAddress.recipient || undefined, address: d.giftAddress.address, phone: d.giftAddress.phone || undefined }
+      : undefined,
     quotes: d.quotes,
     quotesSource: d.quotesSource,
     coverImage: d.coverImage,

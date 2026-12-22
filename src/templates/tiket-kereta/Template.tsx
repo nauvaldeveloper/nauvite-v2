@@ -60,6 +60,7 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
   const groomName = groom.name || "Mempelai Pria";
   const brideName = bride.name || "Mempelai Wanita";
   // Papan stasiun memuat nama lengkap; ukuran hurufnya mengikuti nama terpanjang dari keduanya
+  const gAddr = content.giftAddress;
   const signLen = Math.max((groom.fullname || groom.name || "").length, (bride.fullname || bride.name || "").length, 1);
   const pair = groomName + brideName;
   const video = youtubeId(content.youtubeUrl);
@@ -138,8 +139,12 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
             </div>
             <Reveal className={`${s.heroText} ${s.reveal}`}>
               <p>Kami akan menikah</p>
-              <h2 className={s.names}>
-                {groomName} <i>&amp;</i> {brideName}
+              {/* Nama pria, "&", dan nama wanita masing-masing di baris sendiri */}
+              <h2
+                className={s.names}
+                style={{ "--name-len": Math.max(groomName.length, brideName.length) } as CSSProperties}
+              >
+                <span>{groomName}</span> <i>&amp;</i> <span>{brideName}</span>
               </h2>
               {dateText ? <p className={s.heroDate}>{dateText}</p> : null}
             </Reveal>
@@ -247,7 +252,7 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
             </section>
           ) : null}
 
-          {content.gifts.length > 0 ? (
+          {content.gifts.length > 0 || content.giftAddress ? (
             <section id="kado" className={`${s.section} ${s.gifts}`}>
               <h2 className={s.heading}>Tanda kasih</h2>
               <p className={s.lead}>Doa Anda sudah lebih dari cukup. Bagi yang ingin menitipkan bekal perjalanan:</p>
@@ -270,6 +275,21 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
                     </Reveal>
                   );
                 })}
+                {gAddr ? (
+                  <Reveal className={`${s.luggage} ${s.reveal}`}>
+                    <div>
+                      <p className={s.giftLabel}>Kirim hadiah</p>
+                      {gAddr.recipient ? <p className={s.recipient}>{gAddr.recipient}</p> : null}
+                      <p className={s.address}>{gAddr.address}</p>
+                      {gAddr.phone ? <p>{gAddr.phone}</p> : null}
+                      <CopyButton
+                        value={[gAddr.recipient, gAddr.address, gAddr.phone].filter(Boolean).join("\n")}
+                        className={s.ghost}
+                        label="Salin alamat"
+                      />
+                    </div>
+                  </Reveal>
+                ) : null}
               </div>
             </section>
           ) : null}
@@ -307,7 +327,9 @@ export default function TiketKereta({ invitation, guestName }: TemplateProps) {
             </Reveal>
             <p>Terima kasih sudah mengantar kami. Sampai jumpa di peron.</p>
             {o.greeting === "islami" ? <p>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
-            <p className={s.footerNames}>{title}</p>
+            <p className={s.footerNames}>
+              <span>{groomName}</span> <i>&amp;</i> <span>{brideName}</span>
+            </p>
             <PartnerCredit partner={invitation.partner} />
             <p>
               Dibuat dengan <Link href="/">Nauvite</Link>

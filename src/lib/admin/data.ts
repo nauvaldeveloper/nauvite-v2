@@ -176,7 +176,8 @@ export async function getWishStats(invitationId: string) {
     hadir: rows.filter((r) => r.attendance === "hadir").length,
     tamuHadir: rows.filter((r) => r.attendance === "hadir").reduce((n, r) => n + r.guest_count, 0),
     tidakHadir: rows.filter((r) => r.attendance === "tidak_hadir").length,
-    belumPasti: rows.filter((r) => r.attendance === "belum_pasti").length,
+    // Termasuk ucapan tanpa pilihan kehadiran (kehadiran tidak wajib sejak 22 Des 2026)
+    belumPasti: rows.filter((r) => r.attendance !== "hadir" && r.attendance !== "tidak_hadir").length,
   };
 }
 

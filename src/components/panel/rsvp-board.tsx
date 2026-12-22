@@ -25,7 +25,8 @@ const FILTERS = [
   { value: "semua", label: "Semua" },
   { value: "hadir", label: "Hadir" },
   { value: "tidak_hadir", label: "Tidak hadir" },
-  { value: "belum_pasti", label: "Belum pasti" },
+  // Ucapan tanpa pilihan kehadiran, termasuk "Belum pasti" dari ucapan lama
+  { value: "belum", label: "Belum konfirmasi" },
 ];
 
 const timeFmt = new Intl.DateTimeFormat("id-ID", {
@@ -53,12 +54,13 @@ export function RsvpBoard({ rows: initialRows, title, slug }: { rows: RsvpRow[];
       hadir: hadir.length,
       orang: hadir.reduce((n, r) => n + r.guestCount, 0),
       tidak: rows.filter((r) => r.attendance === "tidak_hadir").length,
-      belum: rows.filter((r) => r.attendance === "belum_pasti").length,
+      belum: rows.filter((r) => r.attendance !== "hadir" && r.attendance !== "tidak_hadir").length,
     };
   }, [rows]);
 
   const shown = rows.filter((r) => {
-    if (filter !== "semua" && r.attendance !== filter) return false;
+    if (filter === "belum" && (r.attendance === "hadir" || r.attendance === "tidak_hadir")) return false;
+    if (filter !== "semua" && filter !== "belum" && r.attendance !== filter) return false;
     const s = q.trim().toLowerCase();
     return !s || r.name.toLowerCase().includes(s) || (r.message ?? "").toLowerCase().includes(s);
   });
@@ -96,7 +98,7 @@ export function RsvpBoard({ rows: initialRows, title, slug }: { rows: RsvpRow[];
         [{ value: "Hadir" }, { value: stats.hadir }],
         [{ value: "Jumlah orang hadir" }, { value: stats.orang }],
         [{ value: "Tidak hadir" }, { value: stats.tidak }],
-        [{ value: "Belum pasti" }, { value: stats.belum }],
+        [{ value: "Belum konfirmasi" }, { value: stats.belum }],
       ];
       await writeExcelFile([header, ...data, ...summary], {
         sheet: "RSVP",
@@ -117,7 +119,7 @@ export function RsvpBoard({ rows: initialRows, title, slug }: { rows: RsvpRow[];
         {[
           ["Ucapan masuk", stats.total],
           ["Tidak hadir", stats.tidak],
-          ["Belum pasti", stats.belum],
+          ["Belum konfirmasi", stats.belum],
         ].map(([label, value]) => (
           <div key={label} className="rounded-2xl border border-line bg-card p-3.5 sm:p-5">
             <p className="text-[12px] font-semibold text-muted sm:text-[13px]">{label}</p>

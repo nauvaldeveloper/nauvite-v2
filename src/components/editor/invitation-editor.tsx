@@ -25,6 +25,7 @@ const SECTIONS = [
 
 const EMPTY_EVENT: EditorEvent = { title: "", date: "", startTime: "08:00", endTime: "Selesai" };
 const EMPTY_STORY: EditorStory = { title: "" };
+const EMPTY_ADDRESS = { recipient: "", address: "", phone: "" };
 const EMPTY_GIFT: EditorGift = { bank: "", accountNumber: "", accountName: "" };
 
 export function InvitationEditor({
@@ -248,6 +249,37 @@ export function InvitationEditor({
               </div>
             )}
           />
+        {manifest.giftAddress ? (
+            <div className="mt-6 border-t border-ink/10 pt-5">
+              <p className="font-semibold">Alamat kirim kado</p>
+              <p className="mt-1 text-[13px] text-muted">Opsional. Untuk tamu yang ingin mengirim hadiah. Kosongkan alamat kalau tidak perlu.</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <Field label="Nama penerima">
+                  <Input
+                    value={data.giftAddress?.recipient ?? ""}
+                    onChange={(e) => update({ giftAddress: { ...EMPTY_ADDRESS, ...data.giftAddress, recipient: e.target.value } })}
+                  />
+                </Field>
+                <Field label="Nomor HP penerima" hint="Opsional, untuk kurir.">
+                  <Input
+                    inputMode="tel"
+                    value={data.giftAddress?.phone ?? ""}
+                    onChange={(e) => update({ giftAddress: { ...EMPTY_ADDRESS, ...data.giftAddress, phone: e.target.value } })}
+                  />
+                </Field>
+                <div className="sm:col-span-2">
+                  <Field label="Alamat lengkap">
+                    <Textarea
+                      rows={3}
+                      value={data.giftAddress?.address ?? ""}
+                      onChange={(e) => update({ giftAddress: { ...EMPTY_ADDRESS, ...data.giftAddress, address: e.target.value } })}
+                      placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos"
+                    />
+                  </Field>
+                </div>
+              </div>
+            </div>
+          ) : null}
         </Section>
 
         <Section

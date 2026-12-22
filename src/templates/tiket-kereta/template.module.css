@@ -739,11 +739,20 @@
 
 .names {
   margin: 4px 0 8px !important;
-  font-size: clamp(34px, 10vw, 52px);
+  /* Nama panjang mengecil sedikit supaya tidak pecah jadi banyak baris */
+  font-size: max(30px, calc(clamp(34px, 10vw, 52px) * min(1, 13 / var(--name-len, 1))));
+  line-height: 1.12;
   color: var(--accent);
 }
 
+.names span,
 .names i {
+  display: block;
+  text-wrap: balance;
+}
+
+.names i {
+  margin: 2px 0;
   font-style: normal;
   font-weight: 500;
   font-size: 0.8em;
@@ -1214,6 +1223,30 @@
   overflow-wrap: anywhere;
 }
 
+/* Label alamat kirim kado (nama bank tanpa logo tetap memakai gaya <b> bawaan) */
+.giftLabel {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--tk-cond), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.recipient {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.address {
+  margin-top: 2px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
 .luggage .ghost {
   margin-top: 12px;
   border-color: currentColor;
@@ -1366,6 +1399,19 @@
   font-size: 34px;
   line-height: 1.2;
   color: var(--accent);
+}
+
+/* Sama seperti judul pembuka: nama, "&", nama di baris sendiri */
+.footerNames span,
+.footerNames i {
+  display: block;
+  text-wrap: balance;
+}
+
+.footerNames i {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.8em;
 }
 
 @media (min-width: 900px) {

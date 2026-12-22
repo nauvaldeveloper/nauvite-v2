@@ -218,7 +218,7 @@ export default async function InvitationDetail({ params, searchParams }: PagePro
                 ))}
               </dl>
               {stats.belumPasti ? (
-                <p className="mt-3 text-[13px] text-muted">{stats.belumPasti} tamu belum pasti.</p>
+                <p className="mt-3 text-[13px] text-muted">{stats.belumPasti} ucapan tanpa konfirmasi kehadiran.</p>
               ) : null}
             </Card>
           </div>

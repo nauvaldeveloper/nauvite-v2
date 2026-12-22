@@ -67,12 +67,20 @@ const gift = z.object({
   accountName: text(80),
 });
 
+const giftAddress = z.object({
+  recipient: text(80),
+  address: text(300),
+  phone: text(30),
+});
+
 export const editorPayloadSchema = z.object({
   couple: z.object({ groom: person, bride: person }),
   events: z.array(event).max(6),
   stories: z.array(story).max(10),
   gallery: z.array(mediaPath).max(24),
   gifts: z.array(gift).max(5),
+  /** Alamat kirim kado (opsional). Disimpan hanya kalau alamatnya diisi. */
+  giftAddress: giftAddress.optional(),
   quotes: optional(600),
   quotesSource: optional(80),
   coverImage: mediaPath.optional(),
@@ -91,3 +99,4 @@ export type EditorPerson = z.input<typeof person>;
 export type EditorEvent = z.input<typeof event>;
 export type EditorStory = z.input<typeof story>;
 export type EditorGift = z.input<typeof gift>;
+export type EditorGiftAddress = z.input<typeof giftAddress>;

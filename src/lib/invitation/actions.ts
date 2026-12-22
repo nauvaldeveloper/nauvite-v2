@@ -15,9 +15,8 @@ export type WishFormState = {
 const wishSchema = z.object({
   name: z.string().trim().min(1, "Nama wajib diisi").max(60, "Nama terlalu panjang"),
   message: z.string().trim().max(500, "Ucapan maksimal 500 huruf"),
-  attendance: z.enum(["hadir", "tidak_hadir", "belum_pasti"], {
-    error: "Pilih konfirmasi kehadiran",
-  }),
+  // Kehadiran tidak wajib: tamu boleh hanya mengirim doa. "belum_pasti" tidak ditawarkan lagi.
+  attendance: z.enum(["hadir", "tidak_hadir"]).optional(),
   guestCount: z.coerce.number().int().min(1).max(20).catch(1),
 });
 
@@ -33,7 +32,7 @@ export async function submitWish(
   const parsed = wishSchema.safeParse({
     name: formData.get("name") ?? "",
     message: formData.get("message") ?? "",
-    attendance: formData.get("attendance") ?? undefined,
+    attendance: formData.get("attendance") || undefined,
     guestCount: formData.get("guestCount") ?? 1,
   });
   if (!parsed.success) {
@@ -43,6 +42,10 @@ export async function submitWish(
       errors[key] ??= issue.message;
     }
     return { status: "error", errors };
+  }
+
+  if (!parsed.data.attendance && !parsed.data.message) {
+    return { status: "error", errors: { message: "Tulis ucapan atau pilih konfirmasi kehadiran" } };
   }
 
   const notSaved = { status: "ok" as const, message: "Ini masih contoh, jadi ucapannya belum disimpan." };
@@ -60,7 +63,7 @@ export async function submitWish(
       invitation_id: invitation.id,
       name,
       message: message || null,
-      attendance,
+      attendance: attendance ?? null,
       guest_count: attendance === "hadir" ? guestCount : 1,
     });
 

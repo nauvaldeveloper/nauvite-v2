@@ -70,6 +70,9 @@ async function Content({ params }: PageProps<"/editor/[id]">) {
     stories: c.stories,
     gallery: c.gallery,
     gifts: c.gifts.map((g) => ({ bank: g.bank, accountNumber: g.accountNumber, accountName: g.accountName })),
+    giftAddress: c.giftAddress
+      ? { recipient: c.giftAddress.recipient ?? "", address: c.giftAddress.address, phone: c.giftAddress.phone ?? "" }
+      : undefined,
     quotes: c.quotes,
     quotesSource: c.quotesSource,
     coverImage: c.coverImage,

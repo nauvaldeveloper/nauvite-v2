@@ -15,6 +15,7 @@ export default defineManifest({
     biru: { background: "#a9cbd6", accent: "#1f5a78", text: "#173341" },
     jambu: { background: "#ecb3a8", accent: "#97304a", text: "#3d1a24" },
   },
+  giftAddress: true,
   version: 1,
   fields: [
     {

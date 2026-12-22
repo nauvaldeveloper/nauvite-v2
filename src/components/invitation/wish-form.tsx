@@ -22,7 +22,6 @@ export type WishFormClasses = Partial<
 const ATTENDANCE = [
   { value: "hadir", label: "Hadir" },
   { value: "tidak_hadir", label: "Tidak hadir" },
-  { value: "belum_pasti", label: "Belum pasti" },
 ] as const;
 
 /** Form ucapan + konfirmasi kehadiran. Tampilan diatur template lewat `cls`. */
@@ -72,7 +71,7 @@ export function WishForm({
       </div>
 
       <fieldset className={cls.field}>
-        <legend className={cls.label}>Konfirmasi kehadiran</legend>
+        <legend className={cls.label}>Konfirmasi kehadiran (boleh dilewati)</legend>
         <div className={cls.choices}>
           {ATTENDANCE.map((a) => (
             <label key={a.value} className={cls.choice} data-checked={attendance === a.value}>
@@ -82,6 +81,10 @@ export function WishForm({
                 value={a.value}
                 checked={attendance === a.value}
                 onChange={() => setAttendance(a.value)}
+                // Ketuk pilihan yang sama sekali lagi untuk membatalkan (kehadiran tidak wajib)
+                onClick={() => {
+                  if (attendance === a.value) setAttendance("");
+                }}
               />
               {a.label}
             </label>

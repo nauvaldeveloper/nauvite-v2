@@ -101,6 +101,11 @@ export type TemplateManifest = {
   swatch: { background: string; accent: string; text: string };
   /** Warna untuk tiap nilai isian `palette`, dipakai gambar preview WhatsApp. */
   paletteSwatches?: Record<string, { background: string; accent: string; text: string }>;
+  /**
+   * Tema sudah menampilkan alamat kirim kado di bagian amplop. Isian alamat di editor
+   * hanya muncul untuk tema yang mendukung, supaya klien tidak mengisi sesuatu yang tidak tampil.
+   */
+  giftAddress?: boolean;
   /** Naikkan kalau isian berubah besar, supaya data lama bisa disesuaikan. */
   version: number;
   fields: readonly TemplateField[];
