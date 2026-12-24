@@ -234,9 +234,9 @@ export default function SolidEditorial({ invitation, guestName }: TemplateProps)
                         <p className={s.giftBank}>{gift.bank}</p>
                       );
                     })()}
-                    <p className={s.giftNumber}>{gift.accountNumber}</p>
+                    {gift.accountNumber ? <p className={s.giftNumber}>{gift.accountNumber}</p> : null}
                     <p className={s.muted}>a.n. {gift.accountName}</p>
-                    <CopyButton value={gift.accountNumber} className={s.buttonGhost} />
+                    {gift.accountNumber ? <CopyButton value={gift.accountNumber} className={s.buttonGhost} /> : null}
                     {gift.qris ? <GiftQris src={mediaUrl(gift.qris)} name={gift.bank} className={s.buttonGhost} /> : null}
                   </Reveal>
                 ))}

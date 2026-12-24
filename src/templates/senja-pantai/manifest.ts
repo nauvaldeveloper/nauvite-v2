@@ -55,6 +55,13 @@ export default defineManifest({
       default: true,
     },
     {
+      key: "coverLow",
+      type: "toggle",
+      label: "Foto sampul agak turun",
+      help: "Beri ruang di atas foto sampul untuk nama, kalau kepala atau wajah tertutup tulisan.",
+      default: false,
+    },
+    {
       key: "waves",
       type: "toggle",
       label: "Ombak bergerak",

@@ -115,7 +115,7 @@ const gift = z
   .object({
     bank: optStr,
     bankName: optStr, // nama lain di data demo v1
-    accountNumber: str,
+    accountNumber: optStr,
     accountName: optStr,
     accountHolder: optStr,
     logo: optStr,
@@ -124,12 +124,13 @@ const gift = z
   })
   .transform((g) => ({
     bank: g.bank ?? g.bankName ?? "",
-    accountNumber: g.accountNumber,
+    accountNumber: g.accountNumber ?? "",
     accountName: g.accountName ?? g.accountHolder ?? "",
     logo: g.logo,
     qris: g.qris,
   }))
-  .refine((g) => g.accountNumber !== "");
+  // Boleh tanpa nomor kalau ada QRIS.
+  .refine((g) => g.accountNumber !== "" || Boolean(g.qris));
 
 /** Alamat kirim kado. Kosong (tanpa alamat) dianggap tidak ada. */
 const giftAddress = z

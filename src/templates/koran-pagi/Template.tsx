@@ -269,9 +269,9 @@ export default function KoranPagi({ invitation, guestName }: TemplateProps) {
                           <b>{gift.bank}</b>
                         </p>
                       )}
-                      <p className={s.account}>{gift.accountNumber}</p>
+                      {gift.accountNumber ? <p className={s.account}>{gift.accountNumber}</p> : null}
                       {gift.accountName ? <p>a.n. {gift.accountName}</p> : null}
-                      <CopyButton value={gift.accountNumber} className={s.ghost} label="Salin nomor" />
+                      {gift.accountNumber ? <CopyButton value={gift.accountNumber} className={s.ghost} label="Salin nomor" /> : null}
                       {gift.qris ? <GiftQris src={mediaUrl(gift.qris)} name={gift.bank} className={s.ghost} /> : null}
                     </Reveal>
                   );

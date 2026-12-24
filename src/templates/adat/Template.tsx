@@ -381,9 +381,9 @@ export default function Adat({
                           ) : (
                             <p className={s.bankName}>{gift.bank}</p>
                           )}
-                          <p className={s.accountNumber}>{gift.accountNumber}</p>
+                          {gift.accountNumber ? <p className={s.accountNumber}>{gift.accountNumber}</p> : null}
                           <p className={s.muted}>a.n. {gift.accountName}</p>
-                          <CopyButton value={gift.accountNumber} className={s.buttonGhost} label="Salin Nomor" />
+                          {gift.accountNumber ? <CopyButton value={gift.accountNumber} className={s.buttonGhost} label="Salin Nomor" /> : null}
                           {gift.qris ? <GiftQris src={mediaUrl(gift.qris)} name={gift.bank} className={s.buttonGhost} /> : null}
                         </Reveal>
                       );

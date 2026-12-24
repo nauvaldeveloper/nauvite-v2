@@ -259,7 +259,7 @@ export function InvitationEditor({
                   className="w-28 shrink-0"
                 />
                 <p className="pt-1 text-[13px] leading-relaxed text-muted">
-                  Gambar QRIS (opsional). Tamu bisa memindai atau menyimpannya lewat tombol &quot;Tampilkan QRIS&quot;. Unggah gambar asli tanpa dipotong.
+                  Gambar QRIS (opsional). Tamu bisa memindai atau menyimpannya lewat tombol &quot;Tampilkan QRIS&quot;. Unggah gambar asli tanpa dipotong. Kalau pakai QRIS saja, nomor rekening boleh dikosongkan.
                 </p>
               </div>
               </div>

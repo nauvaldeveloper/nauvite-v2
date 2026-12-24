@@ -69,6 +69,7 @@ export default function SenjaPantai({ invitation, guestName }: TemplateProps) {
         className={`${s.root} ${PALETTE[o.palette] ?? s.jingga} ${serif.variable} ${sans.variable}`}
         data-waves={o.waves}
         data-sun={o.sun}
+        data-cover-low={o.coverLow}
       >
         <Cover guest={guestName ?? "Bapak/Ibu/Saudara/i"} photo={cover}>
           <p className={s.coverKicker}>Undangan pernikahan</p>
@@ -227,9 +228,9 @@ export default function SenjaPantai({ invitation, guestName }: TemplateProps) {
                       ) : (
                         <b>{gift.bank}</b>
                       )}
-                      <p className={s.account}>{gift.accountNumber}</p>
+                      {gift.accountNumber ? <p className={s.account}>{gift.accountNumber}</p> : null}
                       {gift.accountName ? <p>a.n. {gift.accountName}</p> : null}
-                      <CopyButton value={gift.accountNumber} className={s.ghost} label="Salin nomor rekening" />
+                      {gift.accountNumber ? <CopyButton value={gift.accountNumber} className={s.ghost} label="Salin nomor rekening" /> : null}
                       {gift.qris ? <GiftQris src={mediaUrl(gift.qris)} name={gift.bank} className={s.ghost} /> : null}
                     </Reveal>
                   );

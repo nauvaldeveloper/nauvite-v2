@@ -100,7 +100,7 @@ export async function saveInvitationContent(invitationId: string, payload: unkno
     events: d.events,
     stories: d.stories,
     gallery: d.gallery,
-    gifts: d.gifts.filter((g) => g.accountNumber),
+    gifts: d.gifts.filter((g) => g.accountNumber || g.qris),
     giftAddress: d.giftAddress?.address
       ? { recipient: d.giftAddress.recipient || undefined, address: d.giftAddress.address, phone: d.giftAddress.phone || undefined }
       : undefined,

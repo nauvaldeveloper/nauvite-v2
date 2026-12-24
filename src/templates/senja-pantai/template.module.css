@@ -1623,3 +1623,12 @@
 .root[data-sun="false"] .footerSky {
   padding-bottom: 36px;
 }
+
+/* Foto sampul agak turun (pilihan tema): ruang di atas untuk nama, tepi atas foto memudar ke langit. */
+.root[data-cover-low="true"] .cover[data-photo="true"] .coverPhoto {
+  top: 11svh;
+  height: calc(100% - 11svh);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10svh);
+  mask-image: linear-gradient(180deg, transparent 0, #000 10svh);
+}
