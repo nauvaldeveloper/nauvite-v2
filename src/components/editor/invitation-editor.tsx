@@ -228,7 +228,7 @@ export function InvitationEditor({
           </Section>
         ) : null}
 
-        <Section id="amplop" title="Amplop digital" hint="Rekening atau dompet digital. Logo BCA, Mandiri, BNI, BRI, BSI, DANA, OVO, dan GoPay muncul otomatis.">
+        <Section id="amplop" title="Amplop digital" hint="Rekening atau dompet digital, bisa ditambah gambar QRIS. Logo BCA, Mandiri, BNI, BRI, BSI, DANA, OVO, dan GoPay muncul otomatis.">
           <ListEditor
             items={data.gifts ?? []}
             onChange={(gifts) => update({ gifts })}
@@ -236,6 +236,7 @@ export function InvitationEditor({
             addLabel="Tambah rekening"
             max={5}
             render={(g, set) => (
+              <div className="grid gap-4">
               <div className="grid gap-4 sm:grid-cols-3">
                 <Field label="Bank / dompet digital">
                   <Input value={g.bank ?? ""} onChange={(e) => set({ ...g, bank: e.target.value })} placeholder="BCA" />
@@ -246,6 +247,21 @@ export function InvitationEditor({
                 <Field label="Atas nama">
                   <Input value={g.accountName ?? ""} onChange={(e) => set({ ...g, accountName: e.target.value })} />
                 </Field>
+              </div>
+              <div className="flex items-start gap-4">
+                <MediaInput
+                  invitationId={invitationId}
+                  value={g.qris}
+                  onChange={(p) => set({ ...g, qris: p })}
+                  aspect="aspect-square"
+                  fit="contain"
+                  label="QRIS"
+                  className="w-28 shrink-0"
+                />
+                <p className="pt-1 text-[13px] leading-relaxed text-muted">
+                  Gambar QRIS (opsional). Tamu bisa memindai atau menyimpannya lewat tombol &quot;Tampilkan QRIS&quot;. Unggah gambar asli tanpa dipotong.
+                </p>
+              </div>
               </div>
             )}
           />

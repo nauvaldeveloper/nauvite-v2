@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { OpeningProvider } from "@/components/invitation/opening";
 import { Countdown } from "@/components/invitation/countdown";
 import { CopyButton } from "@/components/invitation/copy-button";
+import { GiftQris } from "@/components/invitation/gift-qris";
 import { Reveal } from "@/components/invitation/reveal";
 import { WishForm } from "@/components/invitation/wish-form";
 import { WishList } from "@/components/invitation/wish-list";
@@ -236,6 +237,7 @@ export default function SolidEditorial({ invitation, guestName }: TemplateProps)
                     <p className={s.giftNumber}>{gift.accountNumber}</p>
                     <p className={s.muted}>a.n. {gift.accountName}</p>
                     <CopyButton value={gift.accountNumber} className={s.buttonGhost} />
+                    {gift.qris ? <GiftQris src={mediaUrl(gift.qris)} name={gift.bank} className={s.buttonGhost} /> : null}
                   </Reveal>
                 ))}
               </div>

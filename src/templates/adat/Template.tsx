@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { OpeningProvider } from "@/components/invitation/opening";
 import { Countdown } from "@/components/invitation/countdown";
 import { CopyButton } from "@/components/invitation/copy-button";
+import { GiftQris } from "@/components/invitation/gift-qris";
 import { IconCalendar, IconPin, SocialIcon } from "@/components/invitation/icons";
 import { Reveal } from "@/components/invitation/reveal";
 import { WishForm } from "@/components/invitation/wish-form";
@@ -383,6 +384,7 @@ export default function Adat({
                           <p className={s.accountNumber}>{gift.accountNumber}</p>
                           <p className={s.muted}>a.n. {gift.accountName}</p>
                           <CopyButton value={gift.accountNumber} className={s.buttonGhost} label="Salin Nomor" />
+                          {gift.qris ? <GiftQris src={mediaUrl(gift.qris)} name={gift.bank} className={s.buttonGhost} /> : null}
                         </Reveal>
                       );
                     })}

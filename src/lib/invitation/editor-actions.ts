@@ -66,6 +66,7 @@ export async function saveInvitationContent(invitationId: string, payload: unkno
     ...d.gallery,
     ...d.stories.map((s) => s.image),
     d.thanksPhoto,
+    ...d.gifts.map((g) => g.qris),
   ];
   if (!paths.every(okPath)) return { status: "error", message: "Ada file yang bukan milik undangan ini." };
 

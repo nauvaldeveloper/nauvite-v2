@@ -3,6 +3,7 @@ import Link from "next/link";
 import { OpeningProvider } from "@/components/invitation/opening";
 import { Countdown } from "@/components/invitation/countdown";
 import { CopyButton } from "@/components/invitation/copy-button";
+import { GiftQris } from "@/components/invitation/gift-qris";
 import { IconCalendar, IconPin, SocialIcon } from "@/components/invitation/icons";
 import { Reveal } from "@/components/invitation/reveal";
 import { WishForm } from "@/components/invitation/wish-form";
@@ -257,6 +258,7 @@ export default function Signature({
                     <p className={s.accountNumber}>{gift.accountNumber}</p>
                     {gift.accountName ? <p className={s.accountName}>a.n. {gift.accountName}</p> : null}
                     <CopyButton value={gift.accountNumber} className={s.ghostButton} label="Salin nomor rekening" />
+                    {gift.qris ? <GiftQris src={mediaUrl(gift.qris)} name={gift.bank} className={s.ghostButton} /> : null}
                   </Reveal>
                 ))}
               </div>

@@ -1037,3 +1037,8 @@
     transform: none;
   }
 }
+
+/* Jarak antara tombol salin dan tombol QRIS */
+.gift .buttonGhost + .buttonGhost {
+  margin-left: 8px;
+}

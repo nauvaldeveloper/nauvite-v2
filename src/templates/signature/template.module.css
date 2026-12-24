@@ -949,3 +949,8 @@
   text-align: center !important;
   color: var(--muted);
 }
+
+/* Tombol QRIS di bawah tombol salin */
+.giftCard .ghostButton + .ghostButton {
+  margin-top: 10px;
+}

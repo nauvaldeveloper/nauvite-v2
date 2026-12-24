@@ -119,12 +119,15 @@ const gift = z
     accountName: optStr,
     accountHolder: optStr,
     logo: optStr,
+    /** Gambar QRIS (opsional), ditampilkan lewat tombol "Tampilkan QRIS". */
+    qris: optStr,
   })
   .transform((g) => ({
     bank: g.bank ?? g.bankName ?? "",
     accountNumber: g.accountNumber,
     accountName: g.accountName ?? g.accountHolder ?? "",
     logo: g.logo,
+    qris: g.qris,
   }))
   .refine((g) => g.accountNumber !== "");
 

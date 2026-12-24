@@ -65,6 +65,7 @@ const gift = z.object({
   bank: text(40),
   accountNumber: text(40),
   accountName: text(80),
+  qris: mediaPath.optional(),
 });
 
 const giftAddress = z.object({

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { OpeningProvider } from "@/components/invitation/opening";
 import { Countdown } from "@/components/invitation/countdown";
 import { CopyButton } from "@/components/invitation/copy-button";
+import { GiftQris } from "@/components/invitation/gift-qris";
 import { GuideDock } from "@/components/invitation/guide-dock";
 import { IconCalendar, IconPin, SocialIcon } from "@/components/invitation/icons";
 import { Reveal } from "@/components/invitation/reveal";
@@ -211,6 +212,7 @@ export default function PiringanHitam({ invitation, guestName }: TemplateProps) 
                       </div>
                       <Reels />
                       <CopyButton value={gift.accountNumber} className={s.cassetteButton} label="Salin nomor" />
+                      {gift.qris ? <GiftQris src={mediaUrl(gift.qris)} name={gift.bank} className={s.cassetteButton} /> : null}
                     </Reveal>
                   );
                 })}

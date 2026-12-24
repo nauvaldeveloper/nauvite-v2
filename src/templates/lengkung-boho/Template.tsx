@@ -3,6 +3,7 @@ import Link from "next/link";
 import { OpeningProvider } from "@/components/invitation/opening";
 import { Countdown } from "@/components/invitation/countdown";
 import { CopyButton } from "@/components/invitation/copy-button";
+import { GiftQris } from "@/components/invitation/gift-qris";
 import { GuideDock } from "@/components/invitation/guide-dock";
 import { IconCalendar, IconPin, SocialIcon } from "@/components/invitation/icons";
 import { Reveal } from "@/components/invitation/reveal";
@@ -229,6 +230,7 @@ export default function LengkungBoho({ invitation, guestName }: TemplateProps) {
                       <p className={s.account}>{gift.accountNumber}</p>
                       {gift.accountName ? <p>a.n. {gift.accountName}</p> : null}
                       <CopyButton value={gift.accountNumber} className={s.ghost} label="Salin nomor rekening" />
+                      {gift.qris ? <GiftQris src={mediaUrl(gift.qris)} name={gift.bank} className={s.ghost} /> : null}
                     </Reveal>
                   );
                 })}

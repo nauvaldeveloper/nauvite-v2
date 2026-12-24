@@ -17,6 +17,7 @@ export function MediaInput({
   aspect = "aspect-[4/5]",
   className = "",
   focus = false,
+  fit = "cover",
 }: {
   invitationId: string;
   value?: string | null;
@@ -29,6 +30,8 @@ export function MediaInput({
   className?: string;
   /** Tampilkan tombol "Atur fokus" untuk foto (lihat focus-picker.tsx). */
   focus?: boolean;
+  /** "contain" untuk gambar yang tidak boleh terpotong, mis. QRIS. */
+  fit?: "cover" | "contain";
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -88,7 +91,7 @@ export function MediaInput({
             <video src={url} muted loop autoPlay playsInline className="absolute inset-0 size-full object-cover" />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={url} alt="" className="absolute inset-0 size-full object-cover" />
+            <img src={url} alt="" className={`absolute inset-0 size-full ${fit === "contain" ? "bg-white object-contain p-1" : "object-cover"}`} />
           )
         ) : null}
         <button
