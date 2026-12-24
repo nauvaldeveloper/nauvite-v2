@@ -51,7 +51,7 @@ export default defineManifest({
       key: "sun",
       type: "toggle",
       label: "Hiasan matahari",
-      help: "Matahari di sampul, ikon judul, dan penutup. Matikan kalau foto sampul sudah bernuansa senja.",
+      help: "Matahari di sampul, ikon judul, kartu acara, dan penutup. Matikan kalau foto sampul sudah bernuansa senja.",
       default: true,
     },
     {

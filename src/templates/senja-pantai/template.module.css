@@ -1611,11 +1611,12 @@
   }
 }
 
-/* Hiasan matahari dimatikan (pilihan tema): sampul, kilau di laut, ikon judul, dan penutup. */
+/* Hiasan matahari dimatikan (pilihan tema): sampul, kilau di laut, ikon judul, kartu acara, dan penutup. */
 .root[data-sun="false"] .coverSun,
 .root[data-sun="false"] .glint,
 .root[data-sun="false"] .horizonSun,
-.root[data-sun="false"] .footerSun {
+.root[data-sun="false"] .footerSun,
+.root[data-sun="false"] .eventSky span {
   display: none;
 }
 
