@@ -684,6 +684,7 @@
 }
 
 .cover[data-photo="true"] .coverText {
+  top: max(4svh, 26px);
   bottom: max(5svh, 26px);
   grid-template-rows: auto auto auto 1fr auto auto;
   color: #fff;
@@ -694,6 +695,7 @@
 }
 
 .cover[data-photo="true"] .coverNames {
+  font-size: clamp(36px, 10.5vw, 58px) !important;
   color: #fff;
   text-shadow: 0 2px 26px rgb(0 0 0 / 0.35);
 }
@@ -865,7 +867,7 @@
 
 /* ---------- Halaman pertama ---------- */
 .hero {
-  padding: 0 0 64px;
+  padding: 0 0 36px;
   text-align: center;
 }
 
@@ -1046,7 +1048,7 @@
 
 /* ---------- Pembuka ---------- */
 .intro {
-  padding-top: 40px;
+  padding-top: 24px;
 }
 
 .intro .reveal {
@@ -1607,4 +1609,16 @@
   .cover[data-opened="true"] {
     opacity: 0;
   }
+}
+
+/* Hiasan matahari dimatikan (pilihan tema): sampul, kilau di laut, ikon judul, dan penutup. */
+.root[data-sun="false"] .coverSun,
+.root[data-sun="false"] .glint,
+.root[data-sun="false"] .horizonSun,
+.root[data-sun="false"] .footerSun {
+  display: none;
+}
+
+.root[data-sun="false"] .footerSky {
+  padding-bottom: 36px;
 }

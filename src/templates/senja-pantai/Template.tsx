@@ -68,6 +68,7 @@ export default function SenjaPantai({ invitation, guestName }: TemplateProps) {
       <div
         className={`${s.root} ${PALETTE[o.palette] ?? s.jingga} ${serif.variable} ${sans.variable}`}
         data-waves={o.waves}
+        data-sun={o.sun}
       >
         <Cover guest={guestName ?? "Bapak/Ibu/Saudara/i"} photo={cover}>
           <p className={s.coverKicker}>Undangan pernikahan</p>

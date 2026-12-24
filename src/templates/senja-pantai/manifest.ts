@@ -48,6 +48,13 @@ export default defineManifest({
         "Seperti senja yang selalu kembali setiap hari, kami ingin melangkah bersama untuk seterusnya. Dengan penuh syukur, kami mengundang Anda ke hari pernikahan kami.\n\nKehadiran dan doa restu Anda akan membuat hari itu semakin hangat.",
     },
     {
+      key: "sun",
+      type: "toggle",
+      label: "Hiasan matahari",
+      help: "Matahari di sampul, ikon judul, dan penutup. Matikan kalau foto sampul sudah bernuansa senja.",
+      default: true,
+    },
+    {
       key: "waves",
       type: "toggle",
       label: "Ombak bergerak",
