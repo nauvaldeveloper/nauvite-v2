@@ -33,7 +33,11 @@ export async function compressImage(file: File, maxSide = 1600, quality = 0.82):
   canvas.height = h;
   canvas.getContext("2d")!.drawImage(bitmap, 0, 0, w, h);
   bitmap.close();
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", quality));
+  const toBlob = (type: string) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
+  let blob = await toBlob("image/webp");
+  // Safari lama tidak bisa membuat WebP dan diam-diam mengembalikan PNG besar.
+  // Kalau begitu, pakai JPEG supaya tetap ringan (gambar link WhatsApp gagal tampil kalau kebesaran).
+  if (blob && blob.type !== "image/webp") blob = await toBlob("image/jpeg");
   if (!blob) throw new Error("Browser tidak bisa memproses foto ini.");
   return blob;
 }
@@ -54,8 +58,8 @@ export async function uploadInvitationFile(
   if (kind === "image" && file.type !== "image/gif") {
     try {
       body = await compressImage(file);
-      ext = "webp";
-      contentType = "image/webp";
+      contentType = body.type || "image/webp";
+      ext = contentType === "image/jpeg" ? "jpg" : contentType === "image/png" ? "png" : "webp";
     } catch {
       // Kalau browser tidak bisa mengompres (mis. HEIC di beberapa HP), unggah apa adanya.
     }
