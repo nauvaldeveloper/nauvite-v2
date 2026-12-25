@@ -366,7 +366,7 @@ function EventCard({ event, title, i }: { event: InvitationEvent; title: string;
       {event.location ? <p className={s.place}>{event.location}</p> : null}
       {event.address ? <p className={s.address}>{event.address}</p> : null}
       {event.entertainment ? <p className={s.address}>Hiburan: {event.entertainment}</p> : null}
-      {event.dressCode ? <p className={s.address}>Dress code: {event.dressCode}</p> : null}
+      {event.dressCode ? <p className={s.address}><strong>Dress code:</strong> {event.dressCode}</p> : null}
       <div className={s.actions}>
         {event.mapsUrl ? (
           <a className={s.button} href={event.mapsUrl} target="_blank" rel="noreferrer">
