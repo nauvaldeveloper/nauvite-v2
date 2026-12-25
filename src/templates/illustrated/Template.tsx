@@ -260,6 +260,7 @@ export default function Illustrated({
                         {event.location ? <p className={s.eventPlace}>{event.location}</p> : null}
                         {event.address ? <p className={s.muted}>{event.address}</p> : null}
                         {event.entertainment ? <p className={s.muted}>Hiburan: {event.entertainment}</p> : null}
+                        {event.dressCode ? <p className={s.muted}>Dress code: {event.dressCode}</p> : null}
                         {event.mapsUrl ? (
                           <a className={s.button} href={event.mapsUrl} target="_blank" rel="noreferrer">
                             <IconPin /> {L.map}

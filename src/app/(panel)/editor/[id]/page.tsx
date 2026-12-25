@@ -66,6 +66,7 @@ async function Content({ params }: PageProps<"/editor/[id]">) {
       address: e.address,
       mapsUrl: e.mapsUrl,
       entertainment: e.entertainment,
+      dressCode: e.dressCode,
     })),
     stories: c.stories,
     gallery: c.gallery,

@@ -195,6 +195,12 @@ export default function Signature({
                             <dd>{event.entertainment}</dd>
                           </div>
                         ) : null}
+                        {event.dressCode ? (
+                          <div>
+                            <dt>Dress code</dt>
+                            <dd>{event.dressCode}</dd>
+                          </div>
+                        ) : null}
                       </dl>
                       <div className={s.actions}>
                         {event.mapsUrl ? (

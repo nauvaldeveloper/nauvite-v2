@@ -96,6 +96,7 @@ const event = z.object({
   address: optStr,
   mapsUrl: optStr.transform(safeWebUrl), // link selain http(s) dibuang
   entertainment: optStr,
+  dressCode: optStr,
 }).transform(({ time, ...e }) => {
   if (!e.startTime && time) {
     const [start, end] = time.replace(/\s*WIB\s*$/i, "").split(/\s*-\s*/);

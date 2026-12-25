@@ -52,6 +52,7 @@ const event = z.object({
   address: optional(300),
   mapsUrl: webUrl(500),
   entertainment: optional(200),
+  dressCode: optional(200),
 });
 
 const story = z.object({

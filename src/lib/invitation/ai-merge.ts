@@ -46,6 +46,7 @@ export function mergeAiFill(data: EditorPayload, fill: AiFill): { next: EditorPa
       address: e.address || undefined,
       mapsUrl: e.mapsUrl || undefined,
       entertainment: e.entertainment || undefined,
+      dressCode: e.dressCode || undefined,
     }));
     filled.push(`${next.events.length} acara`);
   }

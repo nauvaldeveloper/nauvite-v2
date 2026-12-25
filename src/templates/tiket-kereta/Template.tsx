@@ -411,6 +411,7 @@ function EventTicket({ event, title }: { event: InvitationEvent; title: string }
         {event.location ? <p className={s.place}>{event.location}</p> : null}
         {event.address ? <p>{event.address}</p> : null}
         {event.entertainment ? <p>Hiburan: {event.entertainment}</p> : null}
+        {event.dressCode ? <p>Dress code: {event.dressCode}</p> : null}
         <div className={s.actions}>
           {event.mapsUrl ? (
             <a className={s.button} href={event.mapsUrl} target="_blank" rel="noreferrer">

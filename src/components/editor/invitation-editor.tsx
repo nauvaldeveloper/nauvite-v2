@@ -150,6 +150,11 @@ export function InvitationEditor({
                     <Input value={ev.entertainment ?? ""} onChange={(e) => set({ ...ev, entertainment: e.target.value })} />
                   </Field>
                 </div>
+                <div className="sm:col-span-2">
+                  <Field label="Dress code" hint="Opsional, mis. Earth tone (putih, krem, cokelat).">
+                    <Input value={ev.dressCode ?? ""} onChange={(e) => set({ ...ev, dressCode: e.target.value })} />
+                  </Field>
+                </div>
               </div>
             )}
           />

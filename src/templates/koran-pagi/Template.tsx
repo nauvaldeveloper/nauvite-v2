@@ -390,6 +390,7 @@ function Agenda({ event, index, title }: { event: InvitationEvent; index: number
           ) : null}
           {event.address ? <p>{event.address}</p> : null}
           {event.entertainment ? <p>Hiburan: {event.entertainment}</p> : null}
+          {event.dressCode ? <p>Dress code: {event.dressCode}</p> : null}
         </div>
       </div>
       <div className={s.actions}>

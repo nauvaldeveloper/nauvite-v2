@@ -159,6 +159,7 @@ export default function SolidEditorial({ invitation, guestName }: TemplateProps)
                       {time ? <p>{time}</p> : null}
                       {event.location ? <p className={s.eventPlace}>{event.location}</p> : null}
                       {event.address ? <p className={s.muted}>{event.address}</p> : null}
+                      {event.dressCode ? <p className={s.muted}>Dress code: {event.dressCode}</p> : null}
                       <div className={s.actions}>
                         {event.mapsUrl ? (
                           <a className={s.button} href={event.mapsUrl} target="_blank" rel="noreferrer">

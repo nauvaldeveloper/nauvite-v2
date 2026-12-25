@@ -31,6 +31,7 @@ export const fillSchema = z.object({
       address: z.string().describe("Alamat lengkap"),
       mapsUrl: z.string().describe("Link Google Maps persis seperti ditulis klien. Kosong kalau tidak ada."),
       entertainment: z.string().describe("Hiburan, kalau disebut"),
+      dressCode: z.string().describe("Dress code atau warna pakaian tamu, kalau disebut"),
     }),
   ),
   stories: z.array(
@@ -90,7 +91,7 @@ const loosePerson = z
 const looseSchema = z.object({
   couple: z.object({ groom: loosePerson, bride: loosePerson }).catch({ groom: loosePerson.parse({}), bride: loosePerson.parse({}) }),
   events: list(
-    z.object({ title: s, date: s, startTime: s, endTime: s, location: s, address: s, mapsUrl: s, entertainment: s }),
+    z.object({ title: s, date: s, startTime: s, endTime: s, location: s, address: s, mapsUrl: s, entertainment: s, dressCode: s }),
   ),
   stories: list(z.object({ title: s, date: s, description: s })),
   gifts: list(z.object({ bank: s, accountNumber: s, accountName: s })),
@@ -142,7 +143,7 @@ const EXAMPLE = {
     groom: { name: "", fullname: "", parentPrefix: "", father: "", mother: "", socialKind: "instagram", socialHandle: "" },
     bride: { name: "", fullname: "", parentPrefix: "", father: "", mother: "", socialKind: "instagram", socialHandle: "" },
   },
-  events: [{ title: "", date: "YYYY-MM-DD", startTime: "HH:MM", endTime: "HH:MM atau Selesai", location: "", address: "", mapsUrl: "", entertainment: "" }],
+  events: [{ title: "", date: "YYYY-MM-DD", startTime: "HH:MM", endTime: "HH:MM atau Selesai", location: "", address: "", mapsUrl: "", entertainment: "", dressCode: "" }],
   stories: [{ title: "", date: "", description: "" }],
   gifts: [{ bank: "", accountNumber: "", accountName: "" }],
   quotes: "",
