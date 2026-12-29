@@ -7,6 +7,18 @@
   margin: 0 auto calc(var(--h) * 0.1);
 }
 
+/* Satu orang di bagian mempelai, pengganti bingkai foto */
+.solo {
+  --h: 350px;
+  margin-top: 8px;
+  margin-bottom: calc(var(--h) * 0.09);
+}
+
+.solo .rangoli {
+  bottom: calc(var(--h) * -0.075);
+  width: calc(var(--h) * 0.72);
+}
+
 .figure {
   position: absolute;
   bottom: 0;

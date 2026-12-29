@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import type { HeroArtProps } from "./couple";
 import type { SelectField, ToggleField } from "../manifest";
 import { illustratedFields, type CoverStyleText, type IllustratedFields, type IllustratedLabels, type IllustratedTheme } from "../illustrated/theme";
 
@@ -90,8 +91,9 @@ export type AdatTheme = IllustratedTheme & {
   /**
    * Ilustrasi pengantin tanpa bingkai untuk gaya sampul "Ilustrasi" (mis. India Mahal).
    * Di HP tampil di halaman pertama menggantikan bingkai foto, di layar lebar di panel pemandangan.
+   * Juga dipakai per orang (`only`) di bagian mempelai kalau fotonya kosong.
    */
-  heroArt?: ComponentType;
+  heroArt?: ComponentType<HeroArtProps>;
   /**
    * Penyesuaian yang hanya berlaku saat `heroArt` tampil, supaya undangan berfoto tidak ikut berubah:
    * `vars` ditambahkan ke variabel tema, `hills` mengganti gambar bukit (nama berkas di folder tema).

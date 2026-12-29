@@ -279,9 +279,9 @@ export default function Adat({
               <Reveal className={s.rv}>
                 <Heading orn={orn} script={aks("couple")} lang={theme.aksaraLang}>{L.couple}</Heading>
               </Reveal>
-              <Person a={a} orn={orn} person={first} role={brideFirst ? "Putri" : "Putra"} from="left" />
+              <Person a={a} orn={orn} person={first} role={brideFirst ? "Putri" : "Putra"} Art={HeroArt} from="left" />
               <Reveal className={`${s.ampersand} ${s.rvBloom}`}>&amp;</Reveal>
-              <Person a={a} orn={orn} person={second} role={brideFirst ? "Putra" : "Putri"} from="right" />
+              <Person a={a} orn={orn} person={second} role={brideFirst ? "Putra" : "Putri"} Art={HeroArt} from="right" />
             </div>
           </section>
 
@@ -509,17 +509,24 @@ function Person({
   person,
   role,
   from,
+  Art,
 }: {
   a: Assets;
   orn: OrnamentAssets;
   person: InvitationPerson;
   role: "Putra" | "Putri";
   from: "left" | "right";
+  /** Ilustrasi pengantin, dipakai kalau foto orang ini kosong. */
+  Art?: AdatTheme["heroArt"];
 }) {
   const parents = parentsText(person, role);
   return (
     <Reveal className={`${s.person} ${from === "left" ? s.rvLeft : s.rvRight}`}>
-      <HouseFrame orn={orn} a={a} src={mediaUrl(person.image)} small />
+      {Art && !person.image ? (
+        <Art only={role === "Putri" ? "wanita" : "pria"} />
+      ) : (
+        <HouseFrame orn={orn} a={a} src={mediaUrl(person.image)} small />
+      )}
       <p className={s.personNick}>{person.name}</p>
       <h3 className={s.personName}>{person.fullname || person.name}</h3>
       {parents ? (

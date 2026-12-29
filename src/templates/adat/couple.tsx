@@ -137,6 +137,9 @@ export function MovingImage({ src, active, children }: { src: string; active: bo
   );
 }
 
+/** Tanpa `only`: berdua. Dengan `only`: satu orang saja, untuk bagian mempelai yang tanpa foto. */
+export type HeroArtProps = { only?: "pria" | "wanita" };
+
 type FigureArt = {
   /** Lebar banding tinggi gambar. */
   ratio: number;
@@ -174,7 +177,8 @@ export function MovingCouple({
   width,
   label,
   ground = `${dir}/rangoli.webp`,
-}: {
+  only,
+}: HeroArtProps & {
   dir: string;
   groom: FigureArt;
   bride: FigureArt;
@@ -185,6 +189,16 @@ export function MovingCouple({
   ground?: string;
 }) {
   const { opened } = useOpening();
+  if (only) {
+    const art = only === "pria" ? groom : bride;
+    return (
+      <div className={`${s.stage} ${s.solo}`} style={{ "--w": art.ratio } as CSSProperties} data-opened={opened} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={s.rangoli} src={ground} alt="" />
+        <Figure dir={dir} name={only} art={{ ...art, height: 100 }} active={opened} />
+      </div>
+    );
+  }
   return (
     <div className={s.stage} style={{ "--w": width } as CSSProperties} data-opened={opened} role="img" aria-label={label}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
