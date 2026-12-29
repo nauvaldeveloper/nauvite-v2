@@ -496,7 +496,7 @@
 }
 
 .hero {
-  padding-top: 120px;
+  padding-top: var(--hero-top, 120px);
 }
 
 /* ---------- Bingkai foto lonjong ---------- */
@@ -814,7 +814,7 @@
 .eventTitle {
   margin: 0;
   /* Judul panjang (mis. "Pemberkatan Nikah") mengecil supaya tidak tertutup buket di sudut kartu */
-  padding: 0 18px;
+  padding: 0 var(--event-title-pad, 18px);
   text-wrap: balance;
   font-family: var(--il-script);
   font-weight: 400;
@@ -1381,12 +1381,17 @@
 .aksara {
   margin: 0 0 2px;
   /* Huruf Arab (tema Islami) jatuh ke Amiri karena aksara daerah tidak punya glyph-nya */
-  font-family: var(--il-aksara), var(--il-arabic), serif;
+  font-family: var(--il-aksara), var(--il-deva), var(--il-arabic), serif;
   font-size: 17px;
   line-height: 1.5;
   letter-spacing: 0.04em;
   color: var(--gold);
   opacity: 0.9;
+}
+
+/* Garis atas Dewanagari harus menyambung, jadi hurufnya tidak boleh direnggangkan. */
+.aksara:lang(hi) {
+  letter-spacing: 0;
 }
 
 .headingDivider {
@@ -1447,7 +1452,18 @@
 
 /* ---------- Foto berbingkai rumah adat ---------- */
 .frameWrap {
-  margin: 4px 0 8px;
+  margin: var(--hero-frame-gap, 4px) 0 8px;
+}
+
+/* Layar lebar: pemandangan ada di panel kiri, jadi jarak di atas foto kembali biasa */
+@media (min-width: 1024px) {
+  .hero {
+    padding-top: 120px;
+  }
+
+  .frameWrap {
+    margin-top: 4px;
+  }
 }
 
 .house {

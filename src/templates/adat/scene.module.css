@@ -94,10 +94,10 @@
 
 .script {
   margin: 0;
-  font-family: var(--il-aksara), serif;
+  font-family: var(--il-aksara), var(--il-deva), serif;
   font-size: 22px;
   line-height: 1.4;
-  color: var(--gold);
+  color: var(--script-color, var(--gold));
 }
 
 .greeting {
@@ -858,6 +858,7 @@
   content: "";
   position: absolute;
   inset: 0;
+  opacity: var(--backdrop-haze, 1);
   background: linear-gradient(180deg, color-mix(in srgb, var(--cream) 55%, transparent) 0%, color-mix(in srgb, var(--cream) 20%, transparent) 40%, color-mix(in srgb, var(--cream) 45%, transparent) 100%);
 }
 
@@ -886,19 +887,24 @@
   background-repeat: no-repeat;
   background-size: var(--mountain-size, cover);
   background-position: var(--mountain-pos, center bottom);
-  filter: saturate(0.65);
+  filter: saturate(var(--backdrop-saturate, 0.65));
 }
 
 .backdropMountain {
+  display: var(--backdrop-mountain-display, block);
   bottom: 30%;
   height: calc(18% * var(--mountain-scale, 1));
 }
 
+/* Tema yang bukitnya bergambar bangunan utuh (India Mahal) menaruhnya di atas foto, bukan di belakangnya */
 .backdropHills {
-  bottom: 0;
-  height: 40%;
+  top: var(--backdrop-hills-top, auto);
+  bottom: var(--backdrop-hills-bottom, 0);
+  height: var(--backdrop-hills-height, 40%);
   background-size: cover;
   background-position: center top;
+  -webkit-mask-image: var(--backdrop-hills-mask, none);
+  mask-image: var(--backdrop-hills-mask, none);
 }
 
 @media (min-width: 1024px) {

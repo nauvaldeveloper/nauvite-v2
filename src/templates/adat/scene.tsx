@@ -25,6 +25,7 @@ export function DoorCover({
   orn,
   scene,
   script,
+  scriptLang = "su",
   labels,
   names,
   guestName,
@@ -37,6 +38,8 @@ export function DoorCover({
   scene: SceneConfig;
   /** Salam dalam aksara daerah (opsional). */
   script?: string;
+  /** Kode bahasa tulisan itu. */
+  scriptLang?: string;
   labels: IllustratedLabels;
   names: ReactNode;
   guestName: string | null;
@@ -76,7 +79,7 @@ export function DoorCover({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={s.boardCrown} src={orn.crown} alt="" />
             {script ? (
-              <p className={s.script} lang="su">
+              <p className={s.script} lang={scriptLang}>
                 {script}
               </p>
             ) : null}
@@ -99,7 +102,7 @@ export function DoorCover({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={s.cardCrown} src={orn.crown} alt="" />
           {script ? (
-            <p className={s.script} lang="su">
+            <p className={s.script} lang={scriptLang}>
               {script}
             </p>
           ) : null}

@@ -59,6 +59,8 @@ export type AdatTheme = IllustratedTheme & {
   scene: SceneConfig;
   /** Tulisan aksara daerah per judul (opsional). Harus dicek penutur asli. */
   aksara?: Partial<Record<HeadingKey, string>>;
+  /** Kode bahasa tulisan di `aksara`, mis. "hi" untuk Dewanagari. Kosong: Sunda ("su"). */
+  aksaraLang?: string;
   /**
    * Gaya sampul dan pemandangan. "papan": pintu penuh layar dengan papan nama berukir
    * (tanpa kartu), foto besar di pemandangan, tokoh lebih kecil, tanpa bunga depan.

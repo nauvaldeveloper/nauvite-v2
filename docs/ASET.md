@@ -80,6 +80,23 @@ Pexels (lisensi Pexels), beberapa fotografer (sebagian besar Ricky S, `story2` o
 | `story1.webp` | https://www.pexels.com/photo/31659394/ |
 | `story2.webp` | https://www.pexels.com/photo/30720681/ |
 
+## Foto demo pasangan berbusana India (`public/demo/pasangan-5/`)
+Pexels (lisensi Pexels), fotografer Radhe Studio. Diunduh 29 Des 2026, sedikit dicerahkan. Dipakai `contoh-india-mahal`. Tautan: `https://www.pexels.com/photo/<nomor>/`.
+
+| File | Nomor foto |
+|---|---|
+| `gallery1.webp` (sampul) | 22591468 |
+| `gallery2.webp` | 22591473 |
+| `gallery3.webp` | 22591461 |
+| `gallery5.webp` | 22591465 |
+| `gallery6.webp` | 22591467 |
+| `gallery7.webp`, `og.jpg` | 22591474 |
+| `gallery8.webp` | 22591477 |
+| `mempelai-pria.webp` (dipotong) | 22591472 |
+| `mempelai-wanita.webp` (dipotong) | 22591466 |
+| `story1.webp` | 22591470 |
+| `story2.webp` | 22591475 |
+
 ## Foto undangan demo Clean (`dimas-laras`)
 Folder: `public/demo/`. Semua dari Pexels (lisensi Pexels), dikompres ke WebP.
 
@@ -210,6 +227,9 @@ Folder: `public/templates/islami-zamrud/`. Ilustrasi dibuat Claude lewat konekto
 
 ### Bali Dewata
 Folder: `public/templates/bali-dewata/`. Ilustrasi dibuat Claude lewat konektor **Figma AI**, 22 Des 2026: langit fajar, Gunung Agung, sawah bertingkat dengan candi bentar, meru, dan penjor, tanaman depan (kamboja dan kembang sepatu), pintu kori merah berukir emas, penari Legong (kiri) dan Baris (kanan), buket kamboja dengan janur, kamboja dengan kain poleng, untaian kamboja, serta pita poleng. File mentah di `aset-mentah/bali-dewata/` (tidak ikut Git). `pintu-kanan` dan `buket-kanan` = cermin sisi kirinya. Kertas, awan, kelopak, dan noda dipakai ulang dari Islami Zamrud. Ornamen SVG di `ornamen/` (atap meru bertingkat, kamboja emas, patra, lamak janur) digambar lewat kode.
+
+### India Mahal
+Folder: `public/templates/india-mahal/`. Ilustrasi dibuat Claude lewat konektor **Figma AI**, 29 Des 2026: langit senja, bukit Aravalli dengan benteng, istana batu merah muda di tepi kolam teratai dengan sepasang gajah berhias, tanaman depan, pintu hijau merak berukir emas, penari Kathak (kiri) dan pemain dhol (kanan), buket marigold dengan bulu merak, untaian marigold dan melati, serta pita kain. File mentah di `aset-mentah/india-mahal/` (tidak ikut Git). Kertas, noda, dan awan dipakai ulang dari Islami Zamrud. Ornamen SVG di `ornamen/` (kubah istana, teratai emas, lengkung jharokha, kisi jaali, ronce marigold) digambar lewat kode. Tulisan Dewanagari memakai font Noto Serif Devanagari (lisensi OFL); sebaiknya dicek penutur Hindi. "Shubh Vivah" dan "Namaste" cocok untuk pernikahan Hindu, sesuaikan kalau kliennya India Muslim, Sikh, atau Kristen.
 
 ## Lagu demo
 `demo/lagu-demo-1.mp3` di storage Supabase (bucket `invitation-media`), dipakai 22 demo non-adat sejak 25 Nov 2026. Judul belum diketahui; file diunduh pemilik dari `our-wedding.link`. **Lisensi belum dipastikan**, dipakai atas keputusan pemilik. Cara mengganti: `node scripts/lagu-demo.mjs <file.mp3> <nama-baru.mp3> <slug ...>`.

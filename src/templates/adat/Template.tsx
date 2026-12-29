@@ -1,4 +1,4 @@
-import { Amiri, Cormorant_Garamond, Mulish, Noto_Sans_Sundanese, Pinyon_Script } from "next/font/google";
+import { Amiri, Cormorant_Garamond, Mulish, Noto_Sans_Sundanese, Noto_Serif_Devanagari, Pinyon_Script } from "next/font/google";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { OpeningProvider } from "@/components/invitation/opening";
@@ -61,6 +61,7 @@ const sans = Mulish({ preload: false, subsets: ["latin"], variable: "--il-sans" 
 const arabic = Amiri({ preload: false, subsets: ["arabic"], weight: "400", variable: "--il-arabic" });
 // Aksara daerah; dimuat hanya saat glyph-nya dipakai.
 const aksara = Noto_Sans_Sundanese({ subsets: ["sundanese"], weight: "400", variable: "--il-aksara", preload: false });
+const dewanagari = Noto_Serif_Devanagari({ subsets: ["devanagari"], variable: "--il-deva", preload: false });
 
 /** Penundaan animasi untuk efek muncul bergiliran. */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -123,7 +124,7 @@ export default function Adat({
   return (
     <OpeningProvider music={mediaUrl(content.music)}>
       <div
-        className={`${s.root} ${script.variable} ${serif.variable} ${sans.variable} ${arabic.variable} ${aksara.variable}`}
+        className={`${s.root} ${script.variable} ${serif.variable} ${sans.variable} ${arabic.variable} ${aksara.variable} ${dewanagari.variable}`}
         style={rootStyle}
       >
         <DoorCover
@@ -131,6 +132,7 @@ export default function Adat({
           orn={orn}
           scene={theme.scene}
           script={aks("greeting")}
+          scriptLang={theme.aksaraLang}
           labels={L}
           names={names}
           guestName={guestName}
@@ -171,7 +173,7 @@ export default function Adat({
 
             <div className={s.inner}>
               <Reveal className={s.rv}>
-                <Kicker script={aks("hero")}>{L.heroKicker}</Kicker>
+                <Kicker script={aks("hero")} lang={theme.aksaraLang}>{L.heroKicker}</Kicker>
               </Reveal>
               <Reveal className={`${s.frameWrap} ${s.rvZoom}`} style={d(150)}>
                 <HouseFrame orn={orn} a={a} src={framePhoto} />
@@ -254,7 +256,7 @@ export default function Adat({
             <img className={`${s.stain} ${s.stainRight} ${s.drift}`} src={a.stain} alt="" loading="lazy" />
             <div className={s.inner}>
               <Reveal className={s.rv}>
-                <Heading orn={orn} script={aks("couple")}>{L.couple}</Heading>
+                <Heading orn={orn} script={aks("couple")} lang={theme.aksaraLang}>{L.couple}</Heading>
               </Reveal>
               <Person a={a} orn={orn} person={groom} role="Putra" from="left" />
               <Reveal className={`${s.ampersand} ${s.rvBloom}`}>&amp;</Reveal>
@@ -269,7 +271,7 @@ export default function Adat({
               <div className={s.leafTexture} />
               <div className={s.inner}>
                 <Reveal className={s.rv}>
-                  <Heading orn={orn} script={aks("events")}>{L.events}</Heading>
+                  <Heading orn={orn} script={aks("events")} lang={theme.aksaraLang}>{L.events}</Heading>
                 </Reveal>
                 <div className={s.events}>
                   {content.events.map((event, i) => {
@@ -309,7 +311,7 @@ export default function Adat({
               <div className={s.paper} />
               <div className={s.inner}>
                 <Reveal className={s.rv}>
-                  <Heading orn={orn} script={aks("story")}>{L.story}</Heading>
+                  <Heading orn={orn} script={aks("story")} lang={theme.aksaraLang}>{L.story}</Heading>
                 </Reveal>
                 <Garland a={a} />
                 <ol className={s.timeline}>
@@ -337,7 +339,7 @@ export default function Adat({
               <div className={s.paper} />
               <div className={s.inner}>
                 <Reveal className={s.rv}>
-                  <Heading orn={orn} script={aks("gallery")}>{L.gallery}</Heading>
+                  <Heading orn={orn} script={aks("gallery")} lang={theme.aksaraLang}>{L.gallery}</Heading>
                 </Reveal>
                 <div className={s.gallery}>
                   {content.gallery.map((src, i) => (
@@ -364,7 +366,7 @@ export default function Adat({
               {content.gifts.length > 0 ? (
                 <>
                   <Reveal className={s.rv}>
-                    <Heading orn={orn} script={aks("gifts")}>{L.gifts}</Heading>
+                    <Heading orn={orn} script={aks("gifts")} lang={theme.aksaraLang}>{L.gifts}</Heading>
                   </Reveal>
                   <Reveal className={s.rv} style={d(100)}>
                     <p className={s.lead}>{L.giftsLead}</p>
@@ -394,7 +396,7 @@ export default function Adat({
               ) : null}
 
               <Reveal className={s.rv}>
-                <Heading orn={orn} script={aks("wishes")} gap={content.gifts.length > 0}>{L.wishes}</Heading>
+                <Heading orn={orn} script={aks("wishes")} lang={theme.aksaraLang} gap={content.gifts.length > 0}>{L.wishes}</Heading>
               </Reveal>
               <Reveal className={`${s.card} ${s.formCard} ${s.rv}`} style={d(100)}>
                 <WishForm
@@ -454,7 +456,7 @@ export default function Adat({
                 </p>
               </Reveal>
               <Reveal className={s.rv} style={d(250)}>
-                <Kicker script={aks("closing")}>{L.closingKicker}</Kicker>
+                <Kicker script={aks("closing")} lang={theme.aksaraLang}>{L.closingKicker}</Kicker>
               </Reveal>
               <Reveal className={s.rv} style={d(350)}>
                 <p className={s.names}>
@@ -570,18 +572,20 @@ function Wave({ flip }: { flip?: boolean }) {
 function Heading({
   orn,
   script,
+  lang = "su",
   gap,
   children,
 }: {
   orn: OrnamentAssets;
   script?: string;
+  lang?: string;
   gap?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className={`${s.headingWrap} ${gap ? s.headingGap : ""}`}>
       {script ? (
-        <p className={s.aksara} lang="su" aria-hidden="true">
+        <p className={s.aksara} lang={lang} aria-hidden="true">
           {script}
         </p>
       ) : null}
@@ -593,11 +597,11 @@ function Heading({
 }
 
 /** Judul kecil (kicker) dengan aksara di atasnya. */
-function Kicker({ script, children }: { script?: string; children: ReactNode }) {
+function Kicker({ script, lang = "su", children }: { script?: string; lang?: string; children: ReactNode }) {
   return (
     <div className={s.kickerWrap}>
       {script ? (
-        <p className={s.aksara} lang="su" aria-hidden="true">
+        <p className={s.aksara} lang={lang} aria-hidden="true">
           {script}
         </p>
       ) : null}

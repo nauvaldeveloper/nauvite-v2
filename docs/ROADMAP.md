@@ -101,4 +101,5 @@ Dashboard database lokal: http://localhost:54323
 - [x] Daftar RSVP lengkap: filter, cari, hapus ucapan spam, ekspor Excel (.xlsx)
 - [x] Landing page: hero dengan video tema asli, katalog berfilter + demo, fitur, Premium, cara pesan, harga (dari Pengaturan), mitra, FAQ, tombol WhatsApp
 - [x] Undangan **khitanan** dan **ulang tahun** (29 Des 2026): manifest punya `occasion`, anak disimpan di `couple.groom` dan `couple.bride` kosong (tanpa migrasi). Teks per acara di `src/lib/invitation/occasion.ts`, bagian isi bersama di `src/templates/acara/`. Tema pertama: Kain Sarung dan Tiup Lilin (Basic, 3 warna), lalu Teman Pesta (ulang tahun kartun, Basic, 5 karakter buatan sendiri). Tombol "Isi dari chat klien" belum mendukung dua acara ini.
+- [x] Tema **India Mahal** (29 Des 2026, Premium, kerangka adat): permintaan calon klien. Kerangka adat sekarang mendukung aksara Dewanagari (`aksaraLang`) dan gambar bangunan utuh di atas foto pada HP (var `--backdrop-hills-*`, `--hero-frame-gap`).
 - [ ] Rilis dan pemindahan data v1
