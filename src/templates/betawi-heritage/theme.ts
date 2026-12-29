@@ -1,4 +1,5 @@
-import { defineAdatTheme } from "../adat/theme";
+import { buildingBackdrop, defineAdatTheme } from "../adat/theme";
+import { BetawiCouple } from "./couple";
 
 /**
  * Betawi Heritage: tema adat Premium ketiga.
@@ -45,8 +46,14 @@ export default defineAdatTheme({
     "--mountain-scale-side": "1.6",
     "--mountain-size": "auto 100%",
     "--mountain-pos": "18% bottom",
+    // Lapisan depan cermin menampilkan atap rumah kedua di bawah layar lebar
+    "--front-papan-display": "none",
   },
   sceneLook: "papan",
+  heroArt: BetawiCouple,
+  heroArtScene: {
+    vars: buildingBackdrop(0.438),
+  },
   scene: {
     greeting: "Selamet Dateng",
     kicker: "Undangan Kawinan",

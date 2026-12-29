@@ -352,12 +352,16 @@
   height: calc(var(--mountain-height) * var(--ms, 1));
   background-size: var(--mountain-size, cover);
   background-position: var(--mountain-pos, center bottom);
+  -webkit-mask-image: var(--mountain-mask-side, none);
+  mask-image: var(--mountain-mask-side, none);
 }
 
 .hills {
   bottom: var(--hills-bottom);
   height: var(--hills-height);
   background-position: center top;
+  -webkit-mask-image: var(--hills-mask-side, none);
+  mask-image: var(--hills-mask-side, none);
 }
 
 /* Foto pasangan di tengah: bingkai kayu beratap julang ngapak, bawahnya tertutup semak depan */
@@ -840,7 +844,7 @@
   position: absolute;
   inset: 0 0 auto;
   z-index: 1;
-  height: min(78svh, 700px);
+  height: var(--backdrop-height, min(78svh, 700px));
   overflow: hidden;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgb(0 0 0 / 0.5) 72%, transparent 100%);

@@ -103,10 +103,10 @@ export function cleanGuestName(raw: string | string[] | undefined): string | nul
   return name || null;
 }
 
-export function coupleTitle(content: InvitationContent): string {
+export function coupleTitle(content: InvitationContent, brideFirst = false): string {
   const g = content.couple.groom.name || "Mempelai Pria";
   const b = content.couple.bride.name || "Mempelai Wanita";
-  return `${g} & ${b}`;
+  return brideFirst ? `${b} & ${g}` : `${g} & ${b}`;
 }
 
 /** Tanggal acara untuk ditampilkan. Data lama v1 yang berupa teks ditampilkan apa adanya. */

@@ -1,4 +1,5 @@
-import { defineAdatTheme } from "../adat/theme";
+import { buildingBackdrop, defineAdatTheme } from "../adat/theme";
+import { JawaCouple } from "./couple";
 
 /**
  * Javanese Keraton: tema adat Premium kedua.
@@ -34,10 +35,16 @@ export default defineAdatTheme({
   vars: {
     // Gunungan bentuknya tinggi, jadi mahkota dibuat sedikit lebih tinggi dari siger
     "--crown-h": "70px",
-    // Di desktop kaki gunung diturunkan supaya tertutup sawah
-    "--mountain-shift-side": "-6%",
+    // Di desktop lapisan gunung dibuat cukup tinggi supaya puncaknya utuh, kakinya tertutup sawah
+    "--mountain-scale-side": "1.75",
+    "--mountain-shift-side": "-14%",
   },
   sceneLook: "papan",
+  heroArt: JawaCouple,
+  heroArtScene: {
+    vars: { ...buildingBackdrop(0.558), "--backdrop-haze": "0.75" },
+    hills: "bangunan.webp",
+  },
   scene: {
     greeting: "Sugeng Rawuh",
     kicker: "Pawiwahan",

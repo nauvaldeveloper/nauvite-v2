@@ -2,7 +2,7 @@ import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { formatLongDate, lastEventDate, mediaUrl } from "@/lib/invitation/format";
-import { occasionOf, OCCASION_TEXT } from "@/lib/invitation/occasion";
+import { isBrideFirst, occasionOf, OCCASION_TEXT } from "@/lib/invitation/occasion";
 import { getPublicWishes, type PublicInvitation } from "@/lib/invitation/public";
 import { resolveOptions } from "@/templates/options";
 import { getManifest } from "@/templates/registry";
@@ -48,6 +48,7 @@ export async function ThankYou({ invitation, guestName }: { invitation: PublicIn
   const parents = [content.couple.groom.father, content.couple.groom.mother].filter(Boolean).join(" & ");
   const groom = content.couple.groom.name || (single ? "Nama anak" : "Mempelai Pria");
   const bride = content.couple.bride.name || "Mempelai Wanita";
+  const [first, second] = !single && isBrideFirst(invitation.templateId, invitation.templateOptions) ? [bride, groom] : [groom, bride];
   const day = lastEventDate(content);
   const wishes = await getPublicWishes(slug, 50);
   const salam = (opts as Record<string, unknown>).greeting === "islami";
@@ -64,11 +65,11 @@ export async function ThankYou({ invitation, guestName }: { invitation: PublicIn
         <div className={s.heroText}>
           <p className={s.kicker}>Terima kasih</p>
           <h1 className={s.names}>
-            <span>{groom}</span>
+            <span>{first}</span>
             {single ? null : (
               <>
                 <span className={s.amp}>&amp;</span>
-                <span>{bride}</span>
+                <span>{second}</span>
               </>
             )}
           </h1>
@@ -83,7 +84,7 @@ export async function ThankYou({ invitation, guestName }: { invitation: PublicIn
           {salam ? <p className={s.salam}>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
           <p className={s.sign}>Kami yang berbahagia,</p>
           <p className={s.signNames}>
-            {single ? parents || groom : `${groom} & ${bride}`}
+            {single ? parents || groom : `${first} & ${second}`}
           </p>
         </section>
 

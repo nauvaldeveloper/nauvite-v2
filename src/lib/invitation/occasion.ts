@@ -65,9 +65,15 @@ export const OCCASION_TEXT: Record<Occasion, OccasionText> = {
   },
 };
 
+/** Nama wanita ditulis lebih dulu? Isian `nameOrder` tema (sekarang tema adat), dibaca dari kolom template_options. */
+export function isBrideFirst(templateId: string, options: unknown): boolean {
+  const mine = (options as Record<string, { nameOrder?: unknown } | undefined> | null)?.[templateId];
+  return mine?.nameOrder === "wanita";
+}
+
 /** Nama untuk ditampilkan: "Dimas & Laras", atau satu nama saja untuk khitanan dan ulang tahun. */
-export function hostTitle(templateId: string, content: InvitationContent): string {
-  return occasionOf(templateId) === "pernikahan" ? coupleTitle(content) : content.couple.groom.name || "Nama anak";
+export function hostTitle(templateId: string, content: InvitationContent, options?: unknown): string {
+  return occasionOf(templateId) === "pernikahan" ? coupleTitle(content, isBrideFirst(templateId, options)) : content.couple.groom.name || "Nama anak";
 }
 
 /** Sama seperti hostTitle, tapi null kalau belum diisi (untuk panel). */

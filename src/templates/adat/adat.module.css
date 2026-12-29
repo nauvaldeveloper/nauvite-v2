@@ -499,6 +499,29 @@
   padding-top: var(--hero-top, 120px);
 }
 
+/* Nama di atas pengantin (HP): bangunan dan pengantin turun memberi tempat untuk nama */
+@media (max-width: 1023px) {
+  .hero[data-names="atas"] {
+    --backdrop-hills-top: 256px;
+    --backdrop-height: 860px;
+    --couple-h: min(88vw, 380px);
+  }
+
+  .hero[data-names="atas"] .names {
+    margin: -4px 0 0;
+    font-size: calc(clamp(42px, 12.4vw, 54px) * min(1, 11 / var(--name-len, 1)));
+    line-height: 1;
+  }
+
+  .hero[data-names="atas"] .namesAmp {
+    margin: 5px 0 3px;
+  }
+
+  .hero[data-names="atas"] .frameWrap {
+    margin-top: calc(var(--hero-frame-gap, 4px) - 34px);
+  }
+}
+
 /* ---------- Bingkai foto lonjong ---------- */
 .frameWrap {
   margin: 12px 0 4px;
@@ -1638,7 +1661,7 @@
   --mountain-height: 27%;
   --ms: var(--mountain-scale-side, var(--mountain-scale, 1));
   --mb: var(--mountain-shift-side, var(--mountain-shift, 0%));
-  --hills-bottom: -2%;
+  --hills-bottom: var(--hills-bottom-side, -2%);
   --hills-height: 50%;
   --figure-bottom: 12%;
   --figure-height: 36%;

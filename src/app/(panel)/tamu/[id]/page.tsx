@@ -11,7 +11,7 @@ import { PageHeader } from "@/components/ui";
 import { homeFor, requireUser } from "@/lib/auth/dal";
 import { parseContent } from "@/lib/invitation/content";
 import { formatLongDate, mainEventDate } from "@/lib/invitation/format";
-import { occasionOf } from "@/lib/invitation/occasion";
+import { isBrideFirst, occasionOf } from "@/lib/invitation/occasion";
 import type { GuestRow } from "@/lib/invitation/guests";
 import { createClient } from "@/lib/supabase/server";
 
@@ -35,7 +35,7 @@ async function Content({ params }: PageProps<"/tamu/[id]">) {
   const supabase = await createClient();
   const { data: inv } = await supabase
     .from("invitations")
-    .select("id, slug, template_id, status, content, guest_message")
+    .select("id, slug, template_id, status, content, template_options, guest_message")
     .eq("id", id)
     .maybeSingle();
   if (!inv) notFound();
@@ -59,7 +59,7 @@ async function Content({ params }: PageProps<"/tamu/[id]">) {
   const occasion = occasionOf(inv.template_id);
   const couple =
     occasion === "pernikahan"
-      ? [c.couple.groom.name, c.couple.bride.name].filter(Boolean).join(" & ") || "kami berdua"
+      ? (isBrideFirst(inv.template_id, inv.template_options) ? [c.couple.bride.name, c.couple.groom.name] : [c.couple.groom.name, c.couple.bride.name]).filter(Boolean).join(" & ") || "kami berdua"
       : c.couple.groom.name || (occasion === "khitanan" ? "putra kami" : "si kecil");
   const date = mainEventDate(c);
   const nav = navFor(user.role);

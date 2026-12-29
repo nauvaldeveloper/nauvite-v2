@@ -92,9 +92,37 @@ export type AdatTheme = IllustratedTheme & {
    * Di HP tampil di halaman pertama menggantikan bingkai foto, di layar lebar di panel pemandangan.
    */
   heroArt?: ComponentType;
+  /**
+   * Penyesuaian yang hanya berlaku saat `heroArt` tampil, supaya undangan berfoto tidak ikut berubah:
+   * `vars` ditambahkan ke variabel tema, `hills` mengganti gambar bukit (nama berkas di folder tema).
+   */
+  heroArtScene?: { vars?: Record<string, string>; hills?: string };
   /** Sampul khusus pengganti pintu (mis. India Gulabi). Menerima data yang sama dengan pintu. */
   cover?: ComponentType<CoverProps>;
 };
+
+/**
+ * Variabel untuk tema yang gambar bukitnya berisi bangunan: di HP bangunannya tampil utuh di bawah
+ * salam dan pengantin berdiri di depannya. `ratio` = tinggi dibagi lebar gambar bukit.
+ */
+export function buildingBackdrop(ratio: number): Record<string, string> {
+  return {
+    "--hero-top": "52px",
+    "--hero-frame-gap": "min(38vw, 250px)",
+    "--backdrop-hills-top": "134px",
+    "--backdrop-hills-bottom": "auto",
+    "--backdrop-hills-height": `min(${(ratio * 100).toFixed(1)}vw, 360px)`,
+    "--backdrop-hills-mask": "linear-gradient(180deg, #000 78%, transparent 100%)",
+    "--backdrop-saturate": "0.95",
+    "--backdrop-haze": "0.45",
+    "--backdrop-mountain-display": "none",
+    // Layar lebar: bangunan dinaikkan supaya atapnya terlihat di atas kepala pengantin
+    "--hills-bottom-side": "12%",
+    "--hills-mask-side": "linear-gradient(180deg, #000 72%, transparent 100%)",
+    "--mountain-mask-side": "linear-gradient(180deg, #000 62%, transparent 96%)",
+    "--front-papan-display": "none",
+  };
+}
 
 export function defineAdatTheme(theme: AdatTheme) {
   return theme;
@@ -122,10 +150,21 @@ export function adatFields(darkDefault: string, doorName: string, text?: CoverSt
       help: text?.openingHelp ?? "Pintu kayu berukir terbuka saat tamu menekan tombol buka. Kalau dimatikan, sampul cukup memudar.",
       default: true,
     },
+    {
+      key: "nameOrder",
+      type: "select",
+      label: "Urutan nama",
+      help: "Berlaku di sampul, halaman pertama, bagian mempelai, dan penutup.",
+      options: [
+        { value: "pria", label: "Pria dulu" },
+        { value: "wanita", label: "Wanita dulu" },
+      ],
+      default: "pria",
+    },
   ];
 }
 
-export type AdatFields = readonly [...IllustratedFields, ToggleField & { key: "openingAnimation" }];
+export type AdatFields = readonly [...IllustratedFields, ToggleField & { key: "openingAnimation" }, SelectField & { key: "nameOrder" }];
 
-/** Isian tema adat yang teks sampulnya bisa dipilih (mis. India Gulabi). */
-export type AdatCoverTextFields = readonly [...AdatFields, SelectField & { key: "coverText" }];
+/** Isian tema adat yang teks sampul dan letak namanya bisa dipilih (mis. India Gulabi). */
+export type AdatCoverTextFields = readonly [...AdatFields, SelectField & { key: "coverText" }, SelectField & { key: "heroNames" }];

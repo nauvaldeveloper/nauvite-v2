@@ -1,4 +1,5 @@
-import { defineAdatTheme } from "../adat/theme";
+import { buildingBackdrop, defineAdatTheme } from "../adat/theme";
+import { BaliCouple } from "./couple";
 
 /**
  * Bali Dewata: tema adat Bali (Premium) di kerangka adat.
@@ -47,6 +48,10 @@ export default defineAdatTheme({
     "--cluster-top": "-50px",
   },
   sceneLook: "papan",
+  heroArt: BaliCouple,
+  heroArtScene: {
+    vars: buildingBackdrop(0.537),
+  },
   scene: {
     greeting: "Om Swastiastu",
     kicker: "Pawiwahan",

@@ -165,7 +165,7 @@ function Figure({ dir, name, art, active }: { dir: string; name: "pria" | "wanit
 
 /**
  * Sepasang pengantin: masuk dari kiri dan kanan setelah undangan dibuka, bertemu di atas
- * rangoli bunga, lalu terus bergerak pelan. Berkas di `dir`: pengantin-pria, pengantin-wanita, rangoli.
+ * hiasan bunga, lalu terus bergerak pelan. Berkas di `dir`: pengantin-pria, pengantin-wanita, rangoli.
  */
 export function MovingCouple({
   dir,
@@ -173,6 +173,7 @@ export function MovingCouple({
   bride,
   width,
   label,
+  ground = `${dir}/rangoli.webp`,
 }: {
   dir: string;
   groom: FigureArt;
@@ -180,12 +181,14 @@ export function MovingCouple({
   /** Lebar panggung terhadap tingginya. */
   width: number;
   label: string;
+  /** Hiasan bunga di lantai. Bawaan: rangoli.webp di `dir`. */
+  ground?: string;
 }) {
   const { opened } = useOpening();
   return (
     <div className={s.stage} style={{ "--w": width } as CSSProperties} data-opened={opened} role="img" aria-label={label}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.rangoli} src={`${dir}/rangoli.webp`} alt="" />
+      <img className={s.rangoli} src={ground} alt="" />
       <Figure dir={dir} name="pria" art={groom} active={opened} />
       <Figure dir={dir} name="wanita" art={bride} active={opened} />
     </div>

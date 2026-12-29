@@ -1,4 +1,5 @@
-import { defineAdatTheme } from "../adat/theme";
+import { buildingBackdrop, defineAdatTheme } from "../adat/theme";
+import { BatakCouple } from "./couple";
 
 /**
  * Batak Ulos: tema adat Premium keempat.
@@ -47,6 +48,10 @@ export default defineAdatTheme({
     "--front-papan-display": "none",
   },
   sceneLook: "papan",
+  heroArt: BatakCouple,
+  heroArtScene: {
+    vars: buildingBackdrop(0.474),
+  },
   scene: {
     greeting: "Horas",
     kicker: "Ulaon Unjuk",

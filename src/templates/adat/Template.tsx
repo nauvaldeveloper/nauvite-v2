@@ -81,6 +81,7 @@ export default function Adat({
   const a = Object.fromEntries(
     (Object.keys(ASSET_FILES) as AssetKey[]).map((k) => [k, assetUrl(theme, k)]),
   ) as Assets;
+  const HeroArt = opt.coverStyle === "ilustrasi" ? theme.heroArt : undefined;
   const p = theme.palette;
   const rootStyle = {
     "--dark": opt.darkColor,
@@ -97,31 +98,45 @@ export default function Adat({
     "--o-weave": `url("${ornamentUrl(theme, "weave")}")`,
     "--o-corner": `url("${ornamentUrl(theme, "corner")}")`,
     ...theme.vars,
+    ...(HeroArt ? theme.heroArtScene?.vars : undefined),
   } as CSSProperties;
   const { groom, bride } = content.couple;
+  const brideFirst = opt.nameOrder === "wanita";
+  const [first, second] = brideFirst ? [bride, groom] : [groom, bride];
+  const namesOnTop = !!HeroArt && opt.heroNames === "atas";
   const main = mainEventDate(content);
   const photo = mediaUrl(content.coverImage ?? content.gallery[0]);
   const firstEvent = content.events[0];
-  const calendar = firstEvent ? googleCalendarUrl(firstEvent, `${groom.name} & ${bride.name}`) : null;
+  const calendar = firstEvent ? googleCalendarUrl(firstEvent, `${first.name} & ${second.name}`) : null;
   const video = youtubeId(content.youtubeUrl);
   const islami = opt.greeting === "islami";
   const sa = Object.fromEntries((Object.keys(SCENE_FILES) as SceneKey[]).map((k) => [k, sceneUrl(theme, k)])) as SceneAssets;
+  if (HeroArt && theme.heroArtScene?.hills) sa.hills = `/templates/${theme.id}/${theme.heroArtScene.hills}`;
   const orn = Object.fromEntries(
     (Object.keys(ORNAMENT_FILES) as OrnamentKey[]).map((k) => [k, ornamentUrl(theme, k)]),
   ) as OrnamentAssets;
   const aks = (key: HeadingKey) => theme.aksara?.[key];
   const framePhoto = opt.coverStyle === "foto" ? photo : undefined;
-  const HeroArt = opt.coverStyle === "ilustrasi" ? theme.heroArt : undefined;
   const Cover = theme.cover ?? DoorCover;
   // Gaya papan: di HP langsung ke bagian pembuka (foto sekali saja), pemandangan jadi latarnya
   const papan = theme.sceneLook === "papan";
 
   const names = (
     <h1 className={s.names}>
-      <span>{groom.name || "Mempelai Pria"}</span>
+      <span>{first.name || (brideFirst ? "Mempelai Wanita" : "Mempelai Pria")}</span>
       <span className={s.namesAmp}>&amp;</span>
-      <span>{bride.name || "Mempelai Wanita"}</span>
+      <span>{second.name || (brideFirst ? "Mempelai Pria" : "Mempelai Wanita")}</span>
     </h1>
+  );
+
+  const heroNames = (
+    <Reveal className={s.rv} style={d(250)}>
+      <p className={s.names}>
+        <span>{first.name}</span>
+        <span className={s.namesAmp}>&amp;</span>
+        <span>{second.name}</span>
+      </p>
+    </Reveal>
   );
 
   return (
@@ -170,7 +185,7 @@ export default function Adat({
           )}
 
           {/* ---------- Pembuka: foto berbingkai, nama, hitung mundur ---------- */}
-          <section className={`${s.section} ${s.hero}`} data-look={theme.sceneLook}>
+          <section className={`${s.section} ${s.hero}`} data-look={theme.sceneLook} data-names={namesOnTop ? "atas" : undefined}>
             <div className={s.paper} />
             {papan ? <HeroBackdrop sa={sa} /> : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -180,6 +195,7 @@ export default function Adat({
               <Reveal className={s.rv}>
                 <Kicker script={aks("hero")} lang={theme.aksaraLang}>{L.heroKicker}</Kicker>
               </Reveal>
+              {namesOnTop ? heroNames : null}
               {HeroArt ? (
                 <div className={`${s.frameWrap} ${s.heroArt}`}>
                   <HeroArt />
@@ -189,13 +205,7 @@ export default function Adat({
                   <HouseFrame orn={orn} a={a} src={framePhoto} />
                 </Reveal>
               )}
-              <Reveal className={s.rv} style={d(250)}>
-                <p className={s.names}>
-                  <span>{groom.name}</span>
-                  <span className={s.namesAmp}>&amp;</span>
-                  <span>{bride.name}</span>
-                </p>
-              </Reveal>
+              {namesOnTop ? null : heroNames}
               <Reveal className={s.rv} style={d(350)}>
                 <p className={s.lead}>{L.heroLead}</p>
               </Reveal>
@@ -269,9 +279,9 @@ export default function Adat({
               <Reveal className={s.rv}>
                 <Heading orn={orn} script={aks("couple")} lang={theme.aksaraLang}>{L.couple}</Heading>
               </Reveal>
-              <Person a={a} orn={orn} person={groom} role="Putra" from="left" />
+              <Person a={a} orn={orn} person={first} role={brideFirst ? "Putri" : "Putra"} from="left" />
               <Reveal className={`${s.ampersand} ${s.rvBloom}`}>&amp;</Reveal>
-              <Person a={a} orn={orn} person={bride} role="Putri" from="right" />
+              <Person a={a} orn={orn} person={second} role={brideFirst ? "Putra" : "Putri"} from="right" />
             </div>
           </section>
 
@@ -471,9 +481,9 @@ export default function Adat({
               </Reveal>
               <Reveal className={s.rv} style={d(350)}>
                 <p className={s.names}>
-                  <span>{groom.name}</span>
+                  <span>{first.name}</span>
                   <span className={s.namesAmp}>&amp;</span>
-                  <span>{bride.name}</span>
+                  <span>{second.name}</span>
                 </p>
               </Reveal>
             </div>

@@ -13,5 +13,9 @@ export default defineManifest({
   withPhoto: true,
   swatch: { background: "#f1e2cc", accent: "#9a3b1f", text: "#2a1a12" },
   version: 2,
-  fields: adatFields("#4a160a", "Buka Lawang"),
+  fields: adatFields("#4a160a", "Buka Lawang", {
+    coverHelp:
+      "Foto: foto pasangan tampil di bingkai rumah adat. Ilustrasi pengantin: gambar pengantin Bali yang bergerak di depan candi bentar, tanpa foto.",
+    coverIllustration: "Ilustrasi pengantin",
+  }),
 });

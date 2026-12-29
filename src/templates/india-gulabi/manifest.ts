@@ -33,5 +33,16 @@ export default defineManifest({
       ],
       default: "wedding",
     },
+    {
+      key: "heroNames",
+      type: "select",
+      label: "Letak nama di halaman pertama (HP)",
+      help: "Untuk gaya sampul Ilustrasi pengantin.",
+      options: [
+        { value: "bawah", label: "Di bawah pengantin" },
+        { value: "atas", label: "Di atas pengantin" },
+      ],
+      default: "bawah",
+    },
   ] satisfies AdatCoverTextFields,
 });

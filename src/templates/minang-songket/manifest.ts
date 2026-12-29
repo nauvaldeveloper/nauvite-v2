@@ -13,5 +13,9 @@ export default defineManifest({
   withPhoto: true,
   swatch: { background: "#f3e2cf", accent: "#8e1b1b", text: "#2c1410" },
   version: 2,
-  fields: adatFields("#3d0f0c", "Bukak Pintu"),
+  fields: adatFields("#3d0f0c", "Bukak Pintu", {
+    coverHelp:
+      "Foto: foto pasangan tampil di bingkai rumah adat. Ilustrasi pengantin: gambar pengantin Minang yang bergerak di depan rumah gadang, tanpa foto.",
+    coverIllustration: "Ilustrasi pengantin",
+  }),
 });

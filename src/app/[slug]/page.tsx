@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
 
   const { content } = invitation;
   const text = OCCASION_TEXT[occasionOf(invitation.templateId)];
-  const title = `${invitation.trial ? "Contoh undangan" : "Undangan"} ${text.title} ${hostTitle(invitation.templateId, content)}`;
+  const title = `${invitation.trial ? "Contoh undangan" : "Undangan"} ${text.title} ${hostTitle(invitation.templateId, content, invitation.templateOptions)}`;
   const invite = `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir ${text.invite}.`;
   const date = mainEventDate(content);
   const description = date

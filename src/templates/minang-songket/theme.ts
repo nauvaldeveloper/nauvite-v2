@@ -1,4 +1,5 @@
-import { defineAdatTheme } from "../adat/theme";
+import { buildingBackdrop, defineAdatTheme } from "../adat/theme";
+import { MinangCouple } from "./couple";
 
 /**
  * Minang Songket: tema adat Premium kelima.
@@ -46,6 +47,10 @@ export default defineAdatTheme({
     "--front-papan-display": "none",
   },
   sceneLook: "papan",
+  heroArt: MinangCouple,
+  heroArtScene: {
+    vars: buildingBackdrop(0.5),
+  },
   scene: {
     greeting: "Salamaik Datang",
     kicker: "Baralek Gadang",

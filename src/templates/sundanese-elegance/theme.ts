@@ -1,4 +1,5 @@
-import { defineAdatTheme } from "../adat/theme";
+import { buildingBackdrop, defineAdatTheme } from "../adat/theme";
+import { SundaCouple } from "./couple";
 
 /**
  * Sundanese Elegance: tema adat Premium pertama.
@@ -32,6 +33,11 @@ export default defineAdatTheme({
     closingKicker: "Hatur Nuhun",
   },
   sceneLook: "papan",
+  heroArt: SundaCouple,
+  heroArtScene: {
+    vars: buildingBackdrop(0.562),
+    hills: "bangunan.webp",
+  },
   scene: {
     greeting: "Sampurasun",
     kicker: "Uleman Nikah",
