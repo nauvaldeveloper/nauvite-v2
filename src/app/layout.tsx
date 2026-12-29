@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   // Dipakai untuk membuat alamat lengkap gambar preview (OG). Isi di .env / Vercel.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Nauvite",
-  description: "Undangan pernikahan digital.",
+  description: "Undangan digital dan cetak.",
 };
 
 export const viewport: Viewport = {

@@ -58,7 +58,7 @@ export default async function InvitationsPage({ searchParams }: PageProps<"/admi
           <input
             name="q"
             defaultValue={q}
-            placeholder="Cari nama pasangan atau slug"
+            placeholder="Cari nama atau slug"
             className="w-full rounded-full border border-line bg-card py-2.5 pl-10 pr-4 text-[15px] focus:border-brass focus:outline-none focus:ring-4 focus:ring-brass/15"
           />
         </form>

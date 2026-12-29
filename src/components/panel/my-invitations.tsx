@@ -232,7 +232,7 @@ export async function ClientInvitations() {
 
               {r.status === "draft" ? null : (
               <Card>
-                <CardTitle hint="Ulasan kalian membantu pasangan lain memilih undangan.">Ulasan untuk Nauvite</CardTitle>
+                <CardTitle hint="Ulasan kalian membantu orang lain memilih undangan.">Ulasan untuk Nauvite</CardTitle>
                 {r.review ? (
                   <p className="rounded-xl bg-[#ecf5ee] px-4 py-3 text-[15px] text-[#1d4a30]">
                     {r.review.status === "approved"

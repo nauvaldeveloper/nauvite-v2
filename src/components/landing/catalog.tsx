@@ -7,6 +7,9 @@ import type { CatalogItem } from "@/lib/demos";
 /** Jumlah kartu di HP sebelum tombol "Lihat semua". */
 const MOBILE_FIRST = 6;
 
+/** Kelompok di pil penyaring: kategori tema, atau jenis acaranya untuk khitanan dan ulang tahun. */
+const groupOf = (i: CatalogItem) => (i.occasion === "pernikahan" ? i.category : i.occasion);
+
 /** Katalog tema: kartu ringkas berfilter, rincian dan tombol ada di lembar yang muncul saat kartu diketuk. */
 export function Catalog({
   items,
@@ -26,9 +29,9 @@ export function Catalog({
     { value: "semua", label: "Semua" },
     { value: "premium", label: "Premium" },
     ...(ready.some((i) => !i.withPhoto) ? [{ value: "tanpa-foto", label: "Tanpa foto" }] : []),
-    ...[...new Set(ready.map((i) => i.category))].map((c) => ({
-      value: c,
-      label: ready.find((i) => i.category === c)!.categoryLabel,
+    ...[...new Set(ready.map(groupOf))].map((g) => ({
+      value: g,
+      label: ready.find((i) => groupOf(i) === g)!.categoryLabel,
     })),
   ];
   const [filter, setFilter] = useState("semua");
@@ -40,7 +43,7 @@ export function Catalog({
   const shown = ready.filter(
     (i) =>
       filter === "semua" ||
-      i.category === filter ||
+      groupOf(i) === filter ||
       (filter === "premium" && i.tier === "premium") ||
       (filter === "tanpa-foto" && !i.withPhoto),
   );

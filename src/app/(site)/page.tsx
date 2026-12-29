@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/landing/footer";
 import { LandingNav } from "@/components/landing/nav";
 import { Phone } from "@/components/landing/phone";
 import s from "@/components/landing/landing.module.css";
-import { getCatalog, getOtherCatalog } from "@/lib/demos";
+import { getFullCatalog, getOtherCatalog } from "@/lib/demos";
 import { getPrintDesigns, getPrintSettings } from "@/lib/print/public";
 import { printImageUrl } from "@/lib/print/shared";
 import { getPublicReviews, MIN_REVIEWS_SHOWN } from "@/lib/reviews/public";
@@ -20,11 +20,11 @@ import { getSiteSettings, HEMAT_FILL_FEE, rupiah, waLink } from "@/lib/site";
 import { Stars } from "@/components/reviews/review-form";
 
 export const metadata: Metadata = {
-  title: "Nauvite | Undangan pernikahan digital",
+  title: "Nauvite | Undangan digital dan cetak",
   description:
-    "Undangan pernikahan digital dengan nama tamu di sampul, RSVP, ucapan, amplop digital, dan musik. Tema Premium, Signature, dan Clean. Bayar sekali, tamu tanpa batas. Ada juga undangan khitanan dan ulang tahun.",
+    "Undangan digital dan cetak untuk pernikahan, khitanan, dan ulang tahun. Ada nama tamu di sampul, RSVP, ucapan, amplop digital, dan musik. Bayar sekali, tamu tanpa batas.",
   openGraph: {
-    title: "Nauvite | Undangan pernikahan digital",
+    title: "Nauvite | Undangan digital dan cetak",
     description: "Pilih tema, isi data dari HP, lalu kirim link dengan nama setiap tamu lewat WhatsApp.",
     images: [{ url: "/brand/og.jpg", width: 1200, height: 630 }],
   },
@@ -40,8 +40,10 @@ export default async function LandingPage() {
     getPrintSettings(),
   ]);
   const printShots = [...prints.filter((p) => p.featured && p.orientation === "landscape"), ...prints].slice(0, 3);
-  const catalog = getCatalog();
   const others = getOtherCatalog().filter((t) => t.demos.length > 0);
+  // Khitanan dan ulang tahun disisipkan di baris pertama supaya langsung terlihat di HP.
+  const weddings = getFullCatalog().filter((t) => t.occasion === "pernikahan");
+  const catalog = [...weddings.slice(0, 4), ...others, ...weddings.slice(4)];
   const ready = catalog.filter((t) => t.demos.length > 0).length;
   const wa = (msg: string) => waLink(site.whatsapp, msg);
   const siteHost = (process.env.NEXT_PUBLIC_SITE_URL ?? "nauvite.id").replace(/^https?:\/\//, "");
@@ -58,7 +60,7 @@ export default async function LandingPage() {
     ],
     [
       "Apa beda paket Hemat, Basic, dan Premium?",
-      "RSVP, ucapan, amplop digital, musik, dan nama tamu ada di semua paket. Hemat memakai tema tanpa foto, jadi tidak ada foto mempelai dan galeri. Basic memakai tema dengan foto. Premium memakai foto dan tema ilustrasi dengan animasi berlapis, seperti bunga yang bergoyang dan kelopak berjatuhan.",
+      "RSVP, ucapan, amplop digital, musik, dan nama tamu ada di semua paket. Hemat memakai tema tanpa foto, jadi tidak ada foto profil dan galeri. Basic memakai tema dengan foto. Premium memakai foto dan tema ilustrasi dengan animasi berlapis, seperti bunga yang bergoyang dan kelopak berjatuhan.",
     ],
     [
       "Bisa minta diisikan?",
@@ -81,8 +83,12 @@ export default async function LandingPage() {
       "Bisa, kapan saja dari dasbor. Perubahan langsung tampil di link yang sama, jadi tamu tidak perlu dikirimi link baru.",
     ],
     [
-      "Saya tidak punya foto prewedding. Masih bisa?",
+      "Saya tidak punya foto khusus. Masih bisa?",
       "Bisa. Pilih paket Hemat. Tema Surat Cinta, Koran Pagi, Piringan Hitam, Herbarium, dan Tiket Kereta memang dibuat tanpa foto sama sekali, jadi tidak ada tempat yang terasa kosong. Beberapa tema lain juga punya pilihan sampul ilustrasi atau video bawaan.",
+    ],
+    [
+      "Untuk acara apa saja?",
+      "Pernikahan, khitanan, dan ulang tahun sudah punya tema sendiri. Untuk acara lain, chat admin dulu supaya kami cek tema yang cocok.",
     ],
     ["Bisa pakai lagu sendiri?", "Bisa. Unggah file MP3 dari dasbor, lagu diputar saat tamu membuka undangan."],
     [
@@ -101,13 +107,13 @@ export default async function LandingPage() {
 
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pb-24">
             <div className="text-center lg:text-left">
-              <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-brass">Undangan pernikahan digital</p>
+              <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-brass">Undangan digital dan cetak</p>
               <h1 className="mt-4 font-display text-[42px] font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-[68px]">
                 Satu link undangan, nama setiap tamu di sampulnya.
               </h1>
               <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-ink/75 lg:mx-0">
                 Pilih tema, isi data sendiri dari HP, lalu kirim lewat WhatsApp. RSVP, ucapan, amplop digital, dan musik
-                sudah termasuk.
+                sudah termasuk. Versi cetaknya juga bisa dipesan di sini.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
                 <a href="#coba" className="rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-[#f6f1e7] hover:bg-ink-2">
@@ -127,16 +133,16 @@ export default async function LandingPage() {
               </p>
             </div>
 
-            {/* Tiga HP tema Premium: kiri-kanan tampilan setelah dibuka, tengah rekaman Sage Garden */}
+            {/* Tiga HP untuk tiga jenis acara: khitanan, rekaman Sage Garden di tengah, dan ulang tahun */}
             <div className={s.fan}>
               <ArchLines draw className="absolute left-1/2 top-[-3%] h-[108%] -translate-x-1/2 sm:top-[-17%] sm:h-[128%]" />
               <Phone className={s.fanLeft}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/landing/dusty-rose-isi.webp" alt="Tema Dusty Rose" />
+                <img src="/landing/kain-sarung-isi.webp" alt="Undangan khitanan tema Kain Sarung" />
               </Phone>
               <Phone className={s.fanRight}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/landing/lavender-mist-isi.webp" alt="Tema Lavender Mist" />
+                <img src="/landing/tiup-lilin-sampul.webp" alt="Undangan ulang tahun tema Tiup Lilin" />
               </Phone>
               <Phone className={s.fanCenter}>
                 <video
@@ -208,9 +214,9 @@ export default async function LandingPage() {
           <section id="acara-lain" className="scroll-mt-20 border-t border-line px-5 py-20 sm:py-28">
             <div className="mx-auto max-w-6xl">
               <Reveal className={`${s.rv} mx-auto mb-10 max-w-2xl text-center`}>
-                <h2 className="font-display text-balance text-4xl font-medium tracking-tight sm:text-5xl">Bisa juga untuk khitanan dan ulang tahun</h2>
+                <h2 className="font-display text-balance text-4xl font-medium tracking-tight sm:text-5xl">Khitanan dan ulang tahun</h2>
                 <p className="mt-4 text-[16px] leading-relaxed text-muted">
-                  Isiannya cukup satu nama dan orang tuanya, tidak perlu mengakali format undangan nikah.
+                  Isiannya cukup satu nama dan orang tuanya. Pesan WA dan halaman terima kasihnya ikut menyesuaikan.
                 </p>
               </Reveal>
               <div className="grid gap-5 lg:grid-cols-2">
@@ -335,7 +341,7 @@ export default async function LandingPage() {
               <CostCalculator basic={site.priceBasic} premium={site.pricePremium} />
             </Reveal>
             <p className="mx-auto mt-6 max-w-2xl text-center text-[15px] leading-relaxed text-muted">
-              Banyak pasangan tetap mencetak sedikit undangan untuk orang tua dan keluarga sepuh, lalu memakai Nauvite untuk
+              Banyak keluarga tetap mencetak sedikit undangan untuk orang tua dan keluarga sepuh, lalu memakai Nauvite untuk
               tamu lainnya. Keduanya bisa jalan bersama.
             </p>
           </div>
@@ -542,14 +548,14 @@ export default async function LandingPage() {
                 normal={site.hematNormal ? rupiah(site.hematNormal) : null}
                 promoUntil={site.hematPromoUntil}
                 note="Tema tanpa foto"
-                points={["RSVP, ucapan, amplop digital, musik", "Tamu tanpa batas", "Ubah isi kapan saja", "Tidak perlu foto prewedding", `Isi sendiri, atau kami isikan +${rupiah(HEMAT_FILL_FEE)}`]}
+                points={["RSVP, ucapan, amplop digital, musik", "Tamu tanpa batas", "Ubah isi kapan saja", "Tidak perlu foto", `Isi sendiri, atau kami isikan +${rupiah(HEMAT_FILL_FEE)}`]}
                 cta={wa("Halo, saya mau pesan undangan paket Hemat.")}
               />
               <PriceCard
                 name="Basic"
                 price={rupiah(site.priceBasic)}
                 note="Tema Signature, Clean, dan lainnya"
-                points={["Semua fitur Hemat", "Foto mempelai, sampul, dan galeri", "Gratis diisikan admin", "Tamu tanpa batas", "Ubah isi kapan saja", "Bantuan admin lewat WhatsApp"]}
+                points={["Semua fitur Hemat", "Foto profil, sampul, dan galeri", "Gratis diisikan admin", "Tamu tanpa batas", "Ubah isi kapan saja", "Bantuan admin lewat WhatsApp"]}
                 cta={wa("Halo, saya mau pesan undangan paket Basic.")}
               />
               <PriceCard
@@ -619,7 +625,7 @@ export default async function LandingPage() {
             <div className="mx-auto max-w-6xl">
               <Reveal className={`${s.rv} mx-auto mb-12 max-w-2xl text-center`}>
                 <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-brass">Ulasan</p>
-                <h2 className="mt-3 font-display text-4xl font-medium tracking-tight sm:text-5xl">Kata pasangan yang sudah memakai</h2>
+                <h2 className="mt-3 font-display text-4xl font-medium tracking-tight sm:text-5xl">Kata mereka yang sudah memakai</h2>
               </Reveal>
               <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {reviews.map((r, i) => (
@@ -641,11 +647,11 @@ export default async function LandingPage() {
             <div>
               <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-[#e9dcc3]">Program mitra</p>
               <h2 className="mt-3 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-                Punya usaha wedding organizer, MUA, atau dekorasi?
+                Punya usaha WO, EO, MUA, atau dekorasi?
               </h2>
               <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-[#c9d2cc]">
                 Belum punya layanan undangan digital sendiri? Bermitra dengan Nauvite dan jadikan undangan digital nilai
-                tambah di paket pernikahan kalian, dengan harga khusus mitra.
+                tambah di paket acara kalian, dengan harga khusus mitra.
               </p>
               <Link
                 href="/mitra"

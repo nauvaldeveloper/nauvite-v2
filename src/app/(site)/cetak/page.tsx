@@ -18,7 +18,7 @@ import { getSiteSettings, rupiah, waLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Undangan Cetak | Nauvite",
   description:
-    "Undangan pernikahan cetak dengan pilihan foil emas dan silver, set amplop, sampai hard cover. Bisa dipadukan dengan undangan digital lewat QR code.",
+    "Undangan cetak dengan pilihan foil emas dan silver, set amplop, sampai hard cover. Bisa dipadukan dengan undangan digital lewat QR code.",
   openGraph: {
     title: "Undangan Cetak Nauvite",
     description: "Pilih desain blangko, kami cetakkan nama dan detail acara kalian. Minimal pesanan sedikit.",
@@ -230,7 +230,7 @@ export default async function PrintPage() {
             <ol className="grid gap-4 md:grid-cols-2">
               {[
                 ["Pilih desain dan jumlah", `Sebutkan kode desain dan jumlah undangan, minimal ${print.minOrder} pcs.`],
-                ["Kirim data acara", "Nama kedua mempelai, orang tua, waktu dan tempat acara, serta tambahan lain seperti turut mengundang."],
+                ["Kirim data acara", "Nama yang punya acara, orang tua, waktu dan tempat acara, serta tambahan lain seperti turut mengundang."],
                 ["Cek contoh desain", "Kami kirim tampilan isi undangan sebelum dicetak. Silakan minta perbaikan kalau ada yang kurang pas."],
                 ["Bayar, lalu dicetak", `Setelah desain disetujui dan pembayaran dikonfirmasi, undangan selesai dalam ${print.leadDays} hari kerja.`],
               ].map(([t, x], i) => (
@@ -258,7 +258,7 @@ export default async function PrintPage() {
                 ["Berapa minimal pesanan?", `Minimal ${print.minOrder} pcs per desain. Jumlah di atas itu bebas, tidak harus kelipatan.`],
                 [
                   "Harga sudah termasuk apa saja?",
-                  "Harga per pcs sudah termasuk blangko dan cetak teks: nama mempelai, detail acara, dan nama tamu. Belum termasuk ongkir.",
+                  "Harga per pcs sudah termasuk blangko dan cetak teks: nama yang punya acara, detail acara, dan nama tamu. Belum termasuk ongkir.",
                 ],
                 [
                   "Apakah sudah termasuk plastik?",

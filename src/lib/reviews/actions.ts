@@ -9,7 +9,7 @@ import { REVIEWS_TAG } from "./public";
 export type ReviewFormState = { status: "idle" | "ok" | "error"; message?: string };
 
 const reviewSchema = z.object({
-  coupleName: z.string().trim().min(1, "Isi nama pasangan").max(80),
+  coupleName: z.string().trim().min(1, "Isi namanya").max(80),
   city: z
     .string()
     .trim()

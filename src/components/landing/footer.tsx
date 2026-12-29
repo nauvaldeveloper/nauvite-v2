@@ -10,7 +10,7 @@ export function SiteFooter({ businessName, waHref }: { businessName: string; waH
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
           <div>
             <Logo size={40} textClassName="text-[30px] text-[#f3eee5]" />
-            <p className="mt-2 text-[14px]">Undangan pernikahan digital dan cetak.</p>
+            <p className="mt-2 text-[14px]">Undangan digital dan cetak.</p>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
             <Link href="/tema" className="hover:text-white">Katalog tema</Link>

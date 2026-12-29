@@ -2,9 +2,12 @@
 
 Panduan singkat supaya semua tampilan Nauvite (landing page, panel, media sosial, pesan WhatsApp) terasa satu merek. Ditetapkan pemilik 12 Nov 2026.
 
+## Sebutan usaha
+Sejak 29 Des 2026 Nauvite menyebut diri **"Undangan digital dan cetak"**, bukan lagi undangan pernikahan. Jenis acara (pernikahan, khitanan, ulang tahun) hanya disebut sebagai kelompok tema.
+
 ## Filosofi: lengkung yang selalu terbuka
 Logo Nauvite adalah huruf N di dalam lengkung yang terbuka di bagian bawah.
-- **Janur dan gerbang.** Di pernikahan Indonesia, janur melengkung dan gapura pelaminan menandai pintu masuk menuju hari bahagia. Nauvite adalah lengkung itu, yang sampai ke HP setiap tamu.
+- **Janur dan gerbang.** Di hajatan Indonesia, janur melengkung dan gapura menandai pintu masuk menuju hari bahagia. Nauvite adalah lengkung itu, yang sampai ke HP setiap tamu.
 - **Terbuka di bawah.** Pintu yang selalu terbuka menyambut tamu.
 - **Emas di tengah gelap.** Seperti cahaya lampu di malam resepsi. Emas dipakai sedikit, untuk hal penting saja.
 

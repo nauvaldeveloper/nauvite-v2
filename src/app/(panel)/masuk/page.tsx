@@ -17,7 +17,7 @@ export default function LoginPage({ searchParams }: PageProps<"/masuk">) {
             <Logo size={40} textClassName="text-[28px] text-[#f3eee5]" />
           </Link>
           <div className="mx-auto max-w-md text-center">
-            <p className="font-display text-5xl font-medium leading-[1.08]">Kelola undangan pernikahan dari satu tempat.</p>
+            <p className="font-display text-5xl font-medium leading-[1.08]">Kelola undangan kalian dari satu tempat.</p>
             <p className="mt-5 text-[15px] leading-relaxed text-[#c9d2cc]">
               Lihat siapa saja yang akan hadir, baca ucapan dari tamu, dan sebar link undangan dengan nama masing-masing.
             </p>

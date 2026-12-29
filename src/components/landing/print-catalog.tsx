@@ -187,7 +187,7 @@ export function PrintCatalog({
                 {rupiah(open.price)}
                 <span className="font-sans text-base font-normal text-muted"> /pcs</span>
               </p>
-              <p className="mt-1 text-[14px] text-muted">Sudah termasuk cetak nama mempelai, detail acara, dan nama tamu.</p>
+              <p className="mt-1 text-[14px] text-muted">Sudah termasuk cetak nama yang punya acara, detail acara, dan nama tamu.</p>
               <table className="mt-4 w-full text-[14px]">
                 <tbody>
                   {[

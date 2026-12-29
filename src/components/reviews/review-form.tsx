@@ -57,7 +57,7 @@ export function ReviewForm({
         <input type="hidden" name="rating" value={rating} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Nama pasangan" htmlFor="rv-name" hint="Tampil di bawah ulasan, mis. Dimas & Laras">
+        <Field label="Nama yang ditampilkan" htmlFor="rv-name" hint="Tampil di bawah ulasan, mis. Dimas & Laras, atau Keluarga Bapak Hendra">
           <Input id="rv-name" name="coupleName" defaultValue={defaultCoupleName} maxLength={80} required />
         </Field>
         <Field label="Kota" htmlFor="rv-city" hint="Opsional">

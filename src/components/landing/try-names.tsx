@@ -10,7 +10,14 @@ export const TRY_THEME_EVENT = "nauvite:coba-tema";
 const field =
   "w-full rounded-xl border border-line bg-white px-4 py-3 text-[16px] font-normal text-ink placeholder:text-ink/35 focus:border-brass focus:outline-none focus:ring-4 focus:ring-brass/15";
 
-/** Ketik dua nama dan tanggal, lalu demo tema tampil dengan nama itu. */
+const GROUPS: { label: string; match: (t: CatalogItem) => boolean }[] = [
+  { label: "Pernikahan, tanpa foto", match: (t) => t.occasion === "pernikahan" && !t.withPhoto },
+  { label: "Pernikahan, dengan foto", match: (t) => t.occasion === "pernikahan" && t.withPhoto },
+  { label: "Khitanan", match: (t) => t.occasion === "khitanan" },
+  { label: "Ulang tahun", match: (t) => t.occasion === "ulang-tahun" },
+];
+
+/** Ketik nama dan tanggal, lalu demo tema tampil dengan nama itu. */
 export function TryNames({ items, whatsapp, siteUrl }: { items: CatalogItem[]; whatsapp: string; siteUrl: string }) {
   const [themeId, setThemeId] = useState(items[0].id);
   const [color, setColor] = useState(0);
@@ -23,7 +30,14 @@ export function TryNames({ items, whatsapp, siteUrl }: { items: CatalogItem[]; w
   const item = items.find((t) => t.id === themeId) ?? items[0];
   const demo = item.demos[color] ?? item.demos[0];
 
-  const query = (g: string, b: string, d: string) => ({ pria: g.trim(), wanita: b.trim(), ...(d ? { tgl: d } : {}) });
+  /** Khitanan dan ulang tahun hanya punya satu nama. */
+  const isSingle = (t: CatalogItem) => t.occasion !== "pernikahan";
+  const single = isSingle(item);
+  const query = (g: string, b: string, d: string, one = single): Record<string, string> => ({
+    pria: g.trim(),
+    ...(one ? {} : { wanita: b.trim() }),
+    ...(d ? { tgl: d } : {}),
+  });
   const names = query(groom, bride, date);
   const pathFor = (slug: string, n = names) => `/coba/${slug}?${new URLSearchParams(n)}`;
   const path = pathFor(demo.slug);
@@ -33,9 +47,9 @@ export function TryNames({ items, whatsapp, siteUrl }: { items: CatalogItem[]; w
     // Dibaca dari kolomnya langsung: yang diketik sebelum halaman selesai dimuat belum masuk state.
     const form = new FormData(e.currentTarget);
     const [g, b, d] = ["pria", "wanita", "tgl"].map((k) => String(form.get(k) ?? ""));
-    if (!g.trim() || !b.trim()) return;
+    if (!g.trim() || (!single && !b.trim())) return;
     setGroom(g);
-    setBride(b);
+    if (!single) setBride(b);
     setDate(d);
     setShown(pathFor(demo.slug, query(g, b, d)));
     if (window.innerWidth < 1024) {
@@ -48,8 +62,10 @@ export function TryNames({ items, whatsapp, siteUrl }: { items: CatalogItem[]; w
   function pick(id: string, c = 0) {
     setThemeId(id);
     setColor(c);
-    const next = items.find((t) => t.id === id)!.demos[c];
-    if (shown) setShown(pathFor(next.slug));
+    const next = items.find((t) => t.id === id)!;
+    // Pindah dari satu nama ke dua nama: tunggu nama kedua diisi dulu.
+    const ready = isSingle(next) || bride.trim();
+    if (shown) setShown(ready ? pathFor(next.demos[c].slug, query(groom, bride, date, isSingle(next))) : null);
   }
 
   useEffect(() => {
@@ -63,10 +79,10 @@ export function TryNames({ items, whatsapp, siteUrl }: { items: CatalogItem[]; w
     return () => window.removeEventListener(TRY_THEME_EVENT, on);
   }, []);
 
-  const share = `https://wa.me/?text=${encodeURIComponent(`Coba lihat, ini contoh undangan kita: ${siteUrl}${path}`)}`;
+  const share = `https://wa.me/?text=${encodeURIComponent(`Coba lihat, ini contoh undangannya: ${siteUrl}${path}`)}`;
   const trial = `/daftar?${new URLSearchParams({ tema: demo.slug, ...names })}`;
   const order = `https://wa.me/${whatsapp}?text=${encodeURIComponent(
-    `Halo, saya mau pesan undangan tema ${item.name}${demo.label ? ` warna ${demo.label}` : ""} untuk ${names.pria} & ${names.wanita}.`,
+    `Halo, saya mau pesan undangan tema ${item.name}${demo.label ? ` warna ${demo.label}` : ""} untuk ${single ? names.pria : `${names.pria} & ${names.wanita}`}.`,
   )}`;
 
   return (
@@ -76,37 +92,37 @@ export function TryNames({ items, whatsapp, siteUrl }: { items: CatalogItem[]; w
         <div className="mb-4">
           <h2 className="font-display text-4xl font-medium tracking-tight sm:text-5xl">Lihat undangan dengan nama kalian</h2>
           <p className="mt-4 text-[16px] leading-relaxed text-muted">
-            Ketik nama dan tanggalnya, undangan contohnya langsung jadi. Link-nya bisa dikirim ke pasangan.
+            Ketik nama dan tanggalnya, undangan contohnya langsung jadi. Link-nya bisa dikirim ke keluarga.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5 sm:col-span-2 text-[14px] font-semibold">
+            Acara dan tema
+            <select className={field} value={themeId} onChange={(e) => pick(e.target.value)}>
+              {GROUPS.filter((g) => items.some(g.match)).map((g) => (
+                <optgroup key={g.label} label={g.label}>
+                  {items.filter(g.match).map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
           <label className="grid gap-1.5 text-[14px] font-semibold">
-            Mempelai pria
+            {single ? (item.occasion === "khitanan" ? "Nama anak" : "Nama yang berulang tahun") : "Mempelai pria"}
             <input name="pria" className={field} value={groom} onChange={(e) => setGroom(e.target.value)} maxLength={40} required placeholder="Nama panggilan" />
           </label>
+          {single ? null : (
           <label className="grid gap-1.5 text-[14px] font-semibold">
             Mempelai wanita
             <input name="wanita" className={field} value={bride} onChange={(e) => setBride(e.target.value)} maxLength={40} required placeholder="Nama panggilan" />
           </label>
+          )}
           <label className="grid gap-1.5 text-[14px] font-semibold">
             Tanggal acara
             <input name="tgl" className={field} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-          </label>
-          <label className="grid gap-1.5 text-[14px] font-semibold">
-            Tema
-            <select className={field} value={themeId} onChange={(e) => pick(e.target.value)}>
-              {[false, true].map((photo) => (
-                <optgroup key={String(photo)} label={photo ? "Dengan foto" : "Tanpa foto"}>
-                  {items
-                    .filter((t) => t.withPhoto === photo)
-                    .map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.name}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </select>
           </label>
         </div>
         {item.demos.length > 1 ? (
@@ -166,7 +182,7 @@ export function TryNames({ items, whatsapp, siteUrl }: { items: CatalogItem[]; w
             </a>
             <div className="grid grid-cols-2 gap-2.5">
               <a href={share} target="_blank" rel="noreferrer" className="rounded-full border border-ink/25 bg-card px-4 py-3 hover:border-ink/50">
-                Kirim ke pasangan
+                Kirim ke keluarga
               </a>
               <a href={order} target="_blank" rel="noreferrer" className="rounded-full border border-ink/25 bg-card px-4 py-3 hover:border-ink/50">
                 Pesan lewat WA

@@ -14,7 +14,7 @@ const TIERS: { tier: Tier; title: string; note: string }[] = [
   {
     tier: "basic",
     title: "Basic",
-    note: "Pakai foto mempelai dan galeri. Setiap tema punya konsep dan animasi pembuka sendiri, sebagian ada pilihan warna.",
+    note: "Pakai foto dan galeri. Setiap tema punya konsep dan animasi pembuka sendiri, sebagian ada pilihan warna.",
   },
   {
     tier: "hemat",

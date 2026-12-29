@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   ["Isi dari HP", "Nama, acara, foto, lagu, dan rekening, sambil lihat hasilnya."],
-  ["Bagikan ke pasangan", "Link contohnya bisa dibuka 24 jam, ada tanda belum terbit."],
+  ["Bagikan ke keluarga", "Link contohnya bisa dibuka 24 jam, ada tanda belum terbit."],
   ["Cocok? Terbitkan", "Chat admin dan bayar sekali. Isinya tetap, tidak perlu diulang."],
 ];
 

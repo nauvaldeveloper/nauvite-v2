@@ -14,10 +14,10 @@ import { getSiteSettings, rupiah, waLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Program Mitra | Nauvite",
   description:
-    "Untuk wedding organizer, MUA, fotografer, dan vendor dekorasi: tambahkan undangan digital ke paket pernikahan klien dengan harga khusus mitra.",
+    "Untuk WO, EO, MUA, fotografer, dan vendor dekorasi: tambahkan undangan digital ke paket acara klien dengan harga khusus mitra.",
   openGraph: {
     title: "Program Mitra Nauvite",
-    description: "Undangan digital sebagai nilai tambah paket pernikahan kalian, dengan harga khusus mitra.",
+    description: "Undangan digital sebagai nilai tambah paket acara kalian, dengan harga khusus mitra.",
     images: [{ url: "/brand/og.jpg", width: 1200, height: 630 }],
   },
 };
@@ -29,7 +29,7 @@ export default async function PartnerPage() {
   const waJoin = waLink(site.whatsapp, `Halo ${site.businessName}, saya tertarik jadi mitra. Usaha saya bergerak di bidang ...`);
 
   const values: [ReactNode, string, string][] = [
-    [<IconGift key="g" />, "Paket pernikahan lebih lengkap", "Undangan digital jadi nilai tambah yang langsung terasa oleh klien, tanpa kalian perlu membangun layanannya sendiri."],
+    [<IconGift key="g" />, "Paket acara lebih lengkap", "Undangan digital jadi nilai tambah yang langsung terasa oleh klien, tanpa kalian perlu membangun layanannya sendiri."],
     [<IconHeart key="h" />, "Tanpa repot bikin sendiri", "Tidak perlu desainer atau programmer. Kalian fokus mengurus acara, undangannya kami siapkan."],
     [<IconUsers key="u" />, "Nama usaha dilihat semua tamu", "Setiap undangan menampilkan \"Dipersembahkan oleh\" dengan link ke Instagram atau WhatsApp kalian."],
     [<IconCalendar key="c" />, "Pantau RSVP semua klien", "Dari dasbor mitra, lihat siapa saja yang hadir di tiap acara. Berguna untuk hitungan katering dan kursi."],
@@ -47,10 +47,10 @@ export default async function PartnerPage() {
             <div className="text-center lg:text-left">
               <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-brass">Program mitra Nauvite</p>
               <h1 className="mt-4 font-display text-[40px] font-medium leading-[1.06] tracking-tight sm:text-6xl">
-                Undangan digital untuk paket pernikahan klien kalian.
+                Undangan digital untuk paket acara klien kalian.
               </h1>
               <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-ink/75 lg:mx-0">
-                Untuk wedding organizer, MUA, fotografer, dan vendor dekorasi yang belum punya layanan undangan digital
+                Untuk WO, EO, MUA, fotografer, dan vendor dekorasi yang belum punya layanan undangan digital
                 sendiri. Bermitra dengan Nauvite, dapat harga khusus, dan jadikan undangan digital nilai tambah di paket
                 kalian.
               </p>
@@ -160,8 +160,8 @@ export default async function PartnerPage() {
             <ol className="grid gap-4">
               {[
                 ["Daftar lewat WhatsApp", "Ceritakan sedikit tentang usaha kalian. Admin membuatkan akun mitra dan dasbornya."],
-                ["Ada klien baru, kabari admin", "Sebutkan nama pasangan dan tema yang dipilih. Undangan dibuatkan dan ditandai sebagai klien kalian."],
-                ["Isi datanya", "Kalian isi sendiri dari dasbor mitra, atau kirim link login ke pasangan supaya mereka mengisi sendiri. Bisa juga dikerjakan bersama."],
+                ["Ada klien baru, kabari admin", "Sebutkan nama klien dan tema yang dipilih. Undangan dibuatkan dan ditandai sebagai klien kalian."],
+                ["Isi datanya", "Kalian isi sendiri dari dasbor mitra, atau kirim link login ke klien supaya mereka mengisi sendiri. Bisa juga dikerjakan bersama."],
                 ["Bayar, lalu undangan aktif", "Transfer harga mitra per undangan. Setelah dikonfirmasi, undangan aktif dan siap disebar."],
               ].map(([t, x], i) => (
                 <Reveal as="li" key={t} className={`${s.rv} flex gap-5 rounded-3xl border border-line bg-card p-6`} style={d(i * 80)}>
@@ -187,7 +187,7 @@ export default async function PartnerPage() {
               {[
                 ["Apakah ada biaya pendaftaran atau minimal pesanan?", "Tidak ada. Kalian cukup membayar harga mitra setiap kali ada undangan yang dibuat."],
                 ["Bagaimana pembayarannya?", "Per undangan, transfer lewat WhatsApp sebelum undangan diaktifkan. Tidak perlu deposit di depan."],
-                ["Siapa yang mengisi data undangan?", "Bebas: kalian dari dasbor mitra, pasangan dari akun mereka sendiri, atau keduanya."],
+                ["Siapa yang mengisi data undangan?", "Bebas: kalian dari dasbor mitra, klien dari akun mereka sendiri, atau keduanya."],
                 ["Apakah nama usaha saya muncul di undangan?", "Ya. Di bagian akhir undangan ada tulisan \"Dipersembahkan oleh\" dengan nama usaha dan link ke Instagram atau WhatsApp kalian."],
                 ["Boleh dijual dengan harga berapa ke klien?", "Silakan atur sendiri, misalnya dimasukkan ke harga paket. Kami sarankan tidak di bawah harga biasa kalau dijual terpisah."],
                 ["Bisa melihat daftar tamu yang hadir?", "Bisa. Dasbor mitra menampilkan konfirmasi kehadiran dan ucapan untuk semua undangan klien kalian."],
