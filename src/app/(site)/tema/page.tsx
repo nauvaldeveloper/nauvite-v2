@@ -3,7 +3,7 @@ import { FullCatalog } from "@/components/landing/full-catalog";
 import { SiteFooter } from "@/components/landing/footer";
 import { LandingNav } from "@/components/landing/nav";
 import { getCatalog, getOtherCatalog } from "@/lib/demos";
-import { getSiteSettings, rupiah, waLink } from "@/lib/site";
+import { getSiteSettings, priceLabels, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Katalog tema | Nauvite",
@@ -52,12 +52,7 @@ export default async function ThemesPage() {
         <div className="mx-auto max-w-6xl">
           <FullCatalog
             items={catalog}
-            prices={{
-              hemat: rupiah(site.priceHemat),
-              basic: rupiah(site.priceBasic),
-              premium: rupiah(site.pricePremium),
-            }}
-            hematNormal={site.hematNormal ? rupiah(site.hematNormal) : null}
+            {...priceLabels(site)}
             whatsapp={site.whatsapp}
           />
         </div>

@@ -43,12 +43,12 @@ const EVENTS = [
 export function FullCatalog({
   items,
   prices,
-  hematNormal,
+  normals,
   whatsapp,
 }: {
   items: CatalogItem[];
   prices: Record<Tier, string>;
-  hematNormal: string | null;
+  normals: Record<Tier, string | null>;
   whatsapp: string;
 }) {
   const ready = items.filter((i) => i.demos.length > 0);
@@ -110,7 +110,7 @@ export function FullCatalog({
                 <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-ink/75">{g.note}</p>
               </div>
               <p className="font-display text-[26px] font-medium text-brass sm:text-right">
-                {g.tier === "hemat" && hematNormal ? <s className="mr-2 text-[16px] font-normal text-muted">{hematNormal}</s> : null}
+                {normals[g.tier] ? <s className="mr-2 text-[16px] font-normal text-muted">{normals[g.tier]}</s> : null}
                 {prices[g.tier]}
               </p>
             </div>

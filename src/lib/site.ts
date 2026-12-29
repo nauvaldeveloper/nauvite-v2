@@ -1,19 +1,20 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
+import type { TemplateTier } from "@/templates/manifest";
 
 /** Data usaha yang tampil di landing page. Diatur admin di menu Pengaturan. */
 export type SiteSettings = {
   businessName: string;
   whatsapp: string;
-  /** Paket Hemat (tema tanpa foto): harga yang berlaku hari ini. */
+  /** Harga yang berlaku hari ini per paket, sudah memperhitungkan promo. */
   priceHemat: number;
-  /** Harga normal Hemat kalau promo sedang berlaku, null kalau tidak promo. */
-  hematNormal: number | null;
-  /** Tanggal terakhir promo, "2026-12-31". null kalau tidak promo. */
-  hematPromoUntil: string | null;
   priceBasic: number;
   pricePremium: number;
+  /** Harga normal per paket, tanpa promo. */
+  normal: Record<TemplateTier, number>;
+  /** Tanggal terakhir promo, "2026-12-31". null kalau tidak ada paket yang promo. */
+  promoUntil: string | null;
   /** Harga mitra per paket */
   partnerHemat: number;
   partnerBasic: number;
@@ -30,27 +31,34 @@ export type Pricing = {
   partnerPremium?: number;
   hemat?: number;
   hematPromo?: number;
+  basicPromo?: number;
+  premiumPromo?: number;
+  /** Tanggal akhir promo semua paket. Namanya dari masa promo baru ada di Hemat. */
   hematPromoUntil?: string;
   partnerHemat?: number;
 };
 
 export const HEMAT_DEFAULTS = { hemat: 50000, hematPromo: 39000, hematPromoUntil: "2026-12-31", partnerHemat: 25000 };
+export const PROMO_DEFAULTS = { basic: 49000, premium: 69000 };
 
 /** Biaya opsional kalau klien paket Hemat minta isinya diisikan admin. Basic dan Premium gratis. */
 export const HEMAT_FILL_FEE = 10000;
 
 /** Promo berlaku kalau tanggalnya belum lewat (WIB) dan harganya memang di bawah harga normal. */
-function hematPrice(pricing: Pricing) {
-  const normal = pricing.hemat ?? HEMAT_DEFAULTS.hemat;
-  const promo = pricing.hematPromo ?? HEMAT_DEFAULTS.hematPromo;
+function currentPrices(pricing: Pricing) {
+  const normal = {
+    hemat: pricing.hemat ?? HEMAT_DEFAULTS.hemat,
+    basic: pricing.default ?? DEFAULTS.priceBasic,
+    premium: pricing.premium ?? DEFAULTS.pricePremium,
+  };
   const until = pricing.hematPromoUntil ?? HEMAT_DEFAULTS.hematPromoUntil;
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
-  const active = promo > 0 && promo < normal && until >= today;
-  return {
-    priceHemat: active ? promo : normal,
-    hematNormal: active ? normal : null,
-    hematPromoUntil: active ? until : null,
-  };
+  const now = (price: number, promo: number) => (until >= today && promo > 0 && promo < price ? promo : price);
+  const priceHemat = now(normal.hemat, pricing.hematPromo ?? HEMAT_DEFAULTS.hematPromo);
+  const priceBasic = now(normal.basic, pricing.basicPromo ?? PROMO_DEFAULTS.basic);
+  const pricePremium = now(normal.premium, pricing.premiumPromo ?? PROMO_DEFAULTS.premium);
+  const active = priceHemat < normal.hemat || priceBasic < normal.basic || pricePremium < normal.premium;
+  return { priceHemat, priceBasic, pricePremium, normal, promoUntil: active ? until : null };
 }
 
 const DEFAULTS = {
@@ -73,10 +81,8 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   return {
     businessName: (get("business_name") as string) || DEFAULTS.businessName,
     whatsapp: (get("owner_whatsapp") as string) || DEFAULTS.whatsapp,
-    ...hematPrice(pricing),
+    ...currentPrices(pricing),
     partnerHemat: pricing.partnerHemat ?? HEMAT_DEFAULTS.partnerHemat,
-    priceBasic: pricing.default ?? DEFAULTS.priceBasic,
-    pricePremium: pricing.premium ?? DEFAULTS.pricePremium,
     partnerBasic: pricing.partner ?? DEFAULTS.partnerBasic,
     partnerPremium: pricing.partnerPremium ?? DEFAULTS.partnerPremium,
   };
@@ -89,4 +95,14 @@ export function waLink(whatsapp: string, message: string) {
 
 export function rupiah(n: number) {
   return `Rp${new Intl.NumberFormat("id-ID").format(n)}`;
+}
+
+/** Harga per paket siap tampil: harga hari ini, dan harga normal untuk dicoret kalau sedang promo. */
+export function priceLabels(site: SiteSettings) {
+  const now = { hemat: site.priceHemat, basic: site.priceBasic, premium: site.pricePremium };
+  const was = (t: TemplateTier) => (now[t] < site.normal[t] ? rupiah(site.normal[t]) : null);
+  return {
+    prices: { hemat: rupiah(now.hemat), basic: rupiah(now.basic), premium: rupiah(now.premium) },
+    normals: { hemat: was("hemat"), basic: was("basic"), premium: was("premium") },
+  };
 }

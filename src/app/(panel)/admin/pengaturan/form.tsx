@@ -23,18 +23,20 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
         <Input id="s-wa" name="ownerWhatsapp" defaultValue={initial.ownerWhatsapp} inputMode="tel" required />
       </Field>
       <div>
-        <p className="mb-3 text-[13px] font-semibold text-ink/80">Harga paket</p>
+        <p className="mb-3 text-[13px] font-semibold text-ink/80">Harga normal</p>
         <div className="grid gap-4 sm:grid-cols-2">
+          {price("s-hemat", "priceHemat", "Hemat, tanpa foto (Rp)")}
           {price("s-basic", "priceDefault", "Basic (Rp)")}
           {price("s-premium", "pricePremium", "Premium (Rp)")}
         </div>
       </div>
       <div>
-        <p className="mb-3 text-[13px] font-semibold text-ink/80">Paket Hemat (tema tanpa foto)</p>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {price("s-hemat", "priceHemat", "Harga normal (Rp)")}
-          {price("s-hemat-promo", "priceHematPromo", "Harga promo (Rp)")}
-          <Field label="Promo sampai tanggal" htmlFor="s-hemat-until" hint="Setelah lewat, harga kembali normal sendiri. Kosongkan untuk mematikan promo.">
+        <p className="mb-3 text-[13px] font-semibold text-ink/80">Harga promo</p>
+        <div className="grid items-start gap-4 sm:grid-cols-2">
+          {price("s-hemat-promo", "priceHematPromo", "Promo Hemat (Rp)")}
+          {price("s-basic-promo", "priceBasicPromo", "Promo Basic (Rp)")}
+          {price("s-premium-promo", "pricePremiumPromo", "Promo Premium (Rp)")}
+          <Field label="Promo sampai tanggal" htmlFor="s-hemat-until" hint="Berlaku untuk semua paket. Setelah lewat, harga kembali normal sendiri. Kosongkan untuk mematikan promo.">
             <Input id="s-hemat-until" name="hematPromoUntil" type="date" defaultValue={initial.hematPromoUntil} />
           </Field>
         </div>

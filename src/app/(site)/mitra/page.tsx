@@ -126,9 +126,9 @@ export default async function PartnerPage() {
             </Reveal>
             <div className="grid gap-5 md:grid-cols-3">
               {[
-                ["Hemat", "Tema tanpa foto", site.priceHemat, site.partnerHemat, false],
-                ["Basic", "Tema Signature, Clean, dan lainnya", site.priceBasic, site.partnerBasic, false],
-                ["Premium", "Tema ilustrasi dengan animasi berlapis", site.pricePremium, site.partnerPremium, true],
+                ["Hemat", "Tema tanpa foto", site.normal.hemat, site.partnerHemat, false],
+                ["Basic", "Tema Signature, Clean, dan lainnya", site.normal.basic, site.partnerBasic, false],
+                ["Premium", "Tema ilustrasi dengan animasi berlapis", site.normal.premium, site.partnerPremium, true],
               ].map(([name, note, normal, partner, dark], i) => (
                 <Reveal
                   key={name as string}

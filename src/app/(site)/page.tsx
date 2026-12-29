@@ -16,7 +16,7 @@ import { getFullCatalog, getOtherCatalog } from "@/lib/demos";
 import { getPrintDesigns, getPrintSettings } from "@/lib/print/public";
 import { printImageUrl } from "@/lib/print/shared";
 import { getPublicReviews, MIN_REVIEWS_SHOWN } from "@/lib/reviews/public";
-import { getSiteSettings, HEMAT_FILL_FEE, rupiah, waLink } from "@/lib/site";
+import { getSiteSettings, HEMAT_FILL_FEE, priceLabels, rupiah, waLink } from "@/lib/site";
 import { Stars } from "@/components/reviews/review-form";
 
 export const metadata: Metadata = {
@@ -39,6 +39,7 @@ export default async function LandingPage() {
     getPrintDesigns(),
     getPrintSettings(),
   ]);
+  const labels = priceLabels(site);
   const printShots = [...prints.filter((p) => p.featured && p.orientation === "landscape"), ...prints].slice(0, 3);
   const others = getOtherCatalog().filter((t) => t.demos.length > 0);
   // Khitanan dan ulang tahun disisipkan di baris pertama supaya langsung terlihat di HP.
@@ -190,12 +191,7 @@ export default async function LandingPage() {
             </Reveal>
             <Catalog
               items={catalog}
-              prices={{
-                hemat: rupiah(site.priceHemat),
-                basic: rupiah(site.priceBasic),
-                premium: rupiah(site.pricePremium),
-              }}
-              hematNormal={site.hematNormal ? rupiah(site.hematNormal) : null}
+              {...labels}
               whatsapp={site.whatsapp}
             />
             <div className="mt-10 text-center">
@@ -399,7 +395,7 @@ export default async function LandingPage() {
                   rel="noreferrer"
                   className="rounded-full border border-white/25 px-6 py-3.5 text-[15px] font-semibold hover:border-white/50"
                 >
-                  Pesan {rupiah(site.pricePremium)}
+                  Pesan {labels.prices.premium}
                 </a>
               </div>
             </Reveal>
@@ -544,24 +540,28 @@ export default async function LandingPage() {
             <div className="grid gap-5 lg:grid-cols-3">
               <PriceCard
                 name="Hemat"
-                price={rupiah(site.priceHemat)}
-                normal={site.hematNormal ? rupiah(site.hematNormal) : null}
-                promoUntil={site.hematPromoUntil}
+                price={labels.prices.hemat}
+                normal={labels.normals.hemat}
+                promoUntil={labels.normals.hemat && site.promoUntil}
                 note="Tema tanpa foto"
                 points={["RSVP, ucapan, amplop digital, musik", "Tamu tanpa batas", "Ubah isi kapan saja", "Tidak perlu foto", `Isi sendiri, atau kami isikan +${rupiah(HEMAT_FILL_FEE)}`]}
                 cta={wa("Halo, saya mau pesan undangan paket Hemat.")}
               />
               <PriceCard
                 name="Basic"
-                price={rupiah(site.priceBasic)}
-                note="Tema Signature, Clean, dan lainnya"
+                price={labels.prices.basic}
+                normal={labels.normals.basic}
+                promoUntil={labels.normals.basic && site.promoUntil}
+                note="Tema berfoto, juga khitanan dan ulang tahun"
                 points={["Semua fitur Hemat", "Foto profil, sampul, dan galeri", "Gratis diisikan admin", "Tamu tanpa batas", "Ubah isi kapan saja", "Bantuan admin lewat WhatsApp"]}
                 cta={wa("Halo, saya mau pesan undangan paket Basic.")}
               />
               <PriceCard
                 highlight
                 name="Premium"
-                price={rupiah(site.pricePremium)}
+                price={labels.prices.premium}
+                normal={labels.normals.premium}
+                promoUntil={labels.normals.premium && site.promoUntil}
                 note="Tema ilustrasi dengan animasi berlapis"
                 points={[
                   "Semua fitur Basic",
@@ -784,10 +784,10 @@ function PriceCard({
       <p className={`text-[14px] font-semibold ${highlight ? "text-[#e9dcc3]" : "text-brass"}`}>{name}</p>
       <p className="mt-3 flex flex-wrap items-baseline gap-x-3 font-display text-5xl font-medium tracking-tight">
         {price}
-        {normal ? <s className="text-2xl text-muted">{normal}</s> : null}
+        {normal ? <s className={`text-2xl ${highlight ? "text-[#9aa79f]" : "text-muted"}`}>{normal}</s> : null}
       </p>
       {promoUntil ? (
-        <p className="mt-2 text-[14px] font-semibold text-brass">
+        <p className={`mt-2 text-[14px] font-semibold ${highlight ? "text-gold" : "text-brass"}`}>
           Promo sampai{" "}
           {new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
             new Date(`${promoUntil}T00:00:00Z`),

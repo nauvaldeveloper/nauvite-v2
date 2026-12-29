@@ -1,5 +1,5 @@
 import "server-only";
-import { HEMAT_DEFAULTS, type Pricing } from "@/lib/site";
+import { HEMAT_DEFAULTS, PROMO_DEFAULTS, type Pricing } from "@/lib/site";
 import { requireAdmin } from "@/lib/auth/dal";
 import { displayLogin } from "@/lib/auth/login-id";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -184,6 +184,8 @@ export type BusinessSettings = {
   pricePremium: number;
   priceHemat: number;
   priceHematPromo: number;
+  priceBasicPromo: number;
+  pricePremiumPromo: number;
   hematPromoUntil: string;
   pricePartnerHemat: number;
   pricePartner: number;
@@ -203,6 +205,8 @@ export async function getSettings(): Promise<BusinessSettings> {
     pricePremium: pricing.premium ?? 99000,
     priceHemat: pricing.hemat ?? HEMAT_DEFAULTS.hemat,
     priceHematPromo: pricing.hematPromo ?? HEMAT_DEFAULTS.hematPromo,
+    priceBasicPromo: pricing.basicPromo ?? PROMO_DEFAULTS.basic,
+    pricePremiumPromo: pricing.premiumPromo ?? PROMO_DEFAULTS.premium,
     hematPromoUntil: pricing.hematPromoUntil ?? HEMAT_DEFAULTS.hematPromoUntil,
     pricePartnerHemat: pricing.partnerHemat ?? HEMAT_DEFAULTS.partnerHemat,
     pricePartner: pricing.partner ?? 50000,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getFullCatalog } from "@/lib/demos";
 import { parseSampleInput } from "@/lib/invitation/sample";
-import { getSiteSettings, rupiah } from "@/lib/site";
+import { getSiteSettings, priceLabels } from "@/lib/site";
 import { TrialFlow } from "./form";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ async function Trial({ searchParams }: Pick<PageProps<"/daftar">, "searchParams"
   return (
     <TrialFlow
       items={getFullCatalog().filter((t) => t.demos.length > 0)}
-      prices={{ hemat: rupiah(site.priceHemat), basic: rupiah(site.priceBasic), premium: rupiah(site.pricePremium) }}
+      {...priceLabels(site)}
       initial={{ groom: input.groom, bride: input.bride, date: input.date ?? "" }}
     />
   );

@@ -9,7 +9,7 @@ import { Phone } from "@/components/landing/phone";
 import { Button, ButtonLink, Field, Input, Notice } from "@/components/ui";
 import type { CatalogItem } from "@/lib/demos";
 import { startTrial, type TrialState } from "@/lib/trial/actions";
-import { ColorDots, ThemePicker, type Prices } from "./theme-picker";
+import { ColorDots, ThemePicker, type Normals, type Prices } from "./theme-picker";
 
 /**
  * Dua langkah: pilih tema dari gambar, lalu isi data. Tema terpilih disimpan di alamat (?tema=...),
@@ -18,10 +18,12 @@ import { ColorDots, ThemePicker, type Prices } from "./theme-picker";
 export function TrialFlow({
   items,
   prices,
+  normals,
   initial,
 }: {
   items: CatalogItem[];
   prices: Prices;
+  normals: Normals;
   initial: { groom: string; bride: string; date: string };
 }) {
   const params = useSearchParams();
@@ -63,6 +65,7 @@ export function TrialFlow({
           key={lastOccasion}
           items={items}
           prices={prices}
+          normals={normals}
           initialOccasion={lastOccasion}
           onPick={(s) => {
             setLastOccasion(items.find((t) => t.demos.some((d) => d.slug === s))!.occasion);
@@ -98,6 +101,7 @@ export function TrialFlow({
               <p className="font-display text-4xl font-medium leading-[1.1]">{item.name}</p>
               <p className="mt-2 text-[15px] text-[#c9d2cc]">
                 {item.demos.length > 1 ? `${demo.label}, ` : ""}
+                {normals[item.tier] ? <s className="mr-1.5 opacity-70">{normals[item.tier]}</s> : null}
                 {prices[item.tier]} kalau diterbitkan
               </p>
               {item.demos.length > 1 && !state.created ? (
@@ -152,7 +156,10 @@ export function TrialFlow({
                 </a>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <p className="font-display text-[21px] font-medium leading-tight">{item.name}</p>
-                  <p className="mt-0.5 text-[13.5px] text-muted">{prices[item.tier]} kalau diterbitkan</p>
+                  <p className="mt-0.5 text-[13.5px] text-muted">
+                    {normals[item.tier] ? <s className="mr-1.5">{normals[item.tier]}</s> : null}
+                    <strong className="font-semibold text-brass">{prices[item.tier]}</strong> kalau diterbitkan
+                  </p>
                   {item.demos.length > 1 ? (
                     <ColorDots
                       item={item}

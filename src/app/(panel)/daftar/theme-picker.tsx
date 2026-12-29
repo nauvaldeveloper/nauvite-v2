@@ -6,6 +6,8 @@ import type { CatalogItem } from "@/lib/demos";
 import type { Occasion } from "@/templates/manifest";
 
 export type Prices = Record<CatalogItem["tier"], string>;
+/** Harga normal saat promo, tampil dicoret. null kalau paketnya tidak promo. */
+export type Normals = Record<CatalogItem["tier"], string | null>;
 
 /** Pilihan acara: gambar yang mewakili dan bagian gambar yang tampil. */
 const OCCASIONS: { value: Occasion; label: string; image: string; position: string }[] = [
@@ -31,11 +33,13 @@ const CATEGORIES: { key: string; label: string; note: string; match: (t: Catalog
 export function ThemePicker({
   items,
   prices,
+  normals,
   initialOccasion,
   onPick,
 }: {
   items: CatalogItem[];
   prices: Prices;
+  normals: Normals;
   initialOccasion: Occasion;
   onPick: (slug: string) => void;
 }) {
@@ -100,7 +104,7 @@ export function ThemePicker({
         // Temanya masih sedikit, jadi setiap warna tampil sebagai kartu sendiri.
         <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
           {list.flatMap((t) =>
-            t.demos.map((d, i) => <ThemeCard key={d.slug} item={t} fixed={i} price={prices[t.tier]} onPick={onPick} />),
+            t.demos.map((d, i) => <ThemeCard key={d.slug} item={t} fixed={i} price={prices[t.tier]} normal={normals[t.tier]} onPick={onPick} />),
           )}
         </div>
       ) : active ? (
@@ -108,7 +112,7 @@ export function ThemePicker({
           <p className="mb-5 text-[15px] text-muted">{active.note}</p>
           <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
             {active.list.map((t) => (
-              <ThemeCard key={t.id} item={t} price={prices[t.tier]} onPick={onPick} />
+              <ThemeCard key={t.id} item={t} price={prices[t.tier]} normal={normals[t.tier]} onPick={onPick} />
             ))}
           </div>
         </div>
@@ -135,7 +139,7 @@ export function ThemePicker({
               <div className="-mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:gap-4">
                 {g.list.map((t) => (
                   <div key={t.id} className="w-[42vw] max-w-[190px] shrink-0 snap-start">
-                    <ThemeCard item={t} price={prices[t.tier]} onPick={onPick} />
+                    <ThemeCard item={t} price={prices[t.tier]} normal={normals[t.tier]} onPick={onPick} />
                   </div>
                 ))}
               </div>
@@ -150,11 +154,13 @@ export function ThemePicker({
 function ThemeCard({
   item,
   price,
+  normal,
   onPick,
   fixed,
 }: {
   item: CatalogItem;
   price: string;
+  normal: string | null;
   onPick: (slug: string) => void;
   /** Kartu untuk satu warna saja, tanpa bulatan pilihan. */
   fixed?: number;
@@ -177,7 +183,10 @@ function ThemeCard({
         <span className="mt-2.5 block font-display text-[17px] font-medium leading-tight">
           {fixed === undefined ? item.name : demo.label.replace(/\s*\(.*\)/, "")}
         </span>
-        <span className="mt-0.5 block text-[13px] font-semibold text-brass">{price}</span>
+        <span className="mt-0.5 block text-[13px] font-semibold text-brass">
+          {normal ? <s className="mr-1.5 font-normal text-muted">{normal}</s> : null}
+          {price}
+        </span>
       </button>
       {fixed === undefined && item.demos.length > 1 ? (
         <ColorDots item={item} value={color} onChange={setColor} className="-ml-2 mt-0.5" ring="ring-offset-[#f3eee5]" />

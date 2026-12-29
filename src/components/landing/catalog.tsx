@@ -14,13 +14,13 @@ const groupOf = (i: CatalogItem) => (i.occasion === "pernikahan" ? i.category : 
 export function Catalog({
   items,
   prices,
-  hematNormal,
+  normals,
   whatsapp,
 }: {
   items: CatalogItem[];
   prices: Record<CatalogItem["tier"], string>;
-  /** Harga normal paket Hemat saat promo, tampil dicoret. */
-  hematNormal: string | null;
+  /** Harga normal saat promo, tampil dicoret. null kalau paketnya tidak promo. */
+  normals: Record<CatalogItem["tier"], string | null>;
   whatsapp: string;
 }) {
   const ready = items.filter((i) => i.demos.length > 0);
@@ -49,7 +49,7 @@ export function Catalog({
   );
   const opened = ready.find((i) => i.id === openId) ?? null;
   const priceOf = (t: CatalogItem) => prices[t.tier];
-  const normalOf = (t: CatalogItem) => (t.tier === "hemat" ? hematNormal : null);
+  const normalOf = (t: CatalogItem) => normals[t.tier];
   const pick = (id: string, i: number) => setVariant((v) => ({ ...v, [id]: i }));
 
   return (
