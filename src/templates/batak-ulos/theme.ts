@@ -43,7 +43,8 @@ export default defineAdatTheme({
     "--mountain-scale-side": "1.9",
     "--mountain-shift-side": "-12%",
     // Lapisan depan di desktop memakai bagian bawah gambar (sawah/tepi danau), bukan ujung atap
-    "--front-papan-pos": "bottom",
+    // Lapisan depan cermin memotong rumah adat di layar lebar (sama seperti Minang dan Bali)
+    "--front-papan-display": "none",
   },
   sceneLook: "papan",
   scene: {

@@ -33,6 +33,7 @@ import {
   SCENE_FILES,
   ornamentUrl,
   sceneUrl,
+  type AdatCoverTextFields,
   type AdatFields,
   type AdatTheme,
   type HeadingKey,
@@ -66,7 +67,7 @@ const dewanagari = Noto_Serif_Devanagari({ subsets: ["devanagari"], variable: "-
 /** Penundaan animasi untuk efek muncul bergiliran. */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-type AdatManifest = TemplateManifest & { fields: AdatFields };
+type AdatManifest = TemplateManifest & { fields: AdatFields | AdatCoverTextFields };
 
 export default function Adat({
   invitation,
@@ -141,6 +142,7 @@ export default function Adat({
           animate={opt.openingAnimation}
           look={theme.sceneLook}
           date={main ? formatLongDate(main) : null}
+          textStyle={opt.coverText}
         />
         {opt.petals ? <PagePetals a={a} /> : null}
 

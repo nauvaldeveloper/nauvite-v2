@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import type { ToggleField } from "../manifest";
+import type { SelectField, ToggleField } from "../manifest";
 import { illustratedFields, type CoverStyleText, type IllustratedFields, type IllustratedLabels, type IllustratedTheme } from "../illustrated/theme";
 
 /**
@@ -71,6 +71,8 @@ export type CoverProps = {
   animate: boolean;
   look?: "papan";
   date?: string | null;
+  /** Nilai isian `coverText`, untuk sampul yang teksnya bisa dipilih. */
+  textStyle?: string;
 };
 
 export type AdatTheme = IllustratedTheme & {
@@ -124,3 +126,6 @@ export function adatFields(darkDefault: string, doorName: string, text?: CoverSt
 }
 
 export type AdatFields = readonly [...IllustratedFields, ToggleField & { key: "openingAnimation" }];
+
+/** Isian tema adat yang teks sampulnya bisa dipilih (mis. India Gulabi). */
+export type AdatCoverTextFields = readonly [...AdatFields, SelectField & { key: "coverText" }];

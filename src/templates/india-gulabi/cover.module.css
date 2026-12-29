@@ -97,9 +97,18 @@
 
 .names h1 {
   margin: 0;
-  font-size: calc(var(--u) * 5.3 * min(1, 13 / var(--name-len, 1)));
+  font-size: calc(var(--u) * min(5.3, 64 / var(--name-len, 1)));
   line-height: 0.98;
   color: var(--ink);
+}
+
+/* Tanpa tanggal dan salam, namanya lebih besar */
+.ringText[data-full="false"] .names h1 {
+  font-size: calc(var(--u) * min(7, 64 / var(--name-len, 1)));
+}
+
+.ringText[data-full="false"] .kicker {
+  font-size: calc(var(--u) * 1.75);
 }
 
 .date {

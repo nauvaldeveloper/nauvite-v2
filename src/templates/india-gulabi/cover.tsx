@@ -14,7 +14,7 @@ const DIR = "/templates/india-gulabi";
  * Sampul India Gulabi: nama di dalam lingkaran emas berhias mawar, sepasang pengantin duduk
  * menghadap paviliun. Saat dibuka, tamu seperti berjalan masuk ke paviliun.
  */
-export function GulabiCover({ script, scriptLang, scene, labels, names, guestName, animate, date }: CoverProps) {
+export function GulabiCover({ script, scriptLang, scene, labels, names, guestName, animate, date, textStyle }: CoverProps) {
   preload(`${DIR}/lingkaran.webp`, { as: "image", fetchPriority: "high" });
   const { opened, open } = useOpening();
   const [gone, setGone] = useState(false);
@@ -26,6 +26,7 @@ export function GulabiCover({ script, scriptLang, scene, labels, names, guestNam
   }, [opened, animate]);
 
   if (gone) return null;
+  const full = textStyle === "lengkap";
 
   /* eslint-disable @next/next/no-img-element */
   return (
@@ -45,15 +46,15 @@ export function GulabiCover({ script, scriptLang, scene, labels, names, guestNam
 
       <div className={s.ring}>
         <img className={s.ringImg} src={`${DIR}/lingkaran.webp`} alt="" />
-        <div className={s.ringText}>
-          {script ? (
+        <div className={s.ringText} data-full={full}>
+          {full && script ? (
             <p className={s.script} lang={scriptLang} dir="rtl">
               {script}
             </p>
           ) : null}
-          <p className={s.kicker}>{scene.kicker}</p>
+          {textStyle === "nama" ? null : <p className={s.kicker}>{full ? scene.kicker : "The Wedding Of"}</p>}
           <div className={s.names}>{names}</div>
-          {date ? <p className={s.date}>{date}</p> : null}
+          {full && date ? <p className={s.date}>{date}</p> : null}
         </div>
       </div>
 
