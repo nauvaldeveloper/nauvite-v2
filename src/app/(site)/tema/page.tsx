@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { FullCatalog } from "@/components/landing/full-catalog";
 import { SiteFooter } from "@/components/landing/footer";
 import { LandingNav } from "@/components/landing/nav";
-import { getCatalog } from "@/lib/demos";
+import { getCatalog, getOtherCatalog } from "@/lib/demos";
 import { getSiteSettings, rupiah, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Katalog tema | Nauvite",
   description:
-    "Semua tema undangan pernikahan digital Nauvite: Premium dengan ilustrasi adat, Basic dengan foto, dan Hemat tanpa foto. Lihat demo dan coba gratis 24 jam.",
+    "Semua tema undangan digital Nauvite untuk pernikahan, khitanan, dan ulang tahun. Lihat demo dan coba gratis 24 jam.",
   openGraph: {
     title: "Katalog tema Nauvite",
     description: "Lihat semua tema undangan digital, buka demonya, dan pilih yang paling cocok.",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 /** Katalog lengkap semua tema, dikelompokkan per paket. */
 export default async function ThemesPage() {
   const site = await getSiteSettings();
-  const catalog = getCatalog();
+  const catalog = [...getCatalog(), ...getOtherCatalog()];
   const ready = catalog.filter((t) => t.demos.length > 0);
   const colors = ready.reduce((n, t) => n + t.demos.length, 0);
   const waHello = waLink(site.whatsapp, `Halo ${site.businessName}, saya mau tanya soal tema undangan.`);

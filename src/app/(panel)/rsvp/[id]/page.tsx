@@ -10,6 +10,7 @@ import { PanelShell } from "@/components/panel/shell";
 import { PageHeader } from "@/components/ui";
 import { homeFor, requireUser } from "@/lib/auth/dal";
 import { parseContent } from "@/lib/invitation/content";
+import { filledNames } from "@/lib/invitation/occasion";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Ucapan dan RSVP | Nauvite" };
@@ -30,7 +31,7 @@ async function Content({ params }: PageProps<"/rsvp/[id]">) {
 
   // RLS: hanya pemilik, mitra undangan ini, atau admin yang bisa membaca.
   const supabase = await createClient();
-  const { data: inv } = await supabase.from("invitations").select("id, slug, content").eq("id", id).maybeSingle();
+  const { data: inv } = await supabase.from("invitations").select("id, slug, template_id, content").eq("id", id).maybeSingle();
   if (!inv) notFound();
 
   const { data: wishes } = await supabase
@@ -50,7 +51,7 @@ async function Content({ params }: PageProps<"/rsvp/[id]">) {
   }));
 
   const c = parseContent(inv.content);
-  const title = [c.couple.groom.name, c.couple.bride.name].filter(Boolean).join(" & ") || inv.slug;
+  const title = filledNames(inv.template_id, c) ?? inv.slug;
   const nav = navFor(user.role);
   const back = user.role === "admin" ? `/admin/undangan/${inv.id}` : homeFor(user.role);
 

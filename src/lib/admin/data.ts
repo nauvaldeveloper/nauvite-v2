@@ -6,6 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { parseContent } from "@/lib/invitation/content";
 import { mainEventDate } from "@/lib/invitation/format";
+import { filledNames } from "@/lib/invitation/occasion";
 
 /** Data untuk panel admin. Setiap fungsi memastikan pemanggilnya admin. */
 
@@ -28,13 +29,8 @@ export type AdminInvitationRow = {
   eventAt: string | null;
 };
 
-type CoupleJson = { couple?: { groom?: { name?: string }; bride?: { name?: string } } };
-
-function coupleName(content: unknown): string {
-  const c = (content as CoupleJson | null)?.couple;
-  const g = c?.groom?.name?.trim();
-  const b = c?.bride?.name?.trim();
-  return g || b ? `${g || "?"} & ${b || "?"}` : "(belum diisi)";
+function coupleName(templateId: string, content: unknown): string {
+  return filledNames(templateId, parseContent(content)) ?? "(belum diisi)";
 }
 
 function cardExtras(raw: unknown) {
@@ -70,7 +66,7 @@ export async function listInvitations(filter: { q?: string; status?: string } = 
     createdAt: r.created_at,
     ownerId: r.owner_id,
     partnerId: r.partner_id,
-    coupleName: coupleName(r.content),
+    coupleName: coupleName(r.template_id, r.content),
     ...cardExtras(r.content),
   }));
 
@@ -96,7 +92,7 @@ export async function getInvitation(id: string) {
     .select("admin_note")
     .eq("id", id)
     .maybeSingle();
-  return { ...data, admin_note: note?.admin_note ?? null, coupleName: coupleName(data.content) };
+  return { ...data, admin_note: note?.admin_note ?? null, coupleName: coupleName(data.template_id, data.content) };
 }
 
 export type AccountInfo = {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArchLines } from "@/components/brand/arch";
 import { Logo } from "@/components/brand/logo";
-import { getCatalog } from "@/lib/demos";
+import { getFullCatalog } from "@/lib/demos";
 import { parseSampleInput } from "@/lib/invitation/sample";
 import { TrialForm, type TrialTheme } from "./form";
 
@@ -68,9 +68,9 @@ export default function TrialPage({ searchParams }: PageProps<"/daftar">) {
 async function Form({ searchParams }: Pick<PageProps<"/daftar">, "searchParams">) {
   const sp = await searchParams;
   const input = parseSampleInput(sp);
-  const themes: TrialTheme[] = getCatalog().flatMap((t) =>
-    t.demos.map((d) => ({ slug: d.slug, label: d.label ? `${t.name}, ${d.label.toLowerCase()}` : t.name, photo: t.withPhoto })),
+  const themes: TrialTheme[] = getFullCatalog().flatMap((t) =>
+    t.demos.map((d) => ({ slug: d.slug, label: d.label ? `${t.name}, ${d.label.toLowerCase()}` : t.name, photo: t.withPhoto, occasion: t.occasion })),
   );
-  const demo = themes.find((t) => t.slug === sp.tema)?.slug ?? themes.find((t) => !t.photo)!.slug;
+  const demo = themes.find((t) => t.slug === sp.tema)?.slug ?? themes.find((t) => !t.photo && t.occasion === "pernikahan")!.slug;
   return <TrialForm themes={themes} initial={{ demo, groom: input.groom, bride: input.bride, date: input.date ?? "" }} />;
 }

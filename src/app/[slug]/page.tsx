@@ -4,8 +4,9 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { SampleBar } from "@/components/invitation/sample-bar";
 import { ThankYou } from "@/components/invitation/thank-you";
-import { cleanGuestName, coupleTitle, formatLongDate, isAfterWedding, mainEventDate, mediaUrl } from "@/lib/invitation/format";
+import { cleanGuestName, formatLongDate, isAfterWedding, mainEventDate, mediaUrl } from "@/lib/invitation/format";
 import { stripFocus } from "@/lib/invitation/focus";
+import { hostTitle, occasionOf, OCCASION_TEXT } from "@/lib/invitation/occasion";
 import { getPublicInvitation } from "@/lib/invitation/public";
 import { getManifest } from "@/templates/registry";
 import { RenderTemplate } from "@/templates/renderers";
@@ -20,11 +21,13 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   if (!invitation) return { title: "Undangan tidak ditemukan" };
 
   const { content } = invitation;
-  const title = `${invitation.trial ? "Contoh undangan" : "Undangan"} Pernikahan ${coupleTitle(content)}`;
+  const text = OCCASION_TEXT[occasionOf(invitation.templateId)];
+  const title = `${invitation.trial ? "Contoh undangan" : "Undangan"} ${text.title} ${hostTitle(invitation.templateId, content)}`;
+  const invite = `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir ${text.invite}.`;
   const date = mainEventDate(content);
   const description = date
-    ? `${formatLongDate(date)}. Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami.`
-    : "Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami.";
+    ? `${formatLongDate(date)}. ${invite}`
+    : invite;
   // Tema tanpa foto yang belum punya gambar: dibuat otomatis dari nama dan tanggal.
   const withPhoto = getManifest(invitation.templateId)?.withPhoto ?? true;
   const image = mediaUrl(stripFocus(content.ogImage || content.coverImage)) ?? (withPhoto ? undefined : `/og/${slug}`);

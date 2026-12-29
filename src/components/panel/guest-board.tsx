@@ -4,8 +4,9 @@ import { useState, useTransition } from "react";
 import { IconSearch, IconWhatsapp } from "@/components/invitation/icons";
 import { Button, Card, CardTitle, cx, Notice, Textarea } from "@/components/ui";
 import { addGuests, removeGuest, saveGuestMessage, setGuestSent } from "@/lib/invitation/guest-actions";
-import { DEFAULT_MESSAGE, fillMessage, guestLink, MESSAGE_PRESETS } from "@/lib/invitation/guest-message";
+import { fillMessage, guestLink, MESSAGE_PRESETS } from "@/lib/invitation/guest-message";
 import type { GuestRow } from "@/lib/invitation/guests";
+import type { Occasion } from "@/templates/manifest";
 
 const FILTERS = [
   { value: "semua", label: "Semua" },
@@ -20,6 +21,7 @@ export function GuestBoard({
   slug,
   active,
   couple,
+  occasion,
   date,
   initialGuests,
   initialMessage,
@@ -28,14 +30,17 @@ export function GuestBoard({
   slug: string;
   active: boolean;
   couple: string;
+  occasion: Occasion;
   date: string | null;
   initialGuests: GuestRow[];
   initialMessage: string | null;
 }) {
+  const presets = MESSAGE_PRESETS[occasion];
+  const defaultMessage = presets[0].text;
   const [guests, setGuests] = useState(initialGuests);
   const [raw, setRaw] = useState("");
-  const [message, setMessage] = useState(initialMessage ?? DEFAULT_MESSAGE);
-  const [saved, setSaved] = useState(initialMessage ?? DEFAULT_MESSAGE);
+  const [message, setMessage] = useState(initialMessage ?? defaultMessage);
+  const [saved, setSaved] = useState(initialMessage ?? defaultMessage);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["value"]>("semua");
   const [q, setQ] = useState("");
   const [limit, setLimit] = useState(PAGE);
@@ -95,7 +100,7 @@ export function GuestBoard({
     startSave(async () => {
       const res = await saveGuestMessage(invitationId, message);
       if (!res.ok) return fail(res.message);
-      const text = message.trim() || DEFAULT_MESSAGE;
+      const text = message.trim() || defaultMessage;
       setMessage(text);
       setSaved(text);
       setNote({ tone: "success", text: "Pesan tersimpan." });
@@ -123,7 +128,7 @@ export function GuestBoard({
           <summary className="cursor-pointer font-display text-xl font-medium tracking-tight">Atur pesan WhatsApp</summary>
           <p className="mb-4 mt-1 text-[13px] text-muted">Pilih gaya bahasanya, lalu ubah sesuka kalian.</p>
           <div className="mb-3 flex gap-2">
-            {MESSAGE_PRESETS.map((p) => (
+            {presets.map((p) => (
               <button
                 key={p.id}
                 type="button"
@@ -139,7 +144,7 @@ export function GuestBoard({
           </div>
           <Textarea aria-label="Isi pesan" rows={11} maxLength={1500} value={message} onChange={(e) => setMessage(e.target.value)} />
           <p className="mt-2 text-[13px] leading-relaxed text-muted">
-            {"{nama}, {mempelai}, {tanggal}, dan {link} terisi otomatis untuk setiap tamu."}
+            {`{nama}, ${occasion === "pernikahan" ? "{mempelai}" : "{anak}"}, {tanggal}, dan {link} terisi otomatis untuk setiap tamu.`}
           </p>
           <Button type="button" variant="secondary" onClick={save} disabled={saving || message === saved} className="mt-3 w-full">
             {saving ? "Menyimpan..." : message === saved ? "Pesan tersimpan" : "Simpan pesan"}

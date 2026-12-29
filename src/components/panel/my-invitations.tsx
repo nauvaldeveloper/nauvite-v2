@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Badge, ButtonLink, Card, CardTitle } from "@/components/ui";
 import { IconExternal } from "@/components/invitation/icons";
+import { filledNames, occasionOf, OCCASION_TEXT } from "@/lib/invitation/occasion";
 import { GuestLinkTool } from "@/components/panel/guest-link";
 import { InvitationCard, InvitationVisual, dayCountdown, daysLeft, hoursLeft } from "@/components/panel/invitation-card";
 import { PhonePreview } from "@/components/panel/phone-preview";
@@ -42,8 +43,6 @@ async function loadMine() {
   return (data ?? []).map((r) => {
     const content = parseContent(r.content);
     const event = mainEventDate(content);
-    const g = content.couple.groom.name;
-    const b = content.couple.bride.name;
     const mine = (wishes ?? []).filter((w) => w.invitation_id === r.id);
     const hadir = mine.filter((w) => w.attendance === "hadir");
     return {
@@ -53,7 +52,7 @@ async function loadMine() {
       status: r.status,
       activeUntil: r.active_until,
       trialUntil: r.trial_until,
-      coupleName: g || b ? `${g || "?"} & ${b || "?"}` : r.slug,
+      coupleName: filledNames(r.template_id, content) ?? r.slug,
       coverImage: content.coverImage ?? content.gallery[0] ?? null,
       eventAt: event ? event.toISOString() : null,
       event,
@@ -228,7 +227,7 @@ export async function ClientInvitations() {
                     Buka daftar tamu
                   </ButtonLink>
                 </div>
-                <GuestLinkTool slug={r.slug} />
+                <GuestLinkTool slug={r.slug} event={OCCASION_TEXT[occasionOf(r.templateId)].eventOf(r.coupleName)} />
               </Card>
 
               {r.status === "draft" ? null : (

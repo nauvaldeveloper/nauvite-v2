@@ -100,4 +100,5 @@ Dashboard database lokal: http://localhost:54323
 - [ ] Desain cetak khusus Nauvite yang senada dengan tema digital: dicetak di percetakan digital (art carton A3+), jangan printer sendiri (boros tinta). Jadikan paket premium, kerjakan kalau sudah ada permintaan.
 - [x] Daftar RSVP lengkap: filter, cari, hapus ucapan spam, ekspor Excel (.xlsx)
 - [x] Landing page: hero dengan video tema asli, katalog berfilter + demo, fitur, Premium, cara pesan, harga (dari Pengaturan), mitra, FAQ, tombol WhatsApp
+- [x] Undangan **khitanan** dan **ulang tahun** (29 Des 2026): manifest punya `occasion`, anak disimpan di `couple.groom` dan `couple.bride` kosong (tanpa migrasi). Teks per acara di `src/lib/invitation/occasion.ts`, bagian isi bersama di `src/templates/acara/`. Tema pertama: Kain Sarung dan Tiup Lilin (Basic, 3 warna). Tombol "Isi dari chat klien" belum mendukung dua acara ini.
 - [ ] Rilis dan pemindahan data v1

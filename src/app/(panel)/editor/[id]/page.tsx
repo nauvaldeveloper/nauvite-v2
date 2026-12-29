@@ -10,6 +10,7 @@ import { PanelShell } from "@/components/panel/shell";
 import { PageHeader } from "@/components/ui";
 import { homeFor, requireUser } from "@/lib/auth/dal";
 import { parseContent } from "@/lib/invitation/content";
+import { filledNames } from "@/lib/invitation/occasion";
 import type { EditorPayload } from "@/lib/invitation/editor-schema";
 import { createClient } from "@/lib/supabase/server";
 import { getManifest } from "@/templates/registry";
@@ -87,7 +88,7 @@ async function Content({ params }: PageProps<"/editor/[id]">) {
 
   const nav = navFor(user.role);
   const back = user.role === "admin" ? `/admin/undangan/${inv.id}` : homeFor(user.role);
-  const names = [c.couple.groom.name, c.couple.bride.name].filter(Boolean).join(" & ") || inv.slug;
+  const names = filledNames(inv.template_id, c) ?? inv.slug;
 
   return (
     <PanelShell title={nav.title} nav={nav.items} userLabel={user.businessName || user.fullName || user.email || ""}>

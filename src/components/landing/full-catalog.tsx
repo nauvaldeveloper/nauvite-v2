@@ -23,6 +23,22 @@ const TIERS: { tier: Tier; title: string; note: string }[] = [
   },
 ];
 
+type Group = { key: string; title: string; note: string; tier: Tier; list: CatalogItem[] };
+
+/** Acara selain pernikahan, tampil sebagai kelompok sendiri di bawah paket pernikahan. */
+const EVENTS = [
+  {
+    occasion: "khitanan",
+    title: "Khitanan",
+    note: "Untuk tasyakuran khitan. Cukup satu nama anak dan nama orang tua, dengan salam, pengajian, dan amplop digital.",
+  },
+  {
+    occasion: "ulang-tahun",
+    title: "Ulang tahun",
+    note: "Untuk pesta anak sampai dewasa. Umurnya jadi lilin di atas kue, dan tamu membuka undangan dengan meniupnya.",
+  },
+] as const;
+
 /** Katalog lengkap: semua tema dikelompokkan per paket, dengan sampul, isi, pilihan warna, dan tombol langsung. */
 export function FullCatalog({
   items,
@@ -37,20 +53,26 @@ export function FullCatalog({
 }) {
   const ready = items.filter((i) => i.demos.length > 0);
   const soon = items.filter((i) => i.demos.length === 0);
-  const [filter, setFilter] = useState<"semua" | Tier>("semua");
+  const [filter, setFilter] = useState("semua");
   const [variant, setVariant] = useState<Record<string, number>>({});
 
-  const count = (t: Tier) => ready.filter((i) => i.tier === t).length;
+  const wedding = ready.filter((i) => i.occasion === "pernikahan");
+  const all: Group[] = [
+    ...TIERS.map((t) => {
+      const list = wedding.filter((i) => i.tier === t.tier);
+      // Tema Basic terbaru ada di akhir daftar tema, jadi dibalik supaya tampil lebih dulu.
+      return { ...t, key: t.tier, list: t.tier === "basic" ? list.reverse() : list };
+    }),
+    ...EVENTS.map((e) => {
+      const list = ready.filter((i) => i.occasion === e.occasion);
+      return { ...e, key: e.occasion, tier: list[0]?.tier ?? "basic", list };
+    }),
+  ].filter((g) => g.list.length > 0);
   const chips = [
-    { value: "semua" as const, label: "Semua", n: ready.length },
-    ...TIERS.filter((t) => count(t.tier) > 0).map((t) => ({ value: t.tier, label: t.title, n: count(t.tier) })),
+    { value: "semua", label: "Semua", n: ready.length },
+    ...all.map((g) => ({ value: g.key, label: g.title, n: g.list.length })),
   ];
-
-  const groups = TIERS.filter((t) => filter === "semua" || filter === t.tier).map((t) => ({
-    ...t,
-    // Tema Basic terbaru ada di akhir daftar tema, jadi dibalik supaya tampil lebih dulu.
-    list: t.tier === "basic" ? ready.filter((i) => i.tier === t.tier).reverse() : ready.filter((i) => i.tier === t.tier),
-  }));
+  const groups = all.filter((g) => filter === "semua" || filter === g.key);
 
   return (
     <>
@@ -77,36 +99,34 @@ export function FullCatalog({
       </div>
 
       <div id="katalog" className="grid gap-20">
-        {groups
-          .filter((g) => g.list.length > 0)
-          .map((g) => (
-            <section key={g.title} aria-labelledby={`paket-${g.title}`}>
-              <div className="mb-8 grid gap-3 border-b border-line pb-6 sm:grid-cols-[1fr_auto] sm:items-end">
-                <div>
-                  <h2 id={`paket-${g.title}`} className="font-display text-[34px] font-medium leading-tight sm:text-[40px]">
-                    {g.title}
-                    <span className="ml-3 align-middle text-[15px] font-semibold text-muted">{g.list.length} tema</span>
-                  </h2>
-                  <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-ink/75">{g.note}</p>
-                </div>
-                <p className="font-display text-[26px] font-medium text-brass sm:text-right">
-                  {g.tier === "hemat" && hematNormal ? <s className="mr-2 text-[16px] font-normal text-muted">{hematNormal}</s> : null}
-                  {prices[g.tier]}
-                </p>
+        {groups.map((g) => (
+          <section key={g.title} aria-labelledby={`paket-${g.title}`}>
+            <div className="mb-8 grid gap-3 border-b border-line pb-6 sm:grid-cols-[1fr_auto] sm:items-end">
+              <div>
+                <h2 id={`paket-${g.title}`} className="font-display text-[34px] font-medium leading-tight sm:text-[40px]">
+                  {g.title}
+                  <span className="ml-3 align-middle text-[15px] font-semibold text-muted">{g.list.length} tema</span>
+                </h2>
+                <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-ink/75">{g.note}</p>
               </div>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
-                {g.list.map((t) => (
-                  <ThemeCard
-                    key={t.id}
-                    item={t}
-                    at={variant[t.id] ?? 0}
-                    onPick={(n) => setVariant((v) => ({ ...v, [t.id]: n }))}
-                    whatsapp={whatsapp}
-                  />
-                ))}
-              </div>
-            </section>
-          ))}
+              <p className="font-display text-[26px] font-medium text-brass sm:text-right">
+                {g.tier === "hemat" && hematNormal ? <s className="mr-2 text-[16px] font-normal text-muted">{hematNormal}</s> : null}
+                {prices[g.tier]}
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
+              {g.list.map((t) => (
+                <ThemeCard
+                  key={t.id}
+                  item={t}
+                  at={variant[t.id] ?? 0}
+                  onPick={(n) => setVariant((v) => ({ ...v, [t.id]: n }))}
+                  whatsapp={whatsapp}
+                />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
 
       {soon.length > 0 ? (

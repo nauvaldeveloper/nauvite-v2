@@ -1,3 +1,4 @@
+import { CATEGORY_LABELS, TIER_LABELS, type TemplateManifest } from "@/templates/manifest";
 import { getManifest } from "@/templates/registry";
 
 const dateFmt = new Intl.DateTimeFormat("id-ID", {
@@ -13,6 +14,12 @@ export function shortDate(iso: string | null | undefined) {
 
 export function templateName(id: string) {
   return getManifest(id)?.name ?? id;
+}
+
+/** Keterangan tema di pilihan admin: "Adat, Premium", atau jenis acaranya untuk tema bukan pernikahan. */
+export function categoryName(t: TemplateManifest) {
+  const kind = t.occasion === "khitanan" ? "Khitanan" : t.occasion === "ulang-tahun" ? "Ulang tahun" : CATEGORY_LABELS[t.category];
+  return t.tier === "basic" ? kind : `${kind}, ${TIER_LABELS[t.tier]}`;
 }
 
 export function rupiah(n: number) {

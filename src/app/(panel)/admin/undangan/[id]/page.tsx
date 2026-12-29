@@ -3,15 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, Button, Card, CardTitle, Input, Notice } from "@/components/ui";
 import { IconArrowLeft, IconExternal } from "@/components/invitation/icons";
+import { occasionOf, OCCASION_TEXT } from "@/lib/invitation/occasion";
 import { GuestLinkTool } from "@/components/panel/guest-link";
 import { InvitationVisual, dayCountdown, daysLeft } from "@/components/panel/invitation-card";
 import { PhonePreview } from "@/components/panel/phone-preview";
-import { effectiveStatus, shortDate, templateName } from "@/components/panel/format";
+import { categoryName, effectiveStatus, shortDate, templateName } from "@/components/panel/format";
 import { deleteInvitation, setInvitationStatus } from "@/lib/admin/actions";
 import { getAccounts, getInvitation, getWishStats, listPartners } from "@/lib/admin/data";
 import { parseContent } from "@/lib/invitation/content";
 import { mainEventDate } from "@/lib/invitation/format";
-import { CATEGORY_LABELS, TIER_LABELS } from "@/templates/manifest";
+import type { TemplateManifest } from "@/templates/manifest";
 import { TEMPLATES } from "@/templates/registry";
 import { AccountPanel, MetaForm } from "./forms";
 
@@ -225,7 +226,7 @@ export default async function InvitationDetail({ params, searchParams }: PagePro
 
           <Card>
             <CardTitle hint="Ketik nama tamu, link jadi otomatis.">Link untuk tamu</CardTitle>
-            <GuestLinkTool slug={inv.slug} />
+            <GuestLinkTool slug={inv.slug} event={OCCASION_TEXT[occasionOf(inv.template_id)].eventOf(inv.coupleName)} />
           </Card>
 
           <Card>
@@ -238,7 +239,7 @@ export default async function InvitationDetail({ params, searchParams }: PagePro
                 partnerId: inv.partner_id ?? "",
                 adminNote: inv.admin_note ?? "",
               }}
-              templates={TEMPLATES.map((t) => ({ id: t.id, name: t.name, category: `${CATEGORY_LABELS[t.category]}${t.tier === "basic" ? "" : `, ${TIER_LABELS[t.tier]}`}` }))}
+              templates={TEMPLATES.filter((t: TemplateManifest) => (t.occasion ?? "pernikahan") === occasionOf(inv.template_id)).map((t: TemplateManifest) => ({ id: t.id, name: t.name, category: categoryName(t) }))}
               partners={partners.map((p) => ({ id: p.id, name: p.business_name ?? "Mitra" }))}
             />
           </Card>

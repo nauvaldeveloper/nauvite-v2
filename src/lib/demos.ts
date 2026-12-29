@@ -1,4 +1,4 @@
-import { CATEGORY_LABELS, TIER_LABELS, type TemplateManifest, type TemplateTier } from "@/templates/manifest";
+import { CATEGORY_LABELS, TIER_LABELS, type Occasion, type TemplateManifest, type TemplateTier } from "@/templates/manifest";
 import { TEMPLATES } from "@/templates/registry";
 
 /**
@@ -39,16 +39,18 @@ const DEMO_SLUG: Record<string, string> = {
   "royal-gold": "contoh-royal-gold",
   "floral-light": "contoh-floral-light",
   "midnight-dark": "contoh-midnight-dark",
+  "kain-sarung": "contoh-kain-sarung",
+  "tiup-lilin": "contoh-tiup-lilin",
 };
 
 /**
  * Tema dengan beberapa demo warna. Demo pertama memakai slug di DEMO_SLUG, sisanya
  * `<slug>-<warna>`. Nama warna diambil dari isian `palette` dan `paletteSwatches` manifest.
  */
-const COLOR_DEMOS = new Set(["surat-cinta", "koran-pagi", "piringan-hitam", "herbarium", "tiket-kereta", "bioskop", "album-polaroid", "lengkung-boho", "senja-pantai", "kebun-teh", "galeri-seni", "paspor-cinta", "sampul-majalah"]);
+const COLOR_DEMOS = new Set(["surat-cinta", "koran-pagi", "piringan-hitam", "herbarium", "tiket-kereta", "bioskop", "album-polaroid", "lengkung-boho", "senja-pantai", "kebun-teh", "galeri-seni", "paspor-cinta", "sampul-majalah", "kain-sarung", "tiup-lilin"]);
 
 /** Tema yang gambar kartunya memakai sampul (bukan isi), beserta titik potongnya. */
-const CARD_COVER: Record<string, string> = { "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", bioskop: "50% 40%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%" };
+const CARD_COVER: Record<string, string> = { "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", bioskop: "50% 40%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%", "kain-sarung": "50% 45%", "tiup-lilin": "50% 45%" };
 
 export type CatalogDemo = {
   slug: string;
@@ -66,6 +68,7 @@ export type CatalogItem = {
   id: string;
   name: string;
   description: string;
+  occasion: Occasion;
   category: string;
   categoryLabel: string;
   tier: TemplateTier;
@@ -80,7 +83,10 @@ export type CatalogItem = {
   cardPosition: string;
 };
 
-export function getCatalog(): CatalogItem[] {
+const OCCASION_LABELS: Record<Occasion, string> = { pernikahan: "Pernikahan", khitanan: "Khitanan", "ulang-tahun": "Ulang tahun" };
+
+/** Semua tema, termasuk khitanan dan ulang tahun. */
+export function getFullCatalog(): CatalogItem[] {
   const items = TEMPLATES.map((t: TemplateManifest) => {
     const slug = DEMO_SLUG[t.id];
     const useCover = t.id in CARD_COVER;
@@ -107,8 +113,9 @@ export function getCatalog(): CatalogItem[] {
       id: t.id,
       name: t.name,
       description: t.description,
+      occasion: t.occasion ?? "pernikahan",
       category: t.category,
-      categoryLabel: CATEGORY_LABELS[t.category],
+      categoryLabel: t.occasion ? OCCASION_LABELS[t.occasion] : CATEGORY_LABELS[t.category],
       tier: t.tier,
       tierLabel: TIER_LABELS[t.tier],
       region: t.region,
@@ -128,3 +135,9 @@ export function getCatalog(): CatalogItem[] {
       Number(b.tier === "premium") - Number(a.tier === "premium") || Number(b.demos.length > 0) - Number(a.demos.length > 0),
   );
 }
+
+/** Tema undangan pernikahan (katalog utama). */
+export const getCatalog = () => getFullCatalog().filter((t) => t.occasion === "pernikahan");
+
+/** Tema khitanan dan ulang tahun. */
+export const getOtherCatalog = () => getFullCatalog().filter((t) => t.occasion !== "pernikahan");

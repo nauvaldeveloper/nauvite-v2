@@ -17,6 +17,9 @@ import KebunTeh from "./kebun-teh/Template";
 import GaleriSeni from "./galeri-seni/Template";
 import PasporCinta from "./paspor-cinta/Template";
 import SampulMajalah from "./sampul-majalah/Template";
+import KainSarung from "./kain-sarung/Template";
+import TiupLilin from "./tiup-lilin/Template";
+import { occasionOf } from "@/lib/invitation/occasion";
 import sageGarden from "./sage-garden/manifest";
 import sageGardenTheme from "./sage-garden/theme";
 import dustyRose from "./dusty-rose/manifest";
@@ -50,7 +53,8 @@ import baliDewataTheme from "./bali-dewata/theme";
  */
 function nameLengths({ invitation }: TemplateProps) {
   const { groom, bride } = invitation.content.couple;
-  const names = [groom.name || "Mempelai Pria", bride.name || "Mempelai Wanita"];
+  const single = occasionOf(invitation.templateId) !== "pernikahan";
+  const names = single ? [groom.name || "Nama Anak"] : [groom.name || "Mempelai Pria", bride.name || "Mempelai Wanita"];
   const longest = (list: string[]) => Math.max(1, ...list.map((s) => s.length));
   return {
     display: "contents",
@@ -129,6 +133,10 @@ function Template(props: TemplateProps) {
       return <PasporCinta {...props} />;
     case "sampul-majalah":
       return <SampulMajalah {...props} />;
+    case "kain-sarung":
+      return <KainSarung {...props} />;
+    case "tiup-lilin":
+      return <TiupLilin {...props} />;
     case "royal-gold":
     case "floral-light":
     case "midnight-dark":

@@ -1,7 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { coupleTitle, formatLongDate, mainEventDate } from "@/lib/invitation/format";
+import { formatLongDate, mainEventDate } from "@/lib/invitation/format";
+import { hostTitle, occasionOf, OCCASION_TEXT } from "@/lib/invitation/occasion";
 import { getPublicInvitation } from "@/lib/invitation/public";
 import { resolveOptions } from "@/templates/options";
 import { getManifest } from "@/templates/registry";
@@ -16,7 +17,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   if (!invitation) return new Response("Tidak ditemukan", { status: 404 });
 
   const font = await readFile(join(process.cwd(), "assets/fonts/PetitFormalScript-Regular.ttf"));
-  const title = coupleTitle(invitation.content);
+  const title = hostTitle(invitation.templateId, invitation.content);
   const date = mainEventDate(invitation.content);
   const manifest = getManifest(invitation.templateId);
   const palette = manifest ? resolveOptions(manifest, invitation.templateOptions, invitation.id).palette : undefined;
@@ -60,7 +61,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
               textAlign: "center",
             }}
           >
-            <div style={{ fontSize: 34 }}>Undangan pernikahan</div>
+            <div style={{ fontSize: 34 }}>{`Undangan ${OCCASION_TEXT[occasionOf(invitation.templateId)].noun}`}</div>
             <div style={{ fontSize: title.length > 22 ? 66 : 92, margin: "24px 0 28px" }}>{title}</div>
             {date ? <div style={{ fontSize: 36 }}>{formatLongDate(date)}</div> : null}
           </div>

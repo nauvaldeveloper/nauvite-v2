@@ -1,8 +1,12 @@
 /** Pesan WA untuk tamu. Dipakai di server dan browser. */
 
+import type { Occasion } from "@/templates/manifest";
+
 export type MessageData = { name: string; couple: string; date: string | null; link: string };
 
-export const MESSAGE_PRESETS: { id: string; label: string; text: string }[] = [
+type Preset = { id: string; label: string; text: string };
+
+const WEDDING: Preset[] = [
   {
     id: "formal",
     label: "Formal",
@@ -49,7 +53,102 @@ Jangan lupa isi konfirmasi hadirnya ya. Sampai ketemu!
   },
 ];
 
-export const DEFAULT_MESSAGE = MESSAGE_PRESETS[0].text;
+const KHITANAN: Preset[] = [
+  {
+    id: "islami",
+    label: "Islami",
+    text: `Assalamu'alaikum warahmatullahi wabarakatuh
+
+Kepada Yth.
+{nama}
+
+Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di tasyakuran khitanan putra kami, {anak}, pada {tanggal}.
+
+Info lengkap ada di link berikut:
+{link}
+
+Mohon doa restunya agar putra kami tumbuh menjadi anak yang saleh dan berbakti kepada orang tua.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh`,
+  },
+  {
+    id: "formal",
+    label: "Formal",
+    text: `Kepada Yth.
+{nama}
+
+Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara khitanan putra kami, {anak}, pada {tanggal}.
+
+Info lengkap ada di link berikut:
+{link}
+
+Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa. Terima kasih.`,
+  },
+  {
+    id: "santai",
+    label: "Santai",
+    text: `Halo {nama}!
+
+{anak} mau dikhitan nih, syukurannya {tanggal}. Datang ya, sekalian kumpul bareng.
+
+Detail acaranya ada di sini:
+{link}
+
+Mohon doanya supaya lancar dan cepat sembuh.`,
+  },
+];
+
+const ULANG_TAHUN: Preset[] = [
+  {
+    id: "santai",
+    label: "Santai",
+    text: `Halo {nama}!
+
+{anak} mau ulang tahun, dan kamu diundang. Acaranya {tanggal}.
+
+Tempat dan jamnya ada di sini:
+{link}
+
+Jangan lupa isi konfirmasi hadirnya ya. Sampai ketemu!`,
+  },
+  {
+    id: "formal",
+    label: "Formal",
+    text: `Kepada Yth.
+{nama}
+
+Kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara ulang tahun {anak} pada {tanggal}.
+
+Info lengkap ada di link berikut:
+{link}
+
+Kehadiran dan doa Bapak/Ibu/Saudara/i sangat berarti bagi kami. Terima kasih.`,
+  },
+  {
+    id: "islami",
+    label: "Islami",
+    text: `Assalamu'alaikum warahmatullahi wabarakatuh
+
+Kepada Yth.
+{nama}
+
+Dengan penuh rasa syukur kepada Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di syukuran ulang tahun {anak} pada {tanggal}.
+
+Info lengkap ada di link berikut:
+{link}
+
+Mohon doanya agar selalu sehat dan menjadi anak yang saleh.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh`,
+  },
+];
+
+/** Pilihan gaya bahasa pesan untuk tiap jenis acara. Yang pertama jadi pesan bawaan. */
+export const MESSAGE_PRESETS: Record<Occasion, Preset[]> = {
+  pernikahan: WEDDING,
+  khitanan: KHITANAN,
+  "ulang-tahun": ULANG_TAHUN,
+};
 
 export function guestLink(site: string, slug: string, name: string) {
   return `${site}/${slug}${name ? `?to=${encodeURIComponent(name).replace(/%20/g, "+")}` : ""}`;
@@ -59,10 +158,11 @@ export function fillMessage(template: string, d: MessageData) {
   const values: Record<string, string> = {
     nama: d.name,
     mempelai: d.couple,
+    anak: d.couple,
     tanggal: d.date ?? "hari bahagia kami",
     link: d.link,
   };
-  const text = template.replace(/\{(nama|mempelai|tanggal|link)\}/gi, (_, k: string) => values[k.toLowerCase()]);
+  const text = template.replace(/\{(nama|mempelai|anak|tanggal|link)\}/gi, (_, k: string) => values[k.toLowerCase()]);
   // Link undangan selalu ikut walau klien menghapusnya dari pesan.
   return /\{link\}/i.test(template) ? text : `${text}\n\n${d.link}`;
 }

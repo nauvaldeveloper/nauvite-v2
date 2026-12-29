@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui";
 import { listPartners } from "@/lib/admin/data";
-import { CATEGORY_LABELS, TIER_LABELS } from "@/templates/manifest";
+import { categoryName } from "@/components/panel/format";
 import type { TemplateManifest } from "@/templates/manifest";
 import { TEMPLATES } from "@/templates/registry";
 import { CreateInvitationForm } from "./form";
@@ -33,10 +33,11 @@ export default async function NewInvitationPage() {
         description="Buat undangan dan akun login klien sekaligus. Isi undangan selanjutnya bisa dilengkapi klien sendiri."
       />
       <CreateInvitationForm
-        templates={TEMPLATES.map((t) => ({
+        templates={TEMPLATES.map((t: TemplateManifest) => ({
           id: t.id,
           name: t.name,
-          category: `${CATEGORY_LABELS[t.category]}${t.tier === "basic" ? "" : `, ${TIER_LABELS[t.tier]}`}`,
+          category: categoryName(t),
+          occasion: t.occasion ?? "pernikahan",
           palettes: paletteChoices(t),
         }))}
         partners={partners.map((p) => ({ id: p.id, name: p.business_name ?? "Mitra" }))}

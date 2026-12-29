@@ -29,6 +29,8 @@ import kebunTeh from "./kebun-teh/manifest";
 import galeriSeni from "./galeri-seni/manifest";
 import pasporCinta from "./paspor-cinta/manifest";
 import sampulMajalah from "./sampul-majalah/manifest";
+import kainSarung from "./kain-sarung/manifest";
+import tiupLilin from "./tiup-lilin/manifest";
 
 /**
  * Daftar semua template. Menambah template baru:
@@ -67,6 +69,8 @@ export const TEMPLATES = [
   galeriSeni,
   pasporCinta,
   sampulMajalah,
+  kainSarung,
+  tiupLilin,
 ] as const satisfies readonly TemplateManifest[];
 
 export type TemplateId = (typeof TEMPLATES)[number]["id"];

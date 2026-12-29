@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Button, ButtonLink, Card, CardTitle, Field, Input, Notice, Select } from "@/components/ui";
 import { CredentialsCard } from "@/components/panel/credentials";
+import type { Occasion } from "@/templates/manifest";
 import { createInvitation, type CreateInvitationState } from "@/lib/admin/actions";
 
 const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/^https?:\/\//, "");
@@ -27,6 +28,7 @@ export function CreateInvitationForm({
     id: string;
     name: string;
     category: string;
+    occasion: Occasion;
     palettes: {
       default: string;
       options: { value: string; label: string; color: { background: string; accent: string; text: string } }[];
@@ -45,9 +47,11 @@ export function CreateInvitationForm({
   const [templateId, setTemplateId] = useState("royal-gold");
   const [palette, setPalette] = useState<string | null>(null);
   const palettes = templates.find((t) => t.id === templateId)?.palettes ?? null;
+  const occasion = templates.find((t) => t.id === templateId)?.occasion ?? "pernikahan";
+  const single = occasion !== "pernikahan";
   const chosenPalette = palettes ? (palette && palettes.options.some((o) => o.value === palette) ? palette : palettes.default) : null;
 
-  const autoSlug = slugTouched ? slug : toSlug([groom, bride].filter(Boolean).join(" "));
+  const autoSlug = slugTouched ? slug : toSlug((single ? [occasion === "khitanan" ? "khitan" : "ultah", groom] : [groom, bride]).filter((x, _, all) => x && (!single || all[1])).join(" "));
   const autoLogin = loginTouched ? login : autoSlug;
   const fe = state.fieldErrors ?? {};
 
@@ -83,12 +87,30 @@ export function CreateInvitationForm({
       <Card>
         <CardTitle>Undangan</CardTitle>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Nama panggilan pria" htmlFor="groomName">
+          <div className="sm:col-span-2">
+            <Field label="Jenis acara" htmlFor="occasion">
+              <Select
+                id="occasion"
+                value={occasion}
+                onChange={(e) => {
+                  setTemplateId(templates.find((t) => t.occasion === e.target.value)!.id);
+                  setPalette(null);
+                }}
+              >
+                <option value="pernikahan">Pernikahan</option>
+                <option value="khitanan">Khitanan</option>
+                <option value="ulang-tahun">Ulang tahun</option>
+              </Select>
+            </Field>
+          </div>
+          <Field label={single ? "Nama panggilan anak / yang berulang tahun" : "Nama panggilan pria"} htmlFor="groomName">
             <Input id="groomName" name="groomName" value={groom} onChange={(e) => setGroom(e.target.value)} />
           </Field>
-          <Field label="Nama panggilan wanita" htmlFor="brideName">
-            <Input id="brideName" name="brideName" value={bride} onChange={(e) => setBride(e.target.value)} />
-          </Field>
+          {single ? null : (
+            <Field label="Nama panggilan wanita" htmlFor="brideName">
+              <Input id="brideName" name="brideName" value={bride} onChange={(e) => setBride(e.target.value)} />
+            </Field>
+          )}
           <div className="sm:col-span-2">
             <Field
               label="Slug (alamat undangan)"
@@ -96,7 +118,7 @@ export function CreateInvitationForm({
               error={fe.slug}
               hint={
                 <>
-                  Undangan bisa dibuka di <strong>{SITE_HOST}/{autoSlug || "nama-pasangan"}</strong>. Huruf kecil, angka, dan
+                  Undangan bisa dibuka di <strong>{SITE_HOST}/{autoSlug || (single ? "nama-anak" : "nama-pasangan")}</strong>. Huruf kecil, angka, dan
                   tanda minus.
                 </>
               }
@@ -123,7 +145,7 @@ export function CreateInvitationForm({
                 setPalette(null);
               }}
             >
-              {templates.map((t) => (
+              {templates.filter((t) => t.occasion === occasion).map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.name} ({t.category}){t.palettes ? `, ${t.palettes.options.length} warna` : ""}
                 </option>

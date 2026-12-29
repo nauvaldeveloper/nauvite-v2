@@ -215,3 +215,11 @@ Folder: `public/templates/bali-dewata/`. Ilustrasi dibuat Claude lewat konektor 
 `demo/lagu-demo-1.mp3` di storage Supabase (bucket `invitation-media`), dipakai 22 demo non-adat sejak 25 Nov 2026. Judul belum diketahui; file diunduh pemilik dari `our-wedding.link`. **Lisensi belum dipastikan**, dipakai atas keputusan pemilik. Cara mengganti: `node scripts/lagu-demo.mjs <file.mp3> <nama-baru.mp3> <slug ...>`.
 
 Lagu adat di storage yang sama: `demo/lagu-sunda-1.mp3`, `demo/lagu-jawa-1.mp3`, `demo/lagu-betawi-1.mp3`, masing-masing di demo adatnya. Diunduh pemilik dari `undanganadat.com` (musik bawaan tema mereka). **Lisensi belum dipastikan** dan sumbernya situs pesaing, jadi sebaiknya diganti rekaman yang izinnya jelas.
+
+## Demo khitanan dan ulang tahun (29 Des 2026)
+Foto dari Pexels (lisensi Pexels, boleh dipakai komersial), dikompres ke WebP. Semua gambar tema (kain sarung, masjid, layang-layang, kue, lilin, balon) adalah SVG lewat kode di `src/templates/kain-sarung/art.tsx` dan `src/templates/tiup-lilin/art.tsx`.
+
+- `public/demo/khitanan/`, fotografer Timur Weber: `anak` 9127767, `sampul` dan `og` 9127771, `g1` 9127611, `g2` 9127842, `g3` 9127837, `g4` 9127834, `g5` 9127841, `g6` 9127778.
+- `public/demo/ulang-tahun/`, fotografer Duy Pham: `anak` 30168793, `sampul` dan `og` 30168798, `g1` 30168791, `g2` 30168795, `g3` 30168796, `g4` 30168790, `g5` 30168797, `g6` 30168799.
+- `public/demo/lagu-ulang-tahun.mp3`: melodi "Happy Birthday to You" (milik umum), suara kotak musik dibuat lewat kode.
+- `public/demo/lagu-khitanan.mp3`: lagu asli buatan Nauvite, petikan ala gambus dibuat lewat kode.

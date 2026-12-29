@@ -2,9 +2,17 @@
 
 import { useActionState, useState } from "react";
 import { Button, ButtonLink, Field, Input, Notice, Select } from "@/components/ui";
+import type { Occasion } from "@/templates/manifest";
 import { startTrial, type TrialState } from "@/lib/trial/actions";
 
-export type TrialTheme = { slug: string; label: string; photo: boolean };
+export type TrialTheme = { slug: string; label: string; photo: boolean; occasion: Occasion };
+
+const GROUPS: { label: string; match: (t: TrialTheme) => boolean }[] = [
+  { label: "Pernikahan, tanpa foto", match: (t) => t.occasion === "pernikahan" && !t.photo },
+  { label: "Pernikahan, dengan foto", match: (t) => t.occasion === "pernikahan" && t.photo },
+  { label: "Khitanan", match: (t) => t.occasion === "khitanan" },
+  { label: "Ulang tahun", match: (t) => t.occasion === "ulang-tahun" },
+];
 
 export function TrialForm({
   themes,
@@ -17,6 +25,7 @@ export function TrialForm({
   const [v, setV] = useState({ ...initial, whatsapp: "", password: "" });
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((x) => ({ ...x, [k]: e.target.value }));
   const err = state.fieldErrors ?? {};
+  const occasion = themes.find((t) => t.slug === v.demo)?.occasion ?? "pernikahan";
 
   if (state.created) {
     return (
@@ -38,6 +47,11 @@ export function TrialForm({
   return (
     <form action={action} className="mt-8 grid gap-4">
       {state.error ? <Notice tone="error">{state.error}</Notice> : null}
+      {occasion !== "pernikahan" ? (
+        <Field label={occasion === "khitanan" ? "Nama anak" : "Nama yang berulang tahun"} htmlFor="groom" error={err.groom}>
+          <Input id="groom" name="groom" value={v.groom} onChange={set("groom")} maxLength={40} placeholder="Nama panggilan" required />
+        </Field>
+      ) : (
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Mempelai pria" htmlFor="groom" error={err.groom}>
           <Input id="groom" name="groom" value={v.groom} onChange={set("groom")} maxLength={40} placeholder="Nama panggilan" required />
@@ -46,12 +60,13 @@ export function TrialForm({
           <Input id="bride" name="bride" value={v.bride} onChange={set("bride")} maxLength={40} placeholder="Nama panggilan" required />
         </Field>
       </div>
+      )}
       <Field label="Tema" htmlFor="demo" error={err.demo}>
         <Select id="demo" name="demo" value={v.demo} onChange={set("demo")}>
-          {[false, true].map((photo) => (
-            <optgroup key={String(photo)} label={photo ? "Dengan foto" : "Tanpa foto"}>
+          {GROUPS.filter((g) => themes.some(g.match)).map((g) => (
+            <optgroup key={g.label} label={g.label}>
               {themes
-                .filter((t) => t.photo === photo)
+                .filter(g.match)
                 .map((t) => (
                   <option key={t.slug} value={t.slug}>
                     {t.label}

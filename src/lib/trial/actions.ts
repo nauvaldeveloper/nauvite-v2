@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { createLoginAccount } from "@/lib/auth/accounts";
 import { toAuthEmail } from "@/lib/auth/login-id";
-import { getCatalog } from "@/lib/demos";
+import { getFullCatalog } from "@/lib/demos";
 import { DEFAULT_MUSIC } from "@/lib/invitation/music";
 import { getPublicInvitation } from "@/lib/invitation/public";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -32,7 +32,8 @@ const name = z.string().trim().min(1, "Isi namanya").max(40, "Maksimal 40 huruf"
 const schema = z.object({
   demo: z.string(),
   groom: name,
-  bride: name,
+  /** Kosong untuk khitanan dan ulang tahun, dicek setelah temanya diketahui. */
+  bride: z.string().trim().max(40, "Maksimal 40 huruf"),
   date: z
     .string()
     .regex(/^20\d{2}-\d{2}-\d{2}$/)
@@ -78,8 +79,11 @@ export async function startTrial(_prev: TrialState, formData: FormData): Promise
     return { fieldErrors };
   }
   const d = parsed.data;
-  const item = getCatalog().find((t) => t.demos.some((x) => x.slug === d.demo));
+  const item = getFullCatalog().find((t) => t.demos.some((x) => x.slug === d.demo));
   if (!item) return { fieldErrors: { demo: "Pilih tema" } };
+  const single = item.occasion !== "pernikahan";
+  if (single) d.bride = "";
+  else if (!d.bride) return { fieldErrors: { bride: "Isi namanya" } };
 
   const admin = createAdminClient();
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "lokal";
@@ -116,7 +120,7 @@ export async function startTrial(_prev: TrialState, formData: FormData): Promise
     ...(d.date ? { weddingDate: d.date } : {}),
   };
 
-  const base = slugBase(d.groom, d.bride);
+  const base = single ? slugBase(item.occasion === "khitanan" ? "khitan" : "ultah", d.groom) : slugBase(d.groom, d.bride);
   for (let i = 0; i < 4; i++) {
     const slug = i === 0 ? base : `${base}-${randomTail()}`;
     const { data: used } = await admin.from("invitations").select("id").eq("slug", slug).maybeSingle();
@@ -124,7 +128,7 @@ export async function startTrial(_prev: TrialState, formData: FormData): Promise
     const account = await createLoginAccount({
       login: slug,
       password: d.password,
-      fullName: `${d.groom} & ${d.bride}`,
+      fullName: single ? d.groom : `${d.groom} & ${d.bride}`,
       whatsapp: d.whatsapp,
     });
     if (!account.ok) continue;

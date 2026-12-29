@@ -139,3 +139,12 @@ Dikirim pemilik saat merasa tema Nauvite belum percaya diri dibanding pesaing.
 **Catatan untuk Nauvite**
 - Kekuatan mereka ada di aset ilustrasi, bukan kode. Jangan menyalin gambar atau komposisinya; buat ilustrasi sendiri (Canva AI per lapisan atau ilustrator) dengan motif dan nama sendiri.
 - Aset Envato Elements tidak boleh dipakai di template yang dijual berulang ke banyak klien (lisensi per proyek, larangan redistribusi dalam template).
+
+---
+
+## Undangan khitanan dan ulang tahun (29 Des 2026)
+Dicari Claude atas permintaan pemilik karena ada calon klien yang menanyakan. Sumber: artikel contoh undangan khitanan dan undangan ulang tahun di Hipwee.
+
+- Khitanan: urutannya salam, nama anak dan orang tua, waktu dan tempat, konfirmasi, tanda kasih, lalu doa supaya anak jadi saleh.
+- Ulang tahun: yang ditonjolkan nama, umur, tema pesta, dan dress code. Ada juga versi syukuran yang Islami.
+- Versi Nauvite: khitanan memakai sarung dan peci sebagai motif utama, ulang tahun memakai kue dengan lilin angka yang ditiup tamu.

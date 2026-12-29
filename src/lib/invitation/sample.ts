@@ -1,3 +1,4 @@
+import { occasionOf } from "./occasion";
 import type { PublicInvitation } from "./public";
 
 export type SampleInput = { groom: string; bride: string; date: string | null };
@@ -31,7 +32,9 @@ function swapNames<T>(value: T, swaps: [RegExp, string][]): T {
 export function personalizeDemo(demo: PublicInvitation, input: SampleInput): PublicInvitation {
   const old = demo.content.couple;
   const groom = input.groom || old.groom.name;
-  const bride = input.bride || old.bride.name;
+  // Khitanan dan ulang tahun hanya punya satu nama (disimpan di groom).
+  const single = occasionOf(demo.templateId) !== "pernikahan";
+  const bride = single ? "" : input.bride || old.bride.name;
   const word = (s: string) =>
     new RegExp(`(?<![\\p{L}])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "gu");
   const swaps: [RegExp, string][] = [];
@@ -56,11 +59,11 @@ export function personalizeDemo(demo: PublicInvitation, input: SampleInput): Pub
     content: {
       ...content,
       couple: {
-        groom: person(old.groom, groom, "Putra dari"),
-        bride: person(old.bride, bride, "Putri dari"),
+        groom: person(old.groom, groom, single && old.groom.parentPrefix ? old.groom.parentPrefix : "Putra dari"),
+        bride: single ? old.bride : person(old.bride, bride, "Putri dari"),
       },
       events: input.date ? content.events.map((e) => ({ ...e, date: input.date! })) : content.events,
-      gifts: content.gifts.map((g, i) => ({ ...g, accountName: i % 2 ? bride : groom })),
+      gifts: content.gifts.map((g, i) => ({ ...g, accountName: single ? "Nama Orang Tua" : i % 2 ? bride : groom })),
       weddingDate: input.date ?? content.weddingDate,
       countdownDate: input.date ? undefined : content.countdownDate,
     },

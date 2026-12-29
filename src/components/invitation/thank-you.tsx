@@ -2,6 +2,7 @@ import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { formatLongDate, lastEventDate, mediaUrl } from "@/lib/invitation/format";
+import { occasionOf, OCCASION_TEXT } from "@/lib/invitation/occasion";
 import { getPublicWishes, type PublicInvitation } from "@/lib/invitation/public";
 import { resolveOptions } from "@/templates/options";
 import { getManifest } from "@/templates/registry";
@@ -13,9 +14,6 @@ import { PartnerCredit } from "@/components/invitation/partner-credit";
 // oleh /[slug]), padahal hanya dipakai setelah acara selesai.
 const display = Fraunces({ preload: false, subsets: ["latin"], style: ["normal", "italic"], variable: "--font-fraunces" });
 const jakarta = Plus_Jakarta_Sans({ preload: false, subsets: ["latin"], variable: "--font-panel" });
-
-export const DEFAULT_THANKS =
-  "Terima kasih atas doa, kehadiran, dan ucapan yang Bapak/Ibu/Saudara/i berikan di hari pernikahan kami. Semua itu akan selalu kami ingat, dan semoga kebaikan kalian kembali berlipat ganda.";
 
 const dateFmt = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
 
@@ -44,7 +42,11 @@ export async function ThankYou({ invitation, guestName }: { invitation: PublicIn
   const pool = withPhoto ? [...new Set(content.gallery.filter((g) => g !== hero))] : [];
   const gallery = pool.slice(0, Math.min(7, pool.length % 2 ? pool.length : pool.length - 1));
 
-  const groom = content.couple.groom.name || "Mempelai Pria";
+  const occasion = occasionOf(invitation.templateId);
+  const text = OCCASION_TEXT[occasion];
+  const single = occasion !== "pernikahan";
+  const parents = [content.couple.groom.father, content.couple.groom.mother].filter(Boolean).join(" & ");
+  const groom = content.couple.groom.name || (single ? "Nama anak" : "Mempelai Pria");
   const bride = content.couple.bride.name || "Mempelai Wanita";
   const day = lastEventDate(content);
   const wishes = await getPublicWishes(slug, 50);
@@ -63,21 +65,25 @@ export async function ThankYou({ invitation, guestName }: { invitation: PublicIn
           <p className={s.kicker}>Terima kasih</p>
           <h1 className={s.names}>
             <span>{groom}</span>
-            <span className={s.amp}>&amp;</span>
-            <span>{bride}</span>
+            {single ? null : (
+              <>
+                <span className={s.amp}>&amp;</span>
+                <span>{bride}</span>
+              </>
+            )}
           </h1>
-          {day ? <p className={s.date}>Telah menikah pada {formatLongDate(day)}</p> : null}
+          {day ? <p className={s.date}>{text.thanksDate} {formatLongDate(day)}</p> : null}
         </div>
       </header>
 
       <main className={s.main}>
         <section className={s.letter}>
           {guestName ? <p className={s.to}>Untuk {guestName},</p> : null}
-          <p className={s.message}>{content.thanksMessage || DEFAULT_THANKS}</p>
+          <p className={s.message}>{content.thanksMessage || text.thanksMessage}</p>
           {salam ? <p className={s.salam}>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
           <p className={s.sign}>Kami yang berbahagia,</p>
           <p className={s.signNames}>
-            {groom} &amp; {bride}
+            {single ? parents || groom : `${groom} & ${bride}`}
           </p>
         </section>
 
@@ -108,7 +114,7 @@ export async function ThankYou({ invitation, guestName }: { invitation: PublicIn
 
         <div className={s.actions}>
           <Link href={back} className={s.button}>
-            Lihat undangan pernikahan
+            Lihat undangan {text.noun}
           </Link>
         </div>
       </main>

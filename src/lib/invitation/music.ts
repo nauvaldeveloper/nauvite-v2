@@ -14,6 +14,8 @@ const BY_TEMPLATE: Record<string, string> = {
   "sundanese-elegance": "demo/lagu-sunda-1.mp3",
   "javanese-keraton": "demo/lagu-jawa-1.mp3",
   "betawi-heritage": "demo/lagu-betawi-1.mp3",
+  "kain-sarung": "/demo/lagu-khitanan.mp3",
+  "tiup-lilin": "/demo/lagu-ulang-tahun.mp3",
 };
 
 export const defaultMusicFor = (templateId: string) => BY_TEMPLATE[templateId] ?? GENERAL;

@@ -5,7 +5,7 @@ import { Button, Field, Input, Select, Textarea, cx } from "@/components/ui";
 import { PhonePreview } from "@/components/panel/phone-preview";
 import { saveInvitationContent, type SaveState } from "@/lib/invitation/editor-actions";
 import type { EditorEvent, EditorGift, EditorPayload, EditorPerson, EditorStory } from "@/lib/invitation/editor-schema";
-import type { TemplateManifest } from "@/templates/manifest";
+import type { Occasion, TemplateManifest } from "@/templates/manifest";
 import { AiFillButton } from "./ai-fill-button";
 import { GalleryInput } from "./gallery-input";
 import { MediaInput } from "./media-input";
@@ -22,6 +22,60 @@ const SECTIONS = [
   { id: "terima-kasih", label: "Setelah acara" },
   { id: "tema", label: "Pengaturan tema" },
 ];
+
+/** Tulisan editor yang berbeda untuk tiap jenis acara. */
+const TEXT: Record<
+  Occasion,
+  {
+    person: string;
+    personHint: string;
+    eventHint: string;
+    eventPlaceholder: string;
+    quoteSource: string;
+    video: string;
+    storyHint: string;
+    storyPlaceholder: string;
+    galleryHint: string;
+    thanks: string;
+  }
+> = {
+  pernikahan: {
+    person: "Mempelai",
+    personHint: "",
+    eventHint: "Akad, resepsi, ngunduh mantu, dan lainnya. Hitung mundur mengikuti acara pertama.",
+    eventPlaceholder: "Akad Nikah",
+    quoteSource: "QS. Ar-Rum: 21",
+    video: "Opsional, mis. video prewedding.",
+    storyHint: "Perjalanan kalian, dari pertama bertemu sampai lamaran. Opsional.",
+    storyPlaceholder: "Pertama bertemu",
+    galleryHint: "Foto prewedding atau momen kalian.",
+    thanks: "Terima kasih atas doa, kehadiran, dan ucapan yang Bapak/Ibu/Saudara/i berikan di hari pernikahan kami...",
+  },
+  khitanan: {
+    person: "Anak",
+    personHint: "Nama, foto, dan orang tua.",
+    eventHint: "Tasyakuran, pengajian, hiburan, dan lainnya. Hitung mundur mengikuti acara pertama.",
+    eventPlaceholder: "Tasyakuran Khitanan",
+    quoteSource: "QS. Luqman: 13",
+    video: "Opsional, mis. video keseharian anak.",
+    storyHint: "Cerita singkat tentang anak, mis. hobi, cita-cita, atau kenapa akhirnya berani dikhitan. Opsional.",
+    storyPlaceholder: "Akhirnya berani",
+    galleryHint: "Foto anak dan keluarga.",
+    thanks: "Terima kasih atas doa, kehadiran, dan ucapan yang Bapak/Ibu/Saudara/i berikan di tasyakuran khitan putra kami...",
+  },
+  "ulang-tahun": {
+    person: "Yang berulang tahun",
+    personHint: "Nama, foto, dan orang tua. Untuk dewasa, nama orang tua boleh dikosongkan. Umurnya diisi di Pengaturan tema.",
+    eventHint: "Pesta, makan malam, atau syukuran. Hitung mundur mengikuti acara pertama.",
+    eventPlaceholder: "Pesta Ulang Tahun",
+    quoteSource: "Doa dari Ayah dan Ibu",
+    video: "Opsional, mis. video perjalanan dari kecil.",
+    storyHint: "Momen dari tahun ke tahun, mis. hari lahir, langkah pertama, masuk sekolah. Opsional.",
+    storyPlaceholder: "Langkah pertama",
+    galleryHint: "Foto dari kecil sampai sekarang.",
+    thanks: "Terima kasih sudah datang, mendoakan, dan ikut merayakan...",
+  },
+};
 
 const EMPTY_EVENT: EditorEvent = { title: "", date: "", startTime: "08:00", endTime: "Selesai" };
 const EMPTY_STORY: EditorStory = { title: "" };
@@ -76,6 +130,9 @@ export function InvitationEditor({
     update({ couple: { ...data.couple, [role]: p } as EditorPayload["couple"] });
 
   const withPhoto = manifest.withPhoto;
+  const occasion = manifest.occasion ?? "pernikahan";
+  const single = occasion !== "pernikahan";
+  const text = TEXT[occasion];
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
@@ -87,13 +144,13 @@ export function InvitationEditor({
             href={`#${s.id}`}
             className="block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-muted hover:bg-ink/5 hover:text-ink"
           >
-            {s.label}
+            {s.id === "mempelai" ? text.person : s.label}
           </a>
         ))}
       </nav>
 
       <div className="grid min-w-0 content-start gap-5">
-        {aiFill ? (
+        {aiFill && !single ? (
           <AiFillButton
             data={data}
             onApply={(next) => {
@@ -102,18 +159,22 @@ export function InvitationEditor({
             }}
           />
         ) : null}
-        <Section id="mempelai" title="Mempelai" hint={
-            withPhoto
+        <Section id="mempelai" title={text.person} hint={
+            single
+              ? text.personHint
+              : withPhoto
               ? "Nama, orang tua, foto, dan akun media sosial."
               : "Nama, orang tua, dan akun media sosial. Tema ini tampil tanpa foto."
           }>
-          <div className="grid gap-8 lg:grid-cols-2">
-            <PersonForm role="groom" withPhoto={withPhoto} invitationId={invitationId} value={data.couple.groom} onChange={(p) => setPerson("groom", p)} />
-            <PersonForm role="bride" withPhoto={withPhoto} invitationId={invitationId} value={data.couple.bride} onChange={(p) => setPerson("bride", p)} />
+          <div className={single ? "grid max-w-2xl gap-8" : "grid gap-8 lg:grid-cols-2"}>
+            <PersonForm single={single} role="groom" withPhoto={withPhoto} invitationId={invitationId} value={data.couple.groom} onChange={(p) => setPerson("groom", p)} />
+            {single ? null : (
+              <PersonForm role="bride" withPhoto={withPhoto} invitationId={invitationId} value={data.couple.bride} onChange={(p) => setPerson("bride", p)} />
+            )}
           </div>
         </Section>
 
-        <Section id="acara" title="Acara" hint="Akad, resepsi, ngunduh mantu, dan lainnya. Hitung mundur mengikuti acara pertama.">
+        <Section id="acara" title="Acara" hint={text.eventHint}>
           <ListEditor
             items={data.events ?? []}
             onChange={(events) => update({ events })}
@@ -123,7 +184,7 @@ export function InvitationEditor({
             render={(ev, set) => (
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Nama acara">
-                  <Input value={ev.title ?? ""} onChange={(e) => set({ ...ev, title: e.target.value })} placeholder="Akad Nikah" />
+                  <Input value={ev.title ?? ""} onChange={(e) => set({ ...ev, title: e.target.value })} placeholder={text.eventPlaceholder} />
                 </Field>
                 <Field label="Tanggal">
                   <Input type="date" value={ev.date ?? ""} onChange={(e) => set({ ...ev, date: e.target.value })} />
@@ -184,20 +245,20 @@ export function InvitationEditor({
             </Field>
             <div className="grid content-start gap-5">
               <MusicInput invitationId={invitationId} templateId={manifest.id} value={data.music} onChange={(music) => update({ music })} />
-              <Field label="Link video YouTube" hint="Opsional, mis. video prewedding.">
+              <Field label="Link video YouTube" hint={text.video}>
                 <Input value={data.youtubeUrl ?? ""} onChange={(e) => update({ youtubeUrl: e.target.value })} placeholder="https://youtu.be/..." />
               </Field>
               <Field label="Kutipan" hint="Ayat, puisi, atau kalimat pembuka. Opsional.">
                 <Textarea rows={3} value={data.quotes ?? ""} onChange={(e) => update({ quotes: e.target.value })} />
               </Field>
               <Field label="Sumber kutipan">
-                <Input value={data.quotesSource ?? ""} onChange={(e) => update({ quotesSource: e.target.value })} placeholder="QS. Ar-Rum: 21" />
+                <Input value={data.quotesSource ?? ""} onChange={(e) => update({ quotesSource: e.target.value })} placeholder={text.quoteSource} />
               </Field>
             </div>
           </div>
         </Section>
 
-        <Section id="cerita" title="Cerita" hint="Perjalanan kalian, dari pertama bertemu sampai lamaran. Opsional.">
+        <Section id="cerita" title="Cerita" hint={text.storyHint}>
           <ListEditor
             items={data.stories ?? []}
             onChange={(stories) => update({ stories })}
@@ -212,7 +273,7 @@ export function InvitationEditor({
                 <div className="grid gap-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Field label="Judul">
-                      <Input value={st.title ?? ""} onChange={(e) => set({ ...st, title: e.target.value })} placeholder="Pertama bertemu" />
+                      <Input value={st.title ?? ""} onChange={(e) => set({ ...st, title: e.target.value })} placeholder={text.storyPlaceholder} />
                     </Field>
                     <Field label="Waktu">
                       <Input value={st.date ?? ""} onChange={(e) => set({ ...st, date: e.target.value })} placeholder="Agustus 2021" />
@@ -228,7 +289,7 @@ export function InvitationEditor({
         </Section>
 
         {withPhoto ? (
-          <Section id="galeri" title="Galeri" hint="Foto prewedding atau momen kalian.">
+          <Section id="galeri" title="Galeri" hint={text.galleryHint}>
             <GalleryInput invitationId={invitationId} value={data.gallery ?? []} onChange={(gallery) => update({ gallery })} />
           </Section>
         ) : null}
@@ -326,7 +387,7 @@ export function InvitationEditor({
                   rows={4}
                   value={data.thanksMessage ?? ""}
                   onChange={(e) => update({ thanksMessage: e.target.value })}
-                  placeholder="Terima kasih atas doa, kehadiran, dan ucapan yang Bapak/Ibu/Saudara/i berikan di hari pernikahan kami..."
+                  placeholder={text.thanks}
                 />
               </Field>
               <a
@@ -402,12 +463,15 @@ function Section({ id, title, hint, children }: { id: string; title: string; hin
 
 function PersonForm({
   role,
+  single = false,
   invitationId,
   withPhoto,
   value,
   onChange,
 }: {
   role: "groom" | "bride";
+  /** Khitanan dan ulang tahun: hanya satu orang, tanpa judul mempelai. */
+  single?: boolean;
   withPhoto: boolean;
   invitationId: string;
   value: EditorPerson;
@@ -417,23 +481,25 @@ function PersonForm({
   const isGroom = role === "groom";
   return (
     <div className="grid content-start gap-4">
-      <p className="text-[13px] font-semibold uppercase tracking-wider text-brass">
-        {isGroom ? "Mempelai pria" : "Mempelai wanita"}
-      </p>
+      {single ? null : (
+        <p className="text-[13px] font-semibold uppercase tracking-wider text-brass">
+          {isGroom ? "Mempelai pria" : "Mempelai wanita"}
+        </p>
+      )}
       <div className={withPhoto ? "grid grid-cols-[110px_1fr] gap-4" : "grid gap-4"}>
         {withPhoto ? (
           <MediaInput focus invitationId={invitationId} value={value.image} onChange={(p) => set({ image: p })} label="Foto" />
         ) : null}
         <div className="grid content-start gap-4">
           <Field label="Nama panggilan">
-            <Input value={value.name ?? ""} onChange={(e) => set({ name: e.target.value })} placeholder={isGroom ? "Dimas" : "Laras"} />
+            <Input value={value.name ?? ""} onChange={(e) => set({ name: e.target.value })} placeholder={single ? "Rafa" : isGroom ? "Dimas" : "Laras"} />
           </Field>
           <Field label="Nama lengkap">
             <Input value={value.fullname ?? ""} onChange={(e) => set({ fullname: e.target.value })} />
           </Field>
         </div>
       </div>
-      <Field label="Keterangan anak" hint={`mis. "${isGroom ? "Putra" : "Putri"} kedua dari"`}>
+      <Field label="Keterangan anak" hint={single ? 'mis. "Putra pertama dari" atau "Putri kedua dari"' : `mis. "${isGroom ? "Putra" : "Putri"} kedua dari"`}>
         <Input
           value={value.parentPrefix ?? ""}
           onChange={(e) => set({ parentPrefix: e.target.value })}

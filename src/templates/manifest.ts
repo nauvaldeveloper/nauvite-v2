@@ -20,6 +20,9 @@ export const CATEGORY_LABELS: Record<TemplateCategory, string> = {
   floral: "Floral",
 };
 
+/** Jenis acara. Khitanan dan ulang tahun hanya punya satu nama (lihat lib/invitation/occasion.ts). */
+export type Occasion = "pernikahan" | "khitanan" | "ulang-tahun";
+
 /**
  * Paket = level tema. Hemat: tema tanpa foto. Basic: tema Signature/Clean dan sejenisnya. Premium: tema ilustrasi
  * berlapis dengan animasi kaya. Fitur undangan sama di kedua paket.
@@ -88,6 +91,8 @@ export type TemplateManifest = {
   id: string;
   name: string;
   category: TemplateCategory;
+  /** Jenis acara. Kosong berarti pernikahan. */
+  occasion?: Occasion;
   tier: TemplateTier;
   /** Asal daerah untuk tema adat, mis. "Sunda". */
   region?: string;

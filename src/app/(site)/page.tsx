@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/landing/footer";
 import { LandingNav } from "@/components/landing/nav";
 import { Phone } from "@/components/landing/phone";
 import s from "@/components/landing/landing.module.css";
-import { getCatalog } from "@/lib/demos";
+import { getCatalog, getOtherCatalog } from "@/lib/demos";
 import { getPrintDesigns, getPrintSettings } from "@/lib/print/public";
 import { printImageUrl } from "@/lib/print/shared";
 import { getPublicReviews, MIN_REVIEWS_SHOWN } from "@/lib/reviews/public";
@@ -22,7 +22,7 @@ import { Stars } from "@/components/reviews/review-form";
 export const metadata: Metadata = {
   title: "Nauvite | Undangan pernikahan digital",
   description:
-    "Undangan pernikahan digital dengan nama tamu di sampul, RSVP, ucapan, amplop digital, dan musik. Tema Premium, Signature, dan Clean. Bayar sekali, tamu tanpa batas.",
+    "Undangan pernikahan digital dengan nama tamu di sampul, RSVP, ucapan, amplop digital, dan musik. Tema Premium, Signature, dan Clean. Bayar sekali, tamu tanpa batas. Ada juga undangan khitanan dan ulang tahun.",
   openGraph: {
     title: "Nauvite | Undangan pernikahan digital",
     description: "Pilih tema, isi data dari HP, lalu kirim link dengan nama setiap tamu lewat WhatsApp.",
@@ -41,6 +41,7 @@ export default async function LandingPage() {
   ]);
   const printShots = [...prints.filter((p) => p.featured && p.orientation === "landscape"), ...prints].slice(0, 3);
   const catalog = getCatalog();
+  const others = getOtherCatalog().filter((t) => t.demos.length > 0);
   const ready = catalog.filter((t) => t.demos.length > 0).length;
   const wa = (msg: string) => waLink(site.whatsapp, msg);
   const siteHost = (process.env.NEXT_PUBLIC_SITE_URL ?? "nauvite.id").replace(/^https?:\/\//, "");
@@ -201,6 +202,62 @@ export default async function LandingPage() {
             </div>
           </div>
         </section>
+
+        {/* ---------------- Khitanan dan ulang tahun ---------------- */}
+        {others.length > 0 ? (
+          <section id="acara-lain" className="scroll-mt-20 border-t border-line px-5 py-20 sm:py-28">
+            <div className="mx-auto max-w-6xl">
+              <Reveal className={`${s.rv} mx-auto mb-10 max-w-2xl text-center`}>
+                <h2 className="font-display text-balance text-4xl font-medium tracking-tight sm:text-5xl">Bisa juga untuk khitanan dan ulang tahun</h2>
+                <p className="mt-4 text-[16px] leading-relaxed text-muted">
+                  Isiannya cukup satu nama dan orang tuanya, tidak perlu mengakali format undangan nikah.
+                </p>
+              </Reveal>
+              <div className="grid gap-5 lg:grid-cols-2">
+                {others.map((t) => (
+                  <Reveal
+                    key={t.id}
+                    className={`${s.rv} grid grid-rows-[auto_1fr] overflow-hidden rounded-3xl`}
+                    style={{ background: t.swatch.background, color: t.swatch.text }}
+                  >
+                    <div className="px-6 pt-8 text-center sm:px-10 sm:pt-10">
+                      <h3 className="font-display text-3xl font-medium sm:text-4xl">
+                        {t.occasion === "khitanan" ? "Undangan khitanan" : "Undangan ulang tahun"}
+                      </h3>
+                      <p className="mx-auto mt-3 max-w-md text-[15.5px] leading-relaxed opacity-85">
+                        {t.occasion === "khitanan"
+                          ? "Sampul kain sarung dengan peci. Saat dibuka, fotonya tampil di gerbang masjid berkubah motif sarung."
+                          : "Umurnya jadi lilin di atas kue. Tamu meniup lilinnya, konfeti turun, lalu undangannya terbuka."}
+                      </p>
+                      <div className="mt-6 flex flex-wrap justify-center gap-2 text-[14.5px] font-semibold">
+                        <a
+                          href={`/${t.demos[0].slug}?to=Tamu+Undangan`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-full px-6 py-3"
+                          style={{ background: t.swatch.text, color: t.swatch.background }}
+                        >
+                          Lihat demo
+                        </a>
+                        <Link href={`/daftar?tema=${t.demos[0].slug}`} className="rounded-full border border-current px-6 py-3">
+                          Coba gratis
+                        </Link>
+                      </div>
+                    </div>
+                    <div className="mt-10 flex h-[300px] justify-center gap-4 sm:h-[360px] sm:gap-6">
+                      {[t.demos[0].cover, t.demos[0].inside].map((src, i) => (
+                        <Phone key={src} className={`h-fit w-[44%] max-w-[230px] ${i ? "mt-10" : ""}`}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={src} alt={`${t.name}, ${i ? "halaman pertama" : "sampul"}`} loading="lazy" className="block w-full" />
+                        </Phone>
+                      ))}
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {/* ---------------- Coba dengan nama sendiri ---------------- */}
         <section id="coba" className="scroll-mt-20 border-t border-line px-5 py-20 sm:py-28">

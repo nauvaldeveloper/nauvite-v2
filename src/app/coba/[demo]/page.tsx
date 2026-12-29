@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SampleBar } from "@/components/invitation/sample-bar";
-import { getCatalog } from "@/lib/demos";
+import { getFullCatalog } from "@/lib/demos";
 import { cleanGuestName } from "@/lib/invitation/format";
 import { getPublicInvitation } from "@/lib/invitation/public";
 import { parseSampleInput, personalizeDemo } from "@/lib/invitation/sample";
@@ -14,7 +14,7 @@ import { RenderTemplate } from "@/templates/renderers";
  */
 export async function generateMetadata({ searchParams }: PageProps<"/coba/[demo]">): Promise<Metadata> {
   const { groom, bride } = parseSampleInput(await searchParams);
-  const title = groom && bride ? `Contoh undangan ${groom} & ${bride}` : "Contoh undangan";
+  const title = groom ? `Contoh undangan ${bride ? `${groom} & ${bride}` : groom}` : "Contoh undangan";
   const description = "Contoh undangan digital dari Nauvite. Ketik nama kalian dan lihat hasilnya.";
   return {
     title,
@@ -35,7 +35,7 @@ export default function SamplePage(props: PageProps<"/coba/[demo]">) {
 async function Sample({ params, searchParams }: PageProps<"/coba/[demo]">) {
   const { demo: slug } = await params;
   const sp = await searchParams;
-  if (!getCatalog().some((t) => t.demos.some((d) => d.slug === slug))) notFound();
+  if (!getFullCatalog().some((t) => t.demos.some((d) => d.slug === slug))) notFound();
   const demo = await getPublicInvitation(slug);
   if (!demo) notFound();
 
