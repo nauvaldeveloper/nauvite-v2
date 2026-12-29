@@ -921,3 +921,11 @@
     transition: none;
   }
 }
+
+/* Ilustrasi pengantin di pemandangan (layar lebar), di atas kabut kertas bagian bawah */
+.art {
+  --couple-h: min(46vh, 440px);
+  position: absolute;
+  inset: auto 0 3%;
+  z-index: 6;
+}

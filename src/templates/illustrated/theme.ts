@@ -92,8 +92,10 @@ export function assetUrl(theme: IllustratedTheme, key: AssetKey) {
   return `/templates/${theme.id}/${ASSET_FILES[key]}`;
 }
 
+export type CoverStyleText = { coverHelp?: string; coverIllustration?: string; coverDefault?: "foto" | "ilustrasi"; greetingDefault?: "umum" | "islami" };
+
 /** Isian editor yang sama untuk semua tema ilustrasi. `darkDefault` = warna bagian gelap bawaan tema. */
-export function illustratedFields(darkDefault: string, text?: { coverHelp?: string }): IllustratedFields {
+export function illustratedFields(darkDefault: string, text?: CoverStyleText): IllustratedFields {
   return [
     {
       key: "greeting",
@@ -104,7 +106,7 @@ export function illustratedFields(darkDefault: string, text?: { coverHelp?: stri
         { value: "umum", label: "Umum" },
         { value: "islami", label: "Islami" },
       ],
-      default: "umum",
+      default: text?.greetingDefault ?? "umum",
     },
     {
       key: "coverStyle",
@@ -113,9 +115,9 @@ export function illustratedFields(darkDefault: string, text?: { coverHelp?: stri
       help: text?.coverHelp ?? "Foto: foto sampul memudar ke kertas. Ilustrasi: hanya kertas dan bunga.",
       options: [
         { value: "foto", label: "Foto pasangan" },
-        { value: "ilustrasi", label: "Ilustrasi saja" },
+        { value: "ilustrasi", label: text?.coverIllustration ?? "Ilustrasi saja" },
       ],
-      default: "foto",
+      default: text?.coverDefault ?? "foto",
     },
     {
       key: "darkColor",

@@ -110,6 +110,8 @@ export default function Adat({
   ) as OrnamentAssets;
   const aks = (key: HeadingKey) => theme.aksara?.[key];
   const framePhoto = opt.coverStyle === "foto" ? photo : undefined;
+  const HeroArt = opt.coverStyle === "ilustrasi" ? theme.heroArt : undefined;
+  const Cover = theme.cover ?? DoorCover;
   // Gaya papan: di HP langsung ke bagian pembuka (foto sekali saja), pemandangan jadi latarnya
   const papan = theme.sceneLook === "papan";
 
@@ -127,7 +129,7 @@ export default function Adat({
         className={`${s.root} ${script.variable} ${serif.variable} ${sans.variable} ${arabic.variable} ${aksara.variable} ${dewanagari.variable}`}
         style={rootStyle}
       >
-        <DoorCover
+        <Cover
           sa={sa}
           orn={orn}
           scene={theme.scene}
@@ -152,6 +154,7 @@ export default function Adat({
             names={names}
             date={main ? formatLongDate(main) : null}
             photo={papan ? undefined : framePhoto}
+            art={HeroArt ? <HeroArt /> : undefined}
             look={theme.sceneLook}
             className={s.sideScene}
           />
@@ -175,9 +178,15 @@ export default function Adat({
               <Reveal className={s.rv}>
                 <Kicker script={aks("hero")} lang={theme.aksaraLang}>{L.heroKicker}</Kicker>
               </Reveal>
-              <Reveal className={`${s.frameWrap} ${s.rvZoom}`} style={d(150)}>
-                <HouseFrame orn={orn} a={a} src={framePhoto} />
-              </Reveal>
+              {HeroArt ? (
+                <div className={`${s.frameWrap} ${s.heroArt}`}>
+                  <HeroArt />
+                </div>
+              ) : (
+                <Reveal className={`${s.frameWrap} ${s.rvZoom}`} style={d(150)}>
+                  <HouseFrame orn={orn} a={a} src={framePhoto} />
+                </Reveal>
+              )}
               <Reveal className={s.rv} style={d(250)}>
                 <p className={s.names}>
                   <span>{groom.name}</span>

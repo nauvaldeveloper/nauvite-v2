@@ -41,7 +41,8 @@ export default defineAdatTheme({
     "--crown-h": "58px",
     "--mountain-scale-side": "1.9",
     "--mountain-shift-side": "-22%",
-    "--front-papan-pos": "bottom",
+    // Lapisan depan cermin memotong gapura di layar lebar (sama seperti Minang dan India Mahal)
+    "--front-papan-display": "none",
     // Buket sudut kartu acara dinaikkan agar tidak menutup judul acara yang panjang
     "--cluster-top": "-50px",
   },

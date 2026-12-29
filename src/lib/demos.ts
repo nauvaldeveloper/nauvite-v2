@@ -23,6 +23,7 @@ const DEMO_SLUG: Record<string, string> = {
   "islami-zamrud": "contoh-islami-zamrud",
   "bali-dewata": "contoh-bali-dewata",
   "india-mahal": "contoh-india-mahal",
+  "india-gulabi": "contoh-india-gulabi",
   "tiket-kereta": "contoh-tiket-kereta",
   bioskop: "contoh-bioskop",
   "album-polaroid": "contoh-album-polaroid",

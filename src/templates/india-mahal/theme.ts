@@ -1,4 +1,5 @@
 import { defineAdatTheme } from "../adat/theme";
+import { IndiaCouple } from "./couple";
 
 /**
  * India Mahal: tema pernikahan India (Premium) di kerangka adat.
@@ -57,6 +58,7 @@ export default defineAdatTheme({
     "--backdrop-mountain-display": "none",
   },
   sceneLook: "papan",
+  heroArt: IndiaCouple,
   scene: {
     greeting: "Namaste",
     kicker: "Shubh Vivah",

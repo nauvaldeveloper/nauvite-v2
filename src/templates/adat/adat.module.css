@@ -1390,7 +1390,8 @@
 }
 
 /* Garis atas Dewanagari harus menyambung, jadi hurufnya tidak boleh direnggangkan. */
-.aksara:lang(hi) {
+.aksara:lang(hi),
+.aksara:lang(ur) {
   letter-spacing: 0;
 }
 
@@ -1463,6 +1464,11 @@
 
   .frameWrap {
     margin-top: 4px;
+  }
+
+  /* Pengantinnya sudah berdiri di panel pemandangan */
+  .heroArt {
+    display: none;
   }
 }
 

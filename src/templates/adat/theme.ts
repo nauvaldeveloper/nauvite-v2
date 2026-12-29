@@ -1,5 +1,6 @@
+import type { ComponentType, ReactNode } from "react";
 import type { ToggleField } from "../manifest";
-import { illustratedFields, type IllustratedFields, type IllustratedTheme } from "../illustrated/theme";
+import { illustratedFields, type CoverStyleText, type IllustratedFields, type IllustratedLabels, type IllustratedTheme } from "../illustrated/theme";
 
 /**
  * Kerangka tema adat (kelas Premium).
@@ -55,6 +56,23 @@ export type SceneConfig = {
 /** Judul bagian yang bisa diberi aksara daerah kecil di atasnya. */
 export type HeadingKey = "greeting" | "hero" | "couple" | "events" | "story" | "gallery" | "gifts" | "wishes" | "closing";
 
+/** Data untuk sampul: pintu bawaan (DoorCover) atau sampul khusus tema. */
+export type CoverProps = {
+  sa: Record<SceneKey, string>;
+  orn: Record<OrnamentKey, string>;
+  scene: SceneConfig;
+  /** Salam dalam aksara daerah (opsional). */
+  script?: string;
+  /** Kode bahasa tulisan itu. */
+  scriptLang?: string;
+  labels: IllustratedLabels;
+  names: ReactNode;
+  guestName: string | null;
+  animate: boolean;
+  look?: "papan";
+  date?: string | null;
+};
+
 export type AdatTheme = IllustratedTheme & {
   scene: SceneConfig;
   /** Tulisan aksara daerah per judul (opsional). Harus dicek penutur asli. */
@@ -67,6 +85,13 @@ export type AdatTheme = IllustratedTheme & {
    * Kosong: gaya lama (kartu krem di atas pintu).
    */
   sceneLook?: "papan";
+  /**
+   * Ilustrasi pengantin tanpa bingkai untuk gaya sampul "Ilustrasi" (mis. India Mahal).
+   * Di HP tampil di halaman pertama menggantikan bingkai foto, di layar lebar di panel pemandangan.
+   */
+  heroArt?: ComponentType;
+  /** Sampul khusus pengganti pintu (mis. India Gulabi). Menerima data yang sama dengan pintu. */
+  cover?: ComponentType<CoverProps>;
 };
 
 export function defineAdatTheme(theme: AdatTheme) {
@@ -82,16 +107,17 @@ export function ornamentUrl(theme: AdatTheme, key: OrnamentKey) {
 }
 
 /** Isian editor tema adat: isian tema ilustrasi ditambah pilihan animasi pintu pembuka. */
-export function adatFields(darkDefault: string, doorName: string): AdatFields {
+export function adatFields(darkDefault: string, doorName: string, text?: CoverStyleText & { openingHelp?: string }): AdatFields {
   return [
     ...illustratedFields(darkDefault, {
       coverHelp: "Foto: foto pasangan tampil di bingkai rumah adat. Ilustrasi: bingkai berisi hiasan tanpa foto.",
+      ...text,
     }),
     {
       key: "openingAnimation",
       type: "toggle",
       label: `Animasi pembuka (${doorName})`,
-      help: "Pintu kayu berukir terbuka saat tamu menekan tombol buka. Kalau dimatikan, sampul cukup memudar.",
+      help: text?.openingHelp ?? "Pintu kayu berukir terbuka saat tamu menekan tombol buka. Kalau dimatikan, sampul cukup memudar.",
       default: true,
     },
   ];

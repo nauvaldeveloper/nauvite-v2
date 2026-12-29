@@ -11,6 +11,7 @@ import minangSongket from "./minang-songket/manifest";
 import islamiZamrud from "./islami-zamrud/manifest";
 import baliDewata from "./bali-dewata/manifest";
 import indiaMahal from "./india-mahal/manifest";
+import indiaGulabi from "./india-gulabi/manifest";
 import sageGarden from "./sage-garden/manifest";
 import dustyRose from "./dusty-rose/manifest";
 import dustyBlue from "./dusty-blue/manifest";
@@ -53,6 +54,7 @@ export const TEMPLATES = [
   islamiZamrud,
   baliDewata,
   indiaMahal,
+  indiaGulabi,
   sageGarden,
   dustyRose,
   dustyBlue,

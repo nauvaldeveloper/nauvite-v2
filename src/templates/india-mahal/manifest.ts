@@ -13,5 +13,10 @@ export default defineManifest({
   withPhoto: true,
   swatch: { background: "#f7dfcf", accent: "#a81e57", text: "#3a1226" },
   version: 2,
-  fields: adatFields("#5b0f35", "Buka Pintu Mahal"),
+  fields: adatFields("#5b0f35", "Buka Pintu Mahal", {
+    coverHelp:
+      "Ilustrasi pengantin: gambar pengantin India yang bergerak di depan istana. Foto: foto pasangan tampil di bingkai kubah istana.",
+    coverIllustration: "Ilustrasi pengantin",
+    coverDefault: "ilustrasi",
+  }),
 });

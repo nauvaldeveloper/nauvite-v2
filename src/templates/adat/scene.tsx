@@ -4,8 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { preload } from "react-dom";
 import { useOpening } from "@/components/invitation/opening";
 import { IconEnvelope } from "@/components/invitation/icons";
-import type { IllustratedLabels } from "../illustrated/theme";
-import type { OrnamentKey, SceneConfig, SceneKey } from "./theme";
+import type { CoverProps, OrnamentKey, SceneConfig, SceneKey } from "./theme";
 import s from "./scene.module.css";
 
 /**
@@ -32,21 +31,7 @@ export function DoorCover({
   animate,
   look,
   date,
-}: {
-  sa: SceneAssets;
-  orn: OrnamentAssets;
-  scene: SceneConfig;
-  /** Salam dalam aksara daerah (opsional). */
-  script?: string;
-  /** Kode bahasa tulisan itu. */
-  scriptLang?: string;
-  labels: IllustratedLabels;
-  names: ReactNode;
-  guestName: string | null;
-  animate: boolean;
-  look?: "papan";
-  date?: string | null;
-}) {
+}: CoverProps) {
   // Pintu adalah yang pertama dilihat tamu: unduh paling dulu, sebelum lapisan
   // pemandangan di belakangnya (dipasang sebagai <link rel="preload"> saat render server).
   preload(sa.doorLeft, { as: "image", fetchPriority: "high" });
@@ -130,6 +115,7 @@ export function SceneHero({
   names,
   date,
   photo,
+  art,
   className,
   look,
 }: {
@@ -140,6 +126,8 @@ export function SceneHero({
   date: string | null;
   /** Foto pasangan di tengah, di antara kedua tokoh (hanya bila gaya sampul "Foto"). */
   photo?: string;
+  /** Ilustrasi pengantin di depan bukit, pengganti foto. */
+  art?: ReactNode;
   className?: string;
   look?: "papan";
 }) {
@@ -176,6 +164,8 @@ export function SceneHero({
           </div>
         </div>
       ) : null}
+
+      {art ? <div className={s.art}>{art}</div> : null}
 
       <div className={`${s.layer} ${s.figure} ${s.figureLeft}`} style={delay(1.0)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
