@@ -33,6 +33,7 @@ import {
   SCENE_FILES,
   ornamentUrl,
   sceneUrl,
+  type AdatArtFields,
   type AdatCoverTextFields,
   type AdatFields,
   type AdatTheme,
@@ -67,7 +68,7 @@ const dewanagari = Noto_Serif_Devanagari({ subsets: ["devanagari"], variable: "-
 /** Penundaan animasi untuk efek muncul bergiliran. */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-type AdatManifest = TemplateManifest & { fields: AdatFields | AdatCoverTextFields };
+type AdatManifest = TemplateManifest & { fields: AdatFields | AdatArtFields | AdatCoverTextFields };
 
 export default function Adat({
   invitation,
@@ -82,6 +83,8 @@ export default function Adat({
     (Object.keys(ASSET_FILES) as AssetKey[]).map((k) => [k, assetUrl(theme, k)]),
   ) as Assets;
   const HeroArt = opt.coverStyle === "ilustrasi" ? theme.heroArt : undefined;
+  const artOnly = opt.personArt === "animasi";
+  const PersonArt = artOnly ? theme.heroArt : HeroArt;
   const p = theme.palette;
   const rootStyle = {
     "--dark": opt.darkColor,
@@ -279,9 +282,9 @@ export default function Adat({
               <Reveal className={s.rv}>
                 <Heading orn={orn} script={aks("couple")} lang={theme.aksaraLang}>{L.couple}</Heading>
               </Reveal>
-              <Person a={a} orn={orn} person={first} role={brideFirst ? "Putri" : "Putra"} Art={HeroArt} from="left" />
+              <Person a={a} orn={orn} person={first} role={brideFirst ? "Putri" : "Putra"} Art={PersonArt} artOnly={artOnly} from="left" />
               <Reveal className={`${s.ampersand} ${s.rvBloom}`}>&amp;</Reveal>
-              <Person a={a} orn={orn} person={second} role={brideFirst ? "Putra" : "Putri"} Art={HeroArt} from="right" />
+              <Person a={a} orn={orn} person={second} role={brideFirst ? "Putra" : "Putri"} Art={PersonArt} artOnly={artOnly} from="right" />
             </div>
           </section>
 
@@ -510,19 +513,21 @@ function Person({
   role,
   from,
   Art,
+  artOnly,
 }: {
   a: Assets;
   orn: OrnamentAssets;
   person: InvitationPerson;
   role: "Putra" | "Putri";
   from: "left" | "right";
-  /** Ilustrasi pengantin, dipakai kalau foto orang ini kosong. */
+  /** Ilustrasi pengantin, dipakai kalau foto orang ini kosong atau `artOnly`. */
   Art?: AdatTheme["heroArt"];
+  artOnly?: boolean;
 }) {
   const parents = parentsText(person, role);
   return (
     <Reveal className={`${s.person} ${from === "left" ? s.rvLeft : s.rvRight}`}>
-      {Art && !person.image ? (
+      {Art && (artOnly || !person.image) ? (
         <Art only={role === "Putri" ? "wanita" : "pria"} />
       ) : (
         <HouseFrame orn={orn} a={a} src={mediaUrl(person.image)} small />

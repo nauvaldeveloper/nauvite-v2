@@ -1,5 +1,5 @@
 import { defineManifest } from "../manifest";
-import { adatFields, type AdatCoverTextFields } from "../adat/theme";
+import { adatArtFields, type AdatCoverTextFields } from "../adat/theme";
 
 export default defineManifest({
   id: "india-gulabi",
@@ -14,7 +14,7 @@ export default defineManifest({
   swatch: { background: "#fbece8", accent: "#c2185b", text: "#4a1230" },
   version: 1,
   fields: [
-    ...adatFields("#8e1550", "Masuk Paviliun", {
+    ...adatArtFields("#8e1550", "Masuk Paviliun", {
     coverHelp:
       "Ilustrasi pengantin: gambar pengantin India yang bergerak di depan istana. Foto: foto pasangan tampil di bingkai kubah istana.",
     coverIllustration: "Ilustrasi pengantin",
@@ -32,17 +32,6 @@ export default defineManifest({
         { value: "lengkap", label: "Nikah Mubarak, nama, dan tanggal" },
       ],
       default: "wedding",
-    },
-    {
-      key: "heroNames",
-      type: "select",
-      label: "Letak nama di halaman pertama (HP)",
-      help: "Untuk gaya sampul Ilustrasi pengantin.",
-      options: [
-        { value: "bawah", label: "Di bawah pengantin" },
-        { value: "atas", label: "Di atas pengantin" },
-      ],
-      default: "bawah",
     },
   ] satisfies AdatCoverTextFields,
 });

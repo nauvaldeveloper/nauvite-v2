@@ -502,7 +502,7 @@
 /* Nama di atas pengantin (HP): bangunan dan pengantin turun memberi tempat untuk nama */
 @media (max-width: 1023px) {
   .hero[data-names="atas"] {
-    --backdrop-hills-top: 256px;
+    --backdrop-hills-top: var(--hills-top-names, 256px);
     --backdrop-height: 860px;
     --couple-h: min(88vw, 380px);
   }

@@ -1,5 +1,5 @@
 import { defineManifest } from "../manifest";
-import { adatFields } from "../adat/theme";
+import { adatArtFields } from "../adat/theme";
 
 export default defineManifest({
   id: "batak-ulos",
@@ -13,7 +13,7 @@ export default defineManifest({
   withPhoto: true,
   swatch: { background: "#f1e3d3", accent: "#9b1c1f", text: "#2b1715" },
   version: 2,
-  fields: adatFields("#3a1012", "Ungkap Pintu", {
+  fields: adatArtFields("#3a1012", "Ungkap Pintu", {
     coverHelp:
       "Foto: foto pasangan tampil di bingkai rumah adat. Ilustrasi pengantin: gambar pengantin Batak yang bergerak di depan rumah bolon, tanpa foto.",
     coverIllustration: "Ilustrasi pengantin",

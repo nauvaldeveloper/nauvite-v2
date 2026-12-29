@@ -112,6 +112,8 @@ export function buildingBackdrop(ratio: number): Record<string, string> {
     "--hero-top": "52px",
     "--hero-frame-gap": "min(38vw, 250px)",
     "--backdrop-hills-top": "134px",
+    // Saat nama di atas pengantin; tema ini tidak punya baris aksara di atas nama
+    "--hills-top-names": "234px",
     "--backdrop-hills-bottom": "auto",
     "--backdrop-hills-height": `min(${(ratio * 100).toFixed(1)}vw, 360px)`,
     "--backdrop-hills-mask": "linear-gradient(180deg, #000 78%, transparent 100%)",
@@ -168,5 +170,36 @@ export function adatFields(darkDefault: string, doorName: string, text?: CoverSt
 
 export type AdatFields = readonly [...IllustratedFields, ToggleField & { key: "openingAnimation" }, SelectField & { key: "nameOrder" }];
 
-/** Isian tema adat yang teks sampul dan letak namanya bisa dipilih (mis. India Gulabi). */
-export type AdatCoverTextFields = readonly [...AdatFields, SelectField & { key: "coverText" }, SelectField & { key: "heroNames" }];
+/** Isian tambahan untuk tema adat yang punya pengantin bergerak (`heroArt`). */
+export function adatArtFields(...args: Parameters<typeof adatFields>): AdatArtFields {
+  return [
+    ...adatFields(...args),
+    {
+      key: "heroNames",
+      type: "select",
+      label: "Letak nama di halaman pertama (HP)",
+      help: "Untuk gaya sampul Ilustrasi pengantin.",
+      options: [
+        { value: "atas", label: "Di atas pengantin" },
+        { value: "bawah", label: "Di bawah pengantin" },
+      ],
+      default: "atas",
+    },
+    {
+      key: "personArt",
+      type: "select",
+      label: "Gambar di bagian mempelai",
+      help: "Pengantin bergerak cocok untuk yang tidak ingin memasang foto. Kalau memilih foto tetapi fotonya kosong, pengantin bergerak tampil di gaya sampul Ilustrasi pengantin.",
+      options: [
+        { value: "foto", label: "Foto mempelai" },
+        { value: "animasi", label: "Pengantin bergerak" },
+      ],
+      default: "foto",
+    },
+  ];
+}
+
+export type AdatArtFields = readonly [...AdatFields, SelectField & { key: "heroNames" }, SelectField & { key: "personArt" }];
+
+/** Isian tema adat yang tulisan sampulnya juga bisa dipilih (mis. India Gulabi). */
+export type AdatCoverTextFields = readonly [...AdatArtFields, SelectField & { key: "coverText" }];

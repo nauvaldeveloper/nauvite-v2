@@ -1,5 +1,5 @@
 import { defineManifest } from "../manifest";
-import { adatFields } from "../adat/theme";
+import { adatArtFields } from "../adat/theme";
 
 export default defineManifest({
   id: "india-mahal",
@@ -13,7 +13,7 @@ export default defineManifest({
   withPhoto: true,
   swatch: { background: "#f7dfcf", accent: "#a81e57", text: "#3a1226" },
   version: 2,
-  fields: adatFields("#5b0f35", "Buka Pintu Mahal", {
+  fields: adatArtFields("#5b0f35", "Buka Pintu Mahal", {
     coverHelp:
       "Ilustrasi pengantin: gambar pengantin India yang bergerak di depan istana. Foto: foto pasangan tampil di bingkai kubah istana.",
     coverIllustration: "Ilustrasi pengantin",

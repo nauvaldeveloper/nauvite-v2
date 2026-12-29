@@ -104,4 +104,5 @@ Dashboard database lokal: http://localhost:54323
 - [x] Tema **India Mahal** (29 Des 2026, Premium, kerangka adat): permintaan calon klien. Kerangka adat sekarang mendukung aksara Dewanagari (`aksaraLang`) dan gambar bangunan utuh di atas foto pada HP (var `--backdrop-hills-*`, `--hero-frame-gap`).
 - [x] Tema **India Gulabi** (29 Des 2026, Premium, India Islami) dan pengantin bergerak di halaman pertama. Kerangka adat menerima sampul khusus (`cover`) dan ilustrasi pengantin (`heroArt`, komponen bersama di `src/templates/adat/couple.tsx`).
 - [x] **Pengantin bergerak di enam tema adat** (29 Des 2026): pilihan "Ilustrasi pengantin" di Gaya sampul untuk Jawa, Sunda, Minang, Betawi, Batak, dan Bali. Bawaan tetap foto, hanya demo yang memakai ilustrasi. Penyesuaian pemandangannya di `heroArtScene` (`theme.ts` tiap tema), jadi versi foto tidak ikut berubah.
+- [x] **Pilihan nama dan gambar untuk delapan tema berpengantin bergerak** (29 Des 2026): `adatArtFields` menambah letak nama di halaman pertama (bawaan di atas pengantin) dan gambar di bagian mempelai (foto atau pengantin bergerak).
 - [ ] Rilis dan pemindahan data v1

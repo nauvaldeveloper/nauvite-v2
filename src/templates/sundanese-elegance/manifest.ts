@@ -1,5 +1,5 @@
 import { defineManifest } from "../manifest";
-import { adatFields } from "../adat/theme";
+import { adatArtFields } from "../adat/theme";
 
 export default defineManifest({
   id: "sundanese-elegance",
@@ -13,7 +13,7 @@ export default defineManifest({
   withPhoto: true,
   swatch: { background: "#f3e6cf", accent: "#5a3d26", text: "#3b2a1c" },
   version: 2,
-  fields: adatFields("#5a3d26", "Buka Panto", {
+  fields: adatArtFields("#5a3d26", "Buka Panto", {
     coverHelp:
       "Foto: foto pasangan tampil di bingkai rumah adat. Ilustrasi pengantin: gambar pengantin Sunda yang bergerak di depan rumah julang ngapak, tanpa foto.",
     coverIllustration: "Ilustrasi pengantin",
