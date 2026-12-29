@@ -32,6 +32,22 @@ export const metadata: Metadata = {
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
+/** Judul dan kalimat tiap tema di bagian Khitanan dan ulang tahun. */
+const OTHER_COPY: Record<string, { title: string; text: string }> = {
+  "kain-sarung": {
+    title: "Undangan khitanan",
+    text: "Sampul kain sarung dengan peci. Saat dibuka, fotonya tampil di gerbang masjid berkubah motif sarung.",
+  },
+  "tiup-lilin": {
+    title: "Undangan ulang tahun",
+    text: "Umurnya jadi lilin di atas kue. Tamu meniup lilinnya, konfeti turun, lalu undangannya terbuka.",
+  },
+  "teman-pesta": {
+    title: "Ulang tahun kartun",
+    text: "Ada yang menunggu di balik kue. Begitu lilinnya ditiup, kucing, dino, beruang astronot, atau unicorn melompat ke atas kue.",
+  },
+};
+
 export default async function LandingPage() {
   const [site, reviews, prints, print] = await Promise.all([
     getSiteSettings(),
@@ -219,17 +235,15 @@ export default async function LandingPage() {
                 {others.map((t) => (
                   <Reveal
                     key={t.id}
-                    className={`${s.rv} grid grid-rows-[auto_1fr] overflow-hidden rounded-3xl`}
+                    className={`${s.rv} grid grid-rows-[auto_1fr] overflow-hidden rounded-3xl ${t.id === "teman-pesta" ? "lg:col-span-2" : ""}`}
                     style={{ background: t.swatch.background, color: t.swatch.text }}
                   >
                     <div className="px-6 pt-8 text-center sm:px-10 sm:pt-10">
                       <h3 className="font-display text-3xl font-medium sm:text-4xl">
-                        {t.occasion === "khitanan" ? "Undangan khitanan" : "Undangan ulang tahun"}
+                        {OTHER_COPY[t.id]?.title ?? t.name}
                       </h3>
                       <p className="mx-auto mt-3 max-w-md text-[15.5px] leading-relaxed opacity-85">
-                        {t.occasion === "khitanan"
-                          ? "Sampul kain sarung dengan peci. Saat dibuka, fotonya tampil di gerbang masjid berkubah motif sarung."
-                          : "Umurnya jadi lilin di atas kue. Tamu meniup lilinnya, konfeti turun, lalu undangannya terbuka."}
+                        {OTHER_COPY[t.id]?.text ?? t.description}
                       </p>
                       <div className="mt-6 flex flex-wrap justify-center gap-2 text-[14.5px] font-semibold">
                         <a
@@ -247,10 +261,17 @@ export default async function LandingPage() {
                       </div>
                     </div>
                     <div className="mt-10 flex h-[300px] justify-center gap-4 sm:h-[360px] sm:gap-6">
-                      {[t.demos[0].cover, t.demos[0].inside].map((src, i) => (
-                        <Phone key={src} className={`h-fit w-[44%] max-w-[230px] ${i ? "mt-10" : ""}`}>
+                      {(t.id === "teman-pesta"
+                        ? t.demos.slice(0, 4).map((d) => ({ src: d.cover, alt: `${t.name}, ${d.label}` }))
+                        : [
+                            { src: t.demos[0].cover, alt: `${t.name}, sampul` },
+                            { src: t.demos[0].inside, alt: `${t.name}, halaman pertama` },
+                          ]
+                      ).map(({ src, alt }, i) => (
+                        // Di HP cukup dua gambar, sisanya muncul di layar lebar.
+                        <Phone key={src} className={`h-fit w-[44%] max-w-[230px] ${i % 2 ? "mt-10" : ""} ${i > 1 ? "max-lg:hidden" : ""}`}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={src} alt={`${t.name}, ${i ? "halaman pertama" : "sampul"}`} loading="lazy" className="block w-full" />
+                          <img src={src} alt={alt} loading="lazy" className="block w-full" />
                         </Phone>
                       ))}
                     </div>

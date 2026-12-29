@@ -122,6 +122,18 @@ export function Cake({ age, className }: { age: string; className?: string }) {
         </g>
       ))}
       {pearls(48, 272, 281, 10)}
+      {/* Pita dan hati, hanya tampil di warna Anggur */}
+      <g className={s.sweet}>
+        {[88, 232].map((x) => (
+          <path key={x} className={s.heart} transform={`translate(${x} 116) rotate(${x < 160 ? -12 : 12})`} d="M0 15C-22 0 -18 -17 -8 -17C-3 -17 0 -13 0 -9C0 -13 3 -17 8 -17C18 -17 22 0 0 15Z" />
+        ))}
+        <g transform="translate(160 206)">
+          <path className={s.bowTail} d="M-6 6L-30 46L-17 43L-10 54L4 10ZM6 6L30 46L17 43L10 54L-4 10Z" />
+          <path className={s.bow} d="M0 0C-14 -26 -50 -30 -54 -14C-58 4 -56 22 -46 24C-32 26 -12 14 0 4C12 14 32 26 46 24C56 22 58 4 54 -14C50 -30 14 -26 0 0Z" />
+          <path className={s.bowFold} d="M-12 -2C-24 -8 -34 -10 -42 -8M-12 6C-24 10 -32 13 -40 13M12 -2C24 -8 34 -10 42 -8M12 6C24 10 32 13 40 13" />
+          <rect className={s.bowTail} x="-11" y="-12" width="22" height="26" rx="9" />
+        </g>
+      </g>
     </svg>
   );
 }

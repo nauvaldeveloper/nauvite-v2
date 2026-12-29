@@ -18,6 +18,7 @@ import GaleriSeni from "./galeri-seni/Template";
 import PasporCinta from "./paspor-cinta/Template";
 import SampulMajalah from "./sampul-majalah/Template";
 import KainSarung from "./kain-sarung/Template";
+import TemanPesta from "./teman-pesta/Template";
 import TiupLilin from "./tiup-lilin/Template";
 import { occasionOf } from "@/lib/invitation/occasion";
 import sageGarden from "./sage-garden/manifest";
@@ -137,6 +138,8 @@ function Template(props: TemplateProps) {
       return <KainSarung {...props} />;
     case "tiup-lilin":
       return <TiupLilin {...props} />;
+    case "teman-pesta":
+      return <TemanPesta {...props} />;
     case "royal-gold":
     case "floral-light":
     case "midnight-dark":

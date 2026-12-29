@@ -101,11 +101,18 @@ export function ThemePicker({
       ) : null}
 
       {!wedding ? (
-        // Temanya masih sedikit, jadi setiap warna tampil sebagai kartu sendiri.
-        <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
-          {list.flatMap((t) =>
-            t.demos.map((d, i) => <ThemeCard key={d.slug} item={t} fixed={i} price={prices[t.tier]} normal={normals[t.tier]} onPick={onPick} />),
-          )}
+        // Temanya masih sedikit, jadi setiap warna atau karakter tampil sebagai kartu sendiri di bawah nama temanya.
+        <div className="mt-8 grid gap-10">
+          {list.map((t) => (
+            <section key={t.id} aria-label={`Tema ${t.name}`}>
+              <h2 className="mb-3.5 font-display text-[26px] font-medium leading-tight">{t.name}</h2>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
+                {t.demos.map((d, i) => (
+                  <ThemeCard key={d.slug} item={t} fixed={i} price={prices[t.tier]} normal={normals[t.tier]} onPick={onPick} />
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       ) : active ? (
         <div className="mt-3">

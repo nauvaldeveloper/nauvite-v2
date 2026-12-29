@@ -41,16 +41,17 @@ const DEMO_SLUG: Record<string, string> = {
   "midnight-dark": "contoh-midnight-dark",
   "kain-sarung": "contoh-kain-sarung",
   "tiup-lilin": "contoh-tiup-lilin",
+  "teman-pesta": "contoh-teman-pesta",
 };
 
 /**
  * Tema dengan beberapa demo warna. Demo pertama memakai slug di DEMO_SLUG, sisanya
  * `<slug>-<warna>`. Nama warna diambil dari isian `palette` dan `paletteSwatches` manifest.
  */
-const COLOR_DEMOS = new Set(["surat-cinta", "koran-pagi", "piringan-hitam", "herbarium", "tiket-kereta", "bioskop", "album-polaroid", "lengkung-boho", "senja-pantai", "kebun-teh", "galeri-seni", "paspor-cinta", "sampul-majalah", "kain-sarung", "tiup-lilin"]);
+const COLOR_DEMOS = new Set(["surat-cinta", "koran-pagi", "piringan-hitam", "herbarium", "tiket-kereta", "bioskop", "album-polaroid", "lengkung-boho", "senja-pantai", "kebun-teh", "galeri-seni", "paspor-cinta", "sampul-majalah", "kain-sarung", "tiup-lilin", "teman-pesta"]);
 
 /** Tema yang gambar kartunya memakai sampul (bukan isi), beserta titik potongnya. */
-const CARD_COVER: Record<string, string> = { "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", bioskop: "50% 40%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%", "kain-sarung": "50% 45%", "tiup-lilin": "50% 45%" };
+const CARD_COVER: Record<string, string> = { "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", bioskop: "50% 40%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%", "kain-sarung": "50% 45%", "tiup-lilin": "50% 45%", "teman-pesta": "50% 39%" };
 
 export type CatalogDemo = {
   slug: string;

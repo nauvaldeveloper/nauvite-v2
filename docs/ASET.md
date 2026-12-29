@@ -221,5 +221,7 @@ Foto dari Pexels (lisensi Pexels, boleh dipakai komersial), dikompres ke WebP. S
 
 - `public/demo/khitanan/`, fotografer Timur Weber: `anak` 9127767, `sampul` dan `og` 9127771, `g1` 9127611, `g2` 9127842, `g3` 9127837, `g4` 9127834, `g5` 9127841, `g6` 9127778.
 - `public/demo/ulang-tahun/`, fotografer Duy Pham: `anak` 30168793, `sampul` dan `og` 30168798, `g1` 30168791, `g2` 30168795, `g3` 30168796, `g4` 30168790, `g5` 30168797, `g6` 30168799.
+- `public/demo/teman-pesta/`, fotografer Vlada Karpovich: `putra/` `sampul` dan `og` 7100294, `anak` 7100292, `g1` 7100283, `g2` 7100291, `g3` 7100284, `g4` 7100297; `putri/` `sampul` dan `og` 7100276, `anak` 7100271, `g1` 7100281, `g2` 7100280, `g3` 7100270, `g4` 7100273.
+- Karakter tema Teman Pesta (kucing ungu, kucing peri, dino, beruang astronot, unicorn) digambar sendiri lewat kode di `src/templates/teman-pesta/friends.tsx`. Jangan memakai atau meniru karakter berlisensi (Kuromi, Hello Kitty, Doraemon, Disney, dan sejenisnya), walau klien memintanya. Tawarkan karakter Nauvite yang suasananya mirip.
 - `public/demo/lagu-ulang-tahun.mp3`: melodi "Happy Birthday to You" (milik umum), suara kotak musik dibuat lewat kode.
 - `public/demo/lagu-khitanan.mp3`: lagu asli buatan Nauvite, petikan ala gambus dibuat lewat kode.

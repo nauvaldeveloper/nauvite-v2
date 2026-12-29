@@ -7,13 +7,14 @@ export default defineManifest({
   occasion: "ulang-tahun",
   tier: "basic",
   description:
-    "Undangan ulang tahun yang dibuka dengan meniup lilin. Kue bertingkat dengan lilin angka sesuai umur, konfeti, lelehan krim, dan balon. Dua warna ceria untuk anak, satu warna gelap keemasan untuk remaja dan dewasa.",
+    "Undangan ulang tahun yang dibuka dengan meniup lilin. Kue bertingkat dengan lilin angka sesuai umur, konfeti, lelehan krim, dan balon. Tiga warna ceria untuk anak, termasuk ungu hitam dengan pita pink, dan satu warna gelap keemasan untuk remaja dan dewasa.",
   badges: ["baru"],
   withPhoto: true,
   swatch: { background: "#f8c3c4", accent: "#c3263c", text: "#4a1420" },
   paletteSwatches: {
     stroberi: { background: "#f8c3c4", accent: "#c3263c", text: "#4a1420" },
     langit: { background: "#bfe1f3", accent: "#1c66a8", text: "#12304e" },
+    anggur: { background: "#cbb3f2", accent: "#35234f", text: "#2b1a45" },
     malam: { background: "#1b1828", accent: "#e6bd66", text: "#f7f0e2" },
   },
   giftAddress: true,
@@ -26,6 +27,7 @@ export default defineManifest({
       options: [
         { value: "stroberi", label: "Stroberi (merah muda)" },
         { value: "langit", label: "Langit (biru kuning)" },
+        { value: "anggur", label: "Anggur (ungu hitam, pita pink)" },
         { value: "malam", label: "Malam (gelap keemasan, untuk remaja dan dewasa)" },
       ],
       default: "stroberi",

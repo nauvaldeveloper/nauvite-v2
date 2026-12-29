@@ -16,7 +16,7 @@ const chunky = Bagel_Fat_One({ preload: false, subsets: ["latin"], weight: "400"
 const elegant = Abril_Fatface({ preload: false, subsets: ["latin"], weight: "400", variable: "--tl-elegant" });
 const sans = Quicksand({ preload: false, subsets: ["latin"], variable: "--tl-sans" });
 
-const PALETTE: Record<string, string> = { stroberi: s.stroberi, langit: s.langit, malam: s.malam };
+const PALETTE: Record<string, string> = { stroberi: s.stroberi, langit: s.langit, anggur: s.anggur, malam: s.malam };
 
 const TEXT: SectionText = {
   person: "Yang berulang tahun",

@@ -1,4 +1,4 @@
-/* Tema Tiup Lilin. Warna: .stroberi / .langit / .malam */
+/* Tema Tiup Lilin. Warna: .stroberi / .langit / .anggur / .malam */
 
 .stroberi {
   --bg: #fffaf4;
@@ -59,6 +59,37 @@
   --cherry: #d8402b;
   --stand: #ffffff;
   --stand-dark: #b9d3e2;
+  --display: var(--tl-chunky);
+}
+
+.anggur {
+  --bg: #fdfaff;
+  --bg-2: #ece0fc;
+  --surface: #ffffff;
+  --ink: #2b1a45;
+  --soft: #665681;
+  --line: #d8c6f3;
+  --accent: #5a35a6;
+  --on-accent: #ffffff;
+  --band: #2f1f4a;
+  --on-band: #f8f1ff;
+  --wall: #cbb3f2;
+  --wall-2: #c2a7ee;
+  --table: #2f1f4a;
+  --table-2: #f4ebfe;
+  --cake: #e6d6fb;
+  --cake-light: #faf5ff;
+  --cake-shade: #bfa4e6;
+  --icing: #35234f;
+  --icing-light: #5d4486;
+  --icing-shade: #1f1332;
+  --c0: #f277b4;
+  --c1: #8558d4;
+  --c2: #35234f;
+  --c3: #ffffff;
+  --cherry: #f277b4;
+  --stand: #ffffff;
+  --stand-dark: #a88bd6;
   --display: var(--tl-chunky);
 }
 
@@ -159,6 +190,14 @@
   stroke-linecap: round;
 }
 
+/* Pita dan hati menggantikan ceri di warna Anggur. */
+.sweet { display: none; }
+.anggur .sweet { display: inline; }
+.anggur .cake :is(.cherry, .cherryShine, .stem) { display: none; }
+.heart, .bow { fill: #f58abf; stroke: #35234f; stroke-width: 3; stroke-linejoin: round; }
+.bowTail { fill: #e4539b; stroke: #35234f; stroke-width: 3; stroke-linejoin: round; }
+.bowFold { fill: none; stroke: #c23d82; stroke-width: 3; stroke-linecap: round; }
+
 .digit,
 .digitBack {
   font-family: var(--display), sans-serif;
@@ -179,6 +218,10 @@
 
 .stroberi .digit {
   fill: var(--icing);
+}
+
+.anggur .digit {
+  fill: #e4539b;
 }
 
 .malam .digit {
@@ -771,7 +814,8 @@
 }
 
 .stroberi .bandBunting .flag0,
-.langit .bandBunting .flag2 {
+.langit .bandBunting .flag2,
+.anggur [data-part="band"] .flag2 {
   fill: var(--bg-2);
 }
 

@@ -30,6 +30,7 @@ import galeriSeni from "./galeri-seni/manifest";
 import pasporCinta from "./paspor-cinta/manifest";
 import sampulMajalah from "./sampul-majalah/manifest";
 import kainSarung from "./kain-sarung/manifest";
+import temanPesta from "./teman-pesta/manifest";
 import tiupLilin from "./tiup-lilin/manifest";
 
 /**
@@ -71,6 +72,7 @@ export const TEMPLATES = [
   sampulMajalah,
   kainSarung,
   tiupLilin,
+  temanPesta,
 ] as const satisfies readonly TemplateManifest[];
 
 export type TemplateId = (typeof TEMPLATES)[number]["id"];

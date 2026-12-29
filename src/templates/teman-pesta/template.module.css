@@ -1,0 +1,948 @@
+/* Tema Teman Pesta. Dunia per karakter: .kucing / .peri / .dino / .astronot / .unicorn */
+
+.kucing {
+  --cake: #eadcfd;
+  --layer: #f7b3d6;
+  --icing: #472a6d;
+  --cream: #ffd3e8;
+  --bg: #fbf7ff;
+  --bg-2: #efe4ff;
+  --surface: #ffffff;
+  --ink: #2b1a45;
+  --soft: #665480;
+  --line: #dccbf3;
+  --accent: #6a3db8;
+  --on-accent: #ffffff;
+  --band: #8d63d6;
+  --on-band: #ffffff;
+  --sky: linear-gradient(180deg, #7a50c6 0%, #a883e8 42%, #dcc4fb 82%);
+  --on-sky: #ffffff;
+  --name: #ffffff;
+  --edge: #2b1a45;
+  --box: #3a2159;
+  --box-dot: #5c3a8a;
+  --box-in: #1c0f2e;
+  --lid: #4a2c70;
+  --ribbon: #f77fb8;
+  --t0: #ffe08a;
+  --t1: #f77fb8;
+  --t2: #8fdcd0;
+  --t3: #ffffff;
+}
+
+.peri {
+  --cake: #f6eeff;
+  --layer: #ffb3d6;
+  --icing: #a987e8;
+  --cream: #fff3fa;
+  --bg: #fdfaff;
+  --bg-2: #eee6ff;
+  --surface: #ffffff;
+  --ink: #3a2670;
+  --soft: #6a5a93;
+  --line: #dccff6;
+  --accent: #6b48bd;
+  --on-accent: #ffffff;
+  --band: #cfe2ff;
+  --on-band: #3a2670;
+  --sky: linear-gradient(180deg, #b5dcff 0%, #cfd6ff 44%, #e6d5ff 84%);
+  --on-sky: #3a2670;
+  --name: #ffffff;
+  --edge: #5b3f9c;
+  --box: #a987e8;
+  --box-dot: #cbb2f7;
+  --ribbon: #ff9ccb;
+  --t0: #ffe08a;
+  --t1: #ff9ccb;
+  --t2: #a987e8;
+  --t3: #ffffff;
+}
+
+.dino {
+  --cake: #fff1cd;
+  --layer: #ffb27d;
+  --icing: #ff8a42;
+  --cream: #fffaf0;
+  --bg: #fdfcf3;
+  --bg-2: #e6f5dc;
+  --surface: #ffffff;
+  --ink: #1f4a33;
+  --soft: #55705f;
+  --line: #c9e3bd;
+  --accent: #c74a20;
+  --on-accent: #ffffff;
+  --band: #bfe8f2;
+  --on-band: #1f4a33;
+  --sky: linear-gradient(180deg, #8fd6ee 0%, #c9eef2 48%, #f3fbe4 84%);
+  --on-sky: #1f4a33;
+  --name: #ffffff;
+  --edge: #1f5138;
+  --box: #ff9d5c;
+  --box-dot: #ffc08f;
+  --box-in: #7a3414;
+  --lid: #ff8a42;
+  --ribbon: #fff3d0;
+  --t0: #ffd24f;
+  --t1: #ff7b6b;
+  --t2: #74c77a;
+  --t3: #ffffff;
+}
+
+.astronot {
+  --cake: #fff1dc;
+  --layer: #ff9d6b;
+  --icing: #58b9e6;
+  --cream: #fffdf5;
+  --bg: #f7f9ff;
+  --bg-2: #e2e9fb;
+  --surface: #ffffff;
+  --ink: #1c2750;
+  --soft: #56628c;
+  --line: #c8d3ef;
+  --accent: #2f4da3;
+  --on-accent: #ffffff;
+  --band: #2a3b7c;
+  --on-band: #ffffff;
+  --sky: linear-gradient(180deg, #17214f 0%, #2c4087 50%, #5a78c8 90%);
+  --on-sky: #ffffff;
+  --name: #ffd95e;
+  --edge: #111a40;
+  --box: #ff8f5a;
+  --box-dot: #ffb68e;
+  --box-in: #6b2c12;
+  --lid: #ff7d42;
+  --ribbon: #ffe08a;
+  --t0: #ffd24f;
+  --t1: #ff8f5a;
+  --t2: #7fd6ee;
+  --t3: #ffffff;
+}
+
+.unicorn {
+  --cake: #fff3da;
+  --layer: #c5adf5;
+  --icing: #ff8fbf;
+  --cream: #fffafd;
+  --bg: #fffafd;
+  --bg-2: #ffe8f3;
+  --surface: #ffffff;
+  --ink: #5a2450;
+  --soft: #83587a;
+  --line: #f6cde1;
+  --accent: #b83a80;
+  --on-accent: #ffffff;
+  --band: #d6e6ff;
+  --on-band: #5a2450;
+  --sky: linear-gradient(180deg, #aed3ff 0%, #d8dcff 46%, #ffd9ea 84%);
+  --on-sky: #5a2450;
+  --name: #ffffff;
+  --edge: #a63a78;
+  --box: #ff9cc6;
+  --box-dot: #ffc4de;
+  --box-in: #8a3a68;
+  --lid: #ff86b9;
+  --ribbon: #c5adf5;
+  --t0: #ffcf5c;
+  --t1: #ff86b9;
+  --t2: #8fdcd0;
+  --t3: #c5adf5;
+}
+
+.root {
+  --ease: cubic-bezier(0.25, 0.6, 0.3, 1);
+  --display: var(--kk-puffy);
+  --radius: 28px;
+  --bubbles: radial-gradient(circle at 50% 0, #000 0 21px, transparent 21.6px);
+  --dock-bg: var(--surface);
+  --dock-ink: var(--ink);
+  --dock-line: var(--line);
+  --dock-accent: var(--accent);
+  --dock-radius: 22px;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: var(--kk-sans), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root p,
+.root h1,
+.root h2 {
+  margin: 0;
+}
+
+/* Nama bergaya stiker: huruf terang dengan garis tepi tebal. */
+.name {
+  max-width: 100%;
+  font-family: var(--display), sans-serif;
+  font-weight: 700;
+  font-size: min(calc(132vw / max(var(--word-len), 5)), 92px);
+  line-height: 1.04;
+  color: var(--name);
+  overflow-wrap: anywhere;
+  text-shadow:
+    4px 0 0 var(--edge), -4px 0 0 var(--edge), 0 4px 0 var(--edge), 0 -4px 0 var(--edge),
+    3px 3px 0 var(--edge), -3px 3px 0 var(--edge), 3px -3px 0 var(--edge), -3px -3px 0 var(--edge),
+    0 8px 0 var(--edge), 3px 7px 0 var(--edge), -3px 7px 0 var(--edge);
+}
+
+/* ---------- Dunia ---------- */
+.world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(210px, 35svh, 330px);
+  overflow: visible;
+}
+
+.sky {
+  position: absolute;
+  height: auto;
+  overflow: visible;
+}
+
+.moon { top: 29%; right: -10%; width: 40%; max-width: 230px; }
+.planet { top: 29%; right: -7%; width: 46%; }
+.sky1 { top: 33%; left: -9%; width: 34%; max-width: 190px; }
+.sky2 { top: 52%; right: -7%; width: 28%; max-width: 160px; }
+.sky3 { top: 5%; left: 54%; width: 20%; max-width: 120px; }
+.bowRight { top: 24%; right: -13%; width: 58%; max-width: 300px; }
+.bowLeft { top: 47%; left: -24%; width: 48%; max-width: 250px; }
+.star1 { top: 6%; left: 9%; width: 22px; }
+.star2 { top: 4%; right: 20%; width: 15px; }
+.star3 { top: 42%; left: 9%; width: 18px; }
+.star4 { top: 50%; right: 11%; width: 20px; }
+.star5 { top: 21%; left: 5%; width: 12px; }
+.star6 { top: 54%; left: 6%; width: 14px; }
+
+.drift {
+  animation: drift 9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -3s);
+}
+
+.twinkle {
+  animation: twinkle 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+
+@keyframes drift { from { transform: translateX(-8px); } to { transform: translateX(14px); } }
+@keyframes twinkle { from { transform: scale(0.8) rotate(-8deg); opacity: 0.65; } to { transform: scale(1.1) rotate(10deg); opacity: 1; } }
+
+/* ---------- Karakter ---------- */
+.eyes {
+  transform-origin: 150px 146px;
+  animation: blink 4.6s linear infinite;
+}
+
+.wave {
+  transform-origin: 196px 250px;
+  animation: wave 1.5s ease-in-out infinite alternate;
+}
+
+.tail {
+  transform-origin: 200px 320px;
+  animation: tail 2.2s ease-in-out infinite alternate;
+}
+
+.wingL { transform-origin: 102px 274px; animation: flapL 1.6s ease-in-out infinite alternate; }
+.wingR { transform-origin: 198px 274px; animation: flapR 1.6s ease-in-out infinite alternate; }
+
+.head {
+  transform-origin: 150px 222px;
+  animation: nod 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.08); }
+}
+@keyframes wave { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
+@keyframes tail { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+@keyframes flapL { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+@keyframes flapR { from { transform: rotate(5deg); } to { transform: rotate(-9deg); } }
+@keyframes nod { from { transform: rotate(-2.2deg); } to { transform: rotate(2.4deg); } }
+
+.root[data-moving="false"] :is(.eyes, .wave, .tail, .wingL, .wingR, .head, .drift, .twinkle, .balloon) {
+  animation: none;
+}
+
+/* ---------- Sampul ---------- */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  transition: opacity 0.5s ease 2.72s;
+}
+
+.coverBody {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(11svh, 74px) 22px max(4.5svh, 24px);
+  text-align: center;
+}
+
+.coverText {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  color: var(--on-sky);
+  transition: opacity 0.35s ease 0.3s;
+}
+
+.coverWhen {
+  padding: 5px 18px 6px;
+  border-radius: 999px;
+  background: var(--edge);
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.coverDate {
+  margin-top: 12px !important;
+  padding: 3px 16px 4px;
+  border-radius: 999px;
+  background: #fffdf8;
+  color: var(--edge);
+  font-weight: 800;
+  font-size: 16.5px;
+}
+
+.boxWrap {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 12px;
+  cursor: pointer;
+}
+
+.boxFit {
+  position: relative;
+  height: 100%;
+  max-height: min(560px, 122vw);
+  aspect-ratio: 400 / 470;
+  container-type: size;
+}
+
+.box {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.boxShadow { fill: rgb(0 0 0 / 0.2); }
+.cakeBody { fill: var(--cake); }
+.cakeLayer { fill: var(--layer); }
+
+.boxLine {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 5;
+}
+
+.plate,
+.icing,
+.dollops,
+.stick,
+.rubber {
+  stroke: var(--edge);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.plate { fill: #fffdf8; }
+.icing { fill: var(--icing); }
+.dollops { fill: var(--cream); stroke-width: 4; }
+
+.pick,
+.wick {
+  stroke: var(--edge);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.wick { stroke-width: 4; }
+
+.digit {
+  fill: var(--t0);
+  stroke: var(--edge);
+  stroke-width: 10;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--display), sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.halo { fill: #ffc94a; opacity: 0.42; }
+.flameOut { fill: #ff9d2e; stroke: var(--edge); stroke-width: 4; stroke-linejoin: round; }
+.flameIn { fill: #fff3b0; }
+
+.flame {
+  transform-origin: 0 -10px;
+  animation: flicker 1.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.6s);
+  transition: opacity 0.2s ease calc(var(--i) * 0.12s + 0.1s);
+}
+
+.smoke {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 78;
+  stroke-dashoffset: 78;
+  opacity: 0;
+}
+
+@keyframes flicker {
+  0% { transform: scale(1, 1) rotate(-3deg); }
+  50% { transform: scale(0.94, 1.08) rotate(2deg); }
+  100% { transform: scale(1.03, 0.97) rotate(4deg); }
+}
+
+@keyframes smoke {
+  0% { stroke-dashoffset: 78; opacity: 0.9; }
+  60% { stroke-dashoffset: 0; opacity: 0.7; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* Umbul-umbul dan balon. */
+.buntings {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.bunting {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: var(--edge);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.bunting + .bunting { display: none; }
+.rope { fill: none; }
+
+.balloon {
+  position: absolute;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: float 5.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.7s);
+}
+
+.balloon1 { top: 28%; left: 2%; width: 15.5%; max-width: 92px; }
+.balloon2 { top: 35.5%; left: 18%; width: 11%; max-width: 72px; }
+.balloon3 { top: 29.5%; right: 4%; width: 15%; max-width: 88px; }
+
+.string { fill: none; stroke: var(--edge); stroke-width: 2.4; opacity: 0.6; }
+.rubber { stroke-width: 4.5; }
+.shine { fill: none; stroke: rgb(255 255 255 / 0.85); stroke-width: 6; stroke-linecap: round; }
+
+@keyframes float {
+  from { transform: translateY(6px) rotate(-4deg); }
+  to { transform: translateY(-9px) rotate(5deg); }
+}
+
+/* Sebelum dibuka: bertumpu di tepi kue, sesekali naik sedikit. */
+.friend {
+  animation: peep 4.6s ease-in-out infinite;
+}
+
+/* Yang jarang diperhatikan dibuat diam supaya HP lambat tetap lancar. */
+.box :is(.tail, .wingL, .wingR),
+.mark :is(.head, .eyes) {
+  animation: none;
+}
+
+@keyframes peep {
+  0%, 48%, 100% { transform: translateY(0); }
+  62%, 84% { transform: translateY(-13px); }
+}
+
+/* Kartu nama tamu yang menempel di kue. */
+.tag {
+  position: absolute;
+  top: 83%;
+  left: 50%;
+  box-sizing: border-box;
+  display: grid;
+  width: 54%;
+  padding: 2.4cqw 3cqw 2.8cqw;
+  border: 3px solid var(--edge);
+  border-radius: 14px;
+  background: #fffdf8;
+  color: var(--edge);
+  line-height: 1.22;
+  transform: translate(-50%, -50%) rotate(-2.5deg);
+}
+
+.tag span {
+  font-size: max(3.5cqw, 12.5px);
+  font-weight: 700;
+}
+
+.tag strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: max(4.6cqw, 15px);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.tag[data-long="true"] {
+  width: 63%;
+  padding: 2cqw 2.4cqw;
+}
+
+.tag[data-long="true"] strong {
+  font-size: max(3.7cqw, 11.5px);
+  line-height: 1.16;
+  -webkit-line-clamp: 5;
+}
+
+.openButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 30px;
+  border: 3px solid var(--edge);
+  border-radius: 999px;
+  background: var(--t0);
+  box-shadow: 0 5px 0 var(--edge);
+  color: var(--edge);
+  font: inherit;
+  font-weight: 800;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.openButton:active {
+  box-shadow: 0 1px 0 var(--edge);
+  transform: translateY(4px);
+}
+
+.openButton:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.burst svg {
+  position: absolute;
+  height: auto;
+  overflow: visible;
+  stroke: var(--edge);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: pop 1.7s cubic-bezier(0.12, 0.7, 0.3, 1) calc(0.42s + var(--wait) * 0.5) both;
+}
+
+.tone0 { fill: var(--t0); }
+.tone1 { fill: var(--t1); }
+.tone2 { fill: var(--t2); }
+.tone3 { fill: var(--t3); }
+
+@keyframes pop {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 1; }
+  60% { transform: translate(var(--dx), var(--dy)) rotate(calc(var(--spin) * 0.7)) scale(1); opacity: 1; }
+  100% { transform: translate(calc(var(--dx) * 1.1), calc(var(--dy) + 12svh)) rotate(var(--spin)) scale(0.9); opacity: 1; }
+}
+
+.iris {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: 24vmax;
+  height: 24vmax;
+  margin: -12vmax 0 0 -12vmax;
+  border-radius: 50%;
+  background: var(--bg);
+  transform: scale(0);
+  transition: transform 0.8s cubic-bezier(0.6, 0.05, 0.5, 1) 1.95s;
+}
+
+.cover[data-opened="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover[data-opened="true"] .coverText,
+.cover[data-opened="true"] .tag {
+  opacity: 0;
+}
+
+.cover[data-opened="true"] .tag {
+  transition: opacity 0.3s ease 1.6s;
+}
+
+.cover[data-opened="true"] .flame {
+  opacity: 0;
+  animation: none;
+}
+
+.cover[data-opened="true"] .smoke {
+  animation: smoke 1.3s ease-out calc(var(--i) * 0.12s + 0.18s) both;
+}
+
+.cover[data-opened="true"] .friend {
+  animation: jump 1s cubic-bezier(0.25, 0.75, 0.3, 1) 0.42s both;
+}
+
+/* Tongkat dan sayap baru muncul saat melompat, supaya tidak menabrak lilin dan tepi kue. */
+.box :is(.hold, .wingL, .wingR) {
+  opacity: 0;
+  transition: opacity 0.15s linear 0.45s;
+}
+
+.cover[data-opened="true"] :is(.hold, .wingL, .wingR) { opacity: 1; }
+
+.grip { transition: opacity 0.12s linear 0.46s; }
+.cover[data-opened="true"] .grip { opacity: 0; }
+
+.cover[data-opened="true"] .iris {
+  transform: scale(11);
+}
+
+@keyframes jump {
+  from { transform: translateY(0); }
+  55% { transform: translateY(-168px); }
+  to { transform: translateY(-130px); }
+}
+
+/* ---------- Halaman pertama ---------- */
+.main {
+  max-width: 540px;
+  margin: 0 auto;
+  background: var(--bg);
+  box-shadow: 0 0 60px rgb(0 0 0 / 0.1);
+}
+
+.hero {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 26px;
+  min-height: 100svh;
+  padding: 34px 20px 64px;
+  text-align: center;
+}
+
+.hero > .world .ground {
+  height: clamp(260px, 44svh, 400px);
+}
+
+/* Awan bergelembung yang menyambung ke bagian berikutnya. */
+.hero::after,
+.root [data-part="band"]::after,
+.footerScene::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 1;
+  height: 22px;
+  background: var(--bg);
+  -webkit-mask: radial-gradient(circle at 50% 100%, #000 0 21px, transparent 21.6px) 50% 100% / 38px 22px repeat-x;
+  mask: radial-gradient(circle at 50% 100%, #000 0 21px, transparent 21.6px) 50% 100% / 38px 22px repeat-x;
+}
+
+.stage {
+  position: relative;
+}
+
+.frame {
+  --w: min(70vw, 300px, 40svh);
+  position: relative;
+  width: var(--w);
+  margin-top: calc(var(--w) * 0.6);
+}
+
+.frame > img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  border: 9px solid #fffdf8;
+  border-radius: 40px;
+  outline: 5px solid var(--edge);
+  box-shadow: 0 14px 0 -2px rgb(0 0 0 / 0.16);
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.peek {
+  position: absolute;
+  bottom: 100%;
+  left: 10%;
+  z-index: 1;
+  width: 80%;
+  height: auto;
+  overflow: visible;
+  transform: translateY(9.2%);
+}
+
+.age {
+  position: absolute;
+  right: -11%;
+  bottom: -9%;
+  z-index: 2;
+  width: 37%;
+  height: auto;
+  transform: rotate(9deg);
+}
+
+.badge {
+  fill: var(--t0);
+  stroke: var(--edge);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.badgeText {
+  fill: var(--edge);
+  font-family: var(--display), sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.solo {
+  position: relative;
+  width: min(72vw, 320px, 46svh);
+}
+
+.soloFriend {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heroText {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.heroNote {
+  margin-top: 20px;
+  padding: 9px 24px 11px;
+  border: 3px solid var(--edge);
+  border-radius: 20px;
+  background: #fffdf8;
+  color: var(--edge);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.heroWhen {
+  font-size: 19px;
+}
+
+.heroDate {
+  font-size: 16.5px;
+}
+
+.step1,
+.step2,
+.step3 {
+  transition:
+    opacity 0.6s ease 2.85s,
+    transform 0.9s cubic-bezier(0.25, 0.8, 0.35, 1) 2.85s;
+}
+
+.step2 { transition-delay: 3.1s; }
+.step3 { transition-delay: 3.3s; }
+
+.hero[data-opened="false"] :is(.step1, .step2, .step3) {
+  opacity: 0;
+  transform: translateY(34px);
+}
+
+/* ---------- Penyesuaian bagian isi ---------- */
+.mark {
+  width: 74px;
+  height: auto;
+  overflow: visible;
+}
+
+.root [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: 22px;
+  background: inherit;
+  -webkit-mask: var(--bubbles) 50% 0 / 38px 22px repeat-x;
+  mask: var(--bubbles) 50% 0 / 38px 22px repeat-x;
+  pointer-events: none;
+}
+
+.root [data-part="alt"] + section {
+  padding-top: 92px;
+}
+
+.root [data-part="band"] {
+  padding-top: 84px;
+  padding-bottom: 150px;
+}
+
+.root [data-part="band"] .ground {
+  height: 190px;
+}
+
+.root [data-part="band"] .mark {
+  display: none;
+}
+
+.root [data-part="portrait"] {
+  width: min(62vw, 250px);
+}
+
+.root [data-part="portrait"] > img {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: 8px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--accent);
+}
+
+/* Kartu acara dibuat seperti kotak kado: bertutup titik-titik dan berpita. */
+.root [data-part="event"] {
+  padding-top: 74px;
+  border: 4px solid var(--edge);
+}
+
+.root [data-part="event"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 42px;
+  border-bottom: 4px solid var(--edge);
+  background:
+    linear-gradient(var(--ribbon), var(--ribbon)) 50% 0 / 34px 100% no-repeat,
+    radial-gradient(circle, var(--box-dot) 0 5px, transparent 5.6px) 0 0 / 28px 21px,
+    var(--box);
+}
+
+/* ---------- Penutup ---------- */
+.footer {
+  background: var(--bg);
+}
+
+.footerScene {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 96px 24px 54px;
+  color: var(--on-sky);
+  font-weight: 700;
+  text-align: center;
+}
+
+.footerScene > :not(.world) {
+  position: relative;
+  z-index: 1;
+}
+
+.footerScene::before {
+  top: -1px;
+  bottom: auto;
+  -webkit-mask: var(--bubbles) 50% 0 / 38px 22px repeat-x;
+  mask: var(--bubbles) 50% 0 / 38px 22px repeat-x;
+}
+
+.footerFriend {
+  width: min(58vw, 240px);
+  height: auto;
+  margin-top: 16px;
+}
+
+@media (min-width: 900px) {
+  .buntings { display: flex; }
+  .buntings .bunting { display: block; width: 33.34%; }
+  .balloon1 { left: 21%; }
+  .balloon2 { left: 28%; }
+  .balloon3 { right: 23%; }
+
+  .moon { top: 14%; right: 14%; }
+  .bowRight { top: 16%; right: 10%; }
+  .bowLeft { top: 38%; left: 8%; }
+  .sky1 { left: 10%; }
+  .sky2 { right: 14%; }
+  .star3 { left: 24%; }
+  .star4 { right: 27%; }
+
+  .main .moon { top: 29%; right: -10%; }
+  .main .bowRight { top: 24%; right: -13%; }
+  .main .bowLeft { top: 47%; left: -24%; }
+  .main .sky1 { left: -9%; }
+  .main .sky2 { right: -7%; }
+
+  .name {
+    font-size: min(calc(640px / max(var(--word-len), 5)), 92px);
+  }
+}
+
+/* Layar pendek: balon kecil tertutup tanggal, jadi disembunyikan. */
+@media (max-height: 720px) and (max-width: 899px) {
+  .balloon2 { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .burst {
+    display: none;
+  }
+}

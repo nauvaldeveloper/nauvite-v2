@@ -35,7 +35,7 @@ const EVENTS = [
   {
     occasion: "ulang-tahun",
     title: "Ulang tahun",
-    note: "Untuk pesta anak sampai dewasa. Umurnya jadi lilin di atas kue, dan tamu membuka undangan dengan meniupnya.",
+    note: "Untuk pesta anak sampai dewasa. Ada kue yang lilinnya ditiup tamu, ada juga tema kartun dengan karakter yang menemani di balik kue.",
   },
 ] as const;
 
