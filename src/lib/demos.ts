@@ -52,6 +52,9 @@ const DEMO_SLUG: Record<string, string> = {
  */
 const COLOR_DEMOS = new Set(["surat-cinta", "koran-pagi", "piringan-hitam", "herbarium", "tiket-kereta", "bioskop", "album-polaroid", "lengkung-boho", "senja-pantai", "kebun-teh", "galeri-seni", "paspor-cinta", "sampul-majalah", "kain-sarung", "tiup-lilin", "teman-pesta"]);
 
+/** Pilihan yang menunggu gambar milik klien, jadi tidak punya demo dan hanya muncul di editor. */
+const NO_DEMO = new Set(["teman-pesta/stiker"]);
+
 /** Tema yang gambar kartunya memakai sampul (bukan isi), beserta titik potongnya. */
 const CARD_COVER: Record<string, string> = { "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", bioskop: "50% 40%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%", "kain-sarung": "50% 45%", "tiup-lilin": "50% 45%", "teman-pesta": "50% 39%" };
 
@@ -101,7 +104,7 @@ export function getFullCatalog(): CatalogItem[] {
     const palette = t.fields.find((f) => f.key === "palette");
     let demos: CatalogDemo[] = [];
     if (slug && COLOR_DEMOS.has(t.id) && palette?.type === "select") {
-      demos = palette.options.map((o, i) =>
+      demos = palette.options.filter((o) => !NO_DEMO.has(`${t.id}/${o.value}`)).map((o, i) =>
         makeDemo(
           i === 0 ? "" : `-${o.value}`,
           o.label,

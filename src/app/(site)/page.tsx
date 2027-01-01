@@ -44,7 +44,7 @@ const OTHER_COPY: Record<string, { title: string; text: string }> = {
   },
   "teman-pesta": {
     title: "Ulang tahun kartun",
-    text: "Ada yang menunggu di balik kue. Begitu lilinnya ditiup, kucing, dino, beruang astronot, atau unicorn melompat ke atas kue.",
+    text: "Ada yang menunggu di balik kue. Begitu lilinnya ditiup, kucing, dino, beruang astronot, unicorn, atau kelelawar melompat ke atas kue.",
   },
 };
 

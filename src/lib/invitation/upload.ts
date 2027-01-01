@@ -22,6 +22,13 @@ export const ACCEPT: Record<UploadKind, string> = {
   audio: "audio/mpeg,audio/mp3,audio/mp4,audio/aac,audio/x-m4a",
 };
 
+/** Apakah ada bagian tembus pandang di gambar ini (mis. stiker tanpa latar). */
+function isTransparent(ctx: CanvasRenderingContext2D, w: number, h: number): boolean {
+  const { data } = ctx.getImageData(0, 0, w, h);
+  for (let i = 3; i < data.length; i += 4) if (data[i] < 250) return true;
+  return false;
+}
+
 /** Perkecil foto (sisi terpanjang maks 1600px) dan ubah ke WebP supaya ringan. */
 export async function compressImage(file: File, maxSide = 1600, quality = 0.82): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
@@ -31,13 +38,15 @@ export async function compressImage(file: File, maxSide = 1600, quality = 0.82):
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, w, h);
+  const ctx = canvas.getContext("2d")!;
+  ctx.drawImage(bitmap, 0, 0, w, h);
   bitmap.close();
   const toBlob = (type: string) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
   let blob = await toBlob("image/webp");
   // Safari lama tidak bisa membuat WebP dan diam-diam mengembalikan PNG besar.
   // Kalau begitu, pakai JPEG supaya tetap ringan (gambar link WhatsApp gagal tampil kalau kebesaran).
-  if (blob && blob.type !== "image/webp") blob = await toBlob("image/jpeg");
+  // Gambar tanpa latar tetap PNG, karena JPEG mengubah bagian transparannya jadi hitam.
+  if (blob && blob.type !== "image/webp" && !isTransparent(ctx, w, h)) blob = await toBlob("image/jpeg");
   if (!blob) throw new Error("Browser tidak bisa memproses foto ini.");
   return blob;
 }

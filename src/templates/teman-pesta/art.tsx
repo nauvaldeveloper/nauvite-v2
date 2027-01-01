@@ -1,11 +1,16 @@
 import type { CSSProperties, ReactNode } from "react";
-import { FriendBody, Paw, type Kind } from "./friends";
+import { DotBow, FriendBody, Paw, type Kind } from "./friends";
 import s from "./template.module.css";
 
 /** Dunia tiap karakter, kue ulang tahun, dan hiasannya. SVG buatan sendiri. */
 
 const STAR = "M0 -10L2.9 -3.6L9.8 -3L4.6 1.6L6.2 8.4L0 4.8L-6.2 8.4L-4.6 1.6L-9.8 -3L-2.9 -3.6Z";
 const HEART = "M0 8C-14 -1 -10 -11 -4 -10C-1.6 -9.6 0 -7 0 -6C0 -7 1.6 -9.6 4 -10C10 -11 14 -1 0 8Z";
+
+/** `stiker`: panggung untuk gambar milik klien sendiri, tanpa karakter bawaan. */
+export type Scene = Kind | "stiker";
+/** Alamat gambar klien: sebelum dan sesudah lilin ditiup. */
+export type Stickers = { cover?: string; party?: string };
 
 const at = (x: number, y: number, k = 1, r = 0) => `translate(${x} ${y}) rotate(${r}) scale(${k})`;
 
@@ -37,10 +42,37 @@ const Egg = ({ x, y, k = 1, a, b }: { x: number; y: number; k?: number; a: strin
   </g>
 );
 
+/** Jamur yang menyala di bukit Lila. */
+const Glow = ({ x, y, k = 1, c, r = 0 }: { x: number; y: number; k?: number; c: string; r?: number }) => (
+  <g transform={at(x, y, k, r)}>
+    <ellipse cy="-46" rx="58" ry="46" fill={c} opacity="0.22" />
+    <path d="M-10 6C-6 -10 -7 -26 -9 -42H9C7 -26 6 -10 10 6Z" fill="#fff6dc" />
+    <path d="M-38 -38C-38 -66 -20 -80 0 -80C20 -80 38 -66 38 -38C26 -31 -26 -31 -38 -38Z" fill={c} />
+    <g fill="#fff6dc">
+      <circle cx="-15" cy="-54" r="6" />
+      <circle cx="6" cy="-65" r="5" />
+      <circle cx="19" cy="-48" r="6" />
+    </g>
+  </g>
+);
+
+/** Kue mangkuk untuk panggung gambar sendiri. */
+const Cupcake = ({ x, y, k = 1, a, b }: { x: number; y: number; k?: number; a: string; b: string }) => (
+  <g transform={at(x, y, k)}>
+    <path d="M-40 -46H40L30 12C20 18 -20 18 -30 12Z" fill={b} />
+    <path d="M-24 -46L-19 15M0 -46V17M24 -46L19 15" stroke="#fff" strokeWidth="7" opacity="0.55" />
+    <path d="M-50 -44C-58 -66 -38 -76 -32 -74C-34 -94 -14 -102 -8 -98C-8 -112 4 -118 10 -122C10 -112 20 -108 18 -98C32 -100 38 -84 32 -74C48 -76 58 -60 50 -44C34 -34 -34 -34 -50 -44Z" fill={a} />
+    <path d="M-34 -58C-12 -50 14 -50 36 -60M-18 -82C-4 -76 10 -76 22 -84" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.6" />
+    <circle cx="8" cy="-124" r="11" fill="#ff5f9e" />
+  </g>
+);
+
+const SABIT = "M30 -62A68 68 0 1 0 62 30A56 56 0 0 1 30 -62Z";
+
 const cloud = "M-60 20C-86 20 -88 -12 -62 -14C-60 -40 -24 -48 -12 -28C2 -48 42 -40 40 -14C68 -16 74 20 46 20Z";
 
 /** Tanah di bawah, lebar 1400 dan berpusat di tengah: HP hanya melihat bagian tengahnya. */
-const GROUND: Record<Kind, ReactNode> = {
+const GROUND: Record<Scene, ReactNode> = {
   kucing: (
     <>
       <path d="M0 130C150 90 300 150 480 118C620 93 790 93 930 118C1090 147 1250 90 1400 120V300H0Z" fill="#9068cf" />
@@ -141,6 +173,45 @@ const GROUND: Record<Kind, ReactNode> = {
       </g>
     </>
   ),
+  lila: (
+    <>
+      <path d="M0 130C150 84 300 150 480 116C620 90 790 90 930 116C1090 146 1250 84 1400 120V300H0Z" fill="#6a4bb0" />
+      <Glow x={546} y={150} k={0.95} c="#7fd9c0" r={-5} />
+      <Glow x={866} y={142} k={1.12} c="#ffb98f" r={4} />
+      <Glow x={330} y={140} k={1.1} c="#ffb98f" />
+      <Glow x={1090} y={146} k={1.1} c="#7fd9c0" />
+      <path d="M0 184C220 128 470 152 700 162C930 172 1200 128 1400 180V300H0Z" fill="#513690" />
+      <Glow x={898} y={222} k={0.62} c="#7fd9c0" r={8} />
+      <Glow x={512} y={226} k={0.66} c="#ffd76a" r={-8} />
+      <path d="M0 236C260 206 480 222 700 226C920 230 1170 206 1400 236V300H0Z" fill="#3b2570" />
+      <g fill="#ffe9a8">
+        {[[586, 204, 0.5], [640, 246, 0.42], [812, 196, 0.5], [770, 250, 0.42], [420, 214, 0.5], [1000, 214, 0.5], [200, 220, 0.5], [1220, 216, 0.5]].map(([x, y, k]) => (
+          <path key={x} d={STAR} transform={at(x, y, k)} />
+        ))}
+      </g>
+    </>
+  ),
+  stiker: (
+    <>
+      <path d="M0 126C150 84 300 142 480 112C620 90 790 90 930 112C1090 140 1250 84 1400 116V300H0Z" fill="#b48fe6" />
+      <Cupcake x={544} y={168} k={0.92} a="#ffb3d3" b="#8a5fd0" />
+      <Cupcake x={866} y={164} k={1.02} a="#f6edff" b="#ff86b9" />
+      <Cupcake x={320} y={158} k={1.1} a="#f6edff" b="#ff86b9" />
+      <Cupcake x={1096} y={160} k={1.1} a="#ffb3d3" b="#8a5fd0" />
+      <path d="M0 184C220 134 470 152 700 162C930 172 1200 134 1400 182V300H0Z" fill="#8a5fd0" />
+      <g fill="#fff" opacity="0.9">
+        {Array.from({ length: 48 }, (_, i) => (
+          <circle key={i} cx={i * 30} cy={(228 - 12 * Math.sin((i / 47) * Math.PI)).toFixed(1)} r="15" />
+        ))}
+      </g>
+      <path d="M0 232C260 212 480 218 700 220C920 222 1170 212 1400 232V300H0Z" fill="#4b2f78" />
+      <g fill="#ff9cc8">
+        {[[520, 268, 0.9], [598, 250, 0.7], [700, 272, 0.8], [806, 252, 0.7], [884, 268, 0.9], [360, 262, 0.9], [1040, 262, 0.9], [200, 262, 0.8], [1200, 262, 0.8]].map(([x, y, k]) => (
+          <path key={x} d={HEART} transform={at(x, y, k)} />
+        ))}
+      </g>
+    </>
+  ),
 };
 
 const Star = ({ className, c, i = 0 }: { className: string; c: string; i?: number }) => (
@@ -169,7 +240,7 @@ const Rainbow = ({ className }: { className: string }) => (
   </svg>
 );
 
-const SKY: Record<Kind, ReactNode> = {
+const SKY: Record<Scene, ReactNode> = {
   kucing: (
     <>
       <svg viewBox="0 0 200 200" className={`${s.sky} ${s.moon}`}>
@@ -242,9 +313,35 @@ const SKY: Record<Kind, ReactNode> = {
       <Star className={s.star5} c="#fff" i={4} />
     </>
   ),
+  lila: (
+    <>
+      {/* Di sampul bulannya sudah dipakai Lila bergelantungan, jadi yang ini hanya tampil di halaman isi. */}
+      <svg viewBox="-80 -80 160 160" className={`${s.sky} ${s.moon} ${s.skyMoon}`}>
+        <path d={SABIT} fill="#ffe08a" />
+      </svg>
+      <Cloud className={s.sky1} c="#7d5fc0" />
+      <Cloud className={s.sky2} c="#7d5fc0" i={1} />
+      <Star className={s.star1} c="#ffe08a" />
+      <Star className={s.star2} c="#fff" i={1} />
+      <Star className={s.star3} c="#8fe3cb" i={2} />
+      <Star className={s.star4} c="#ffe08a" i={3} />
+      <Star className={s.star5} c="#fff" i={4} />
+      <Star className={s.star6} c="#ffe08a" i={5} />
+    </>
+  ),
+  stiker: (
+    <>
+      <Cloud className={s.sky1} c="#f3e6ff" />
+      <Cloud className={s.sky2} c="#f3e6ff" i={1} />
+      <Star className={s.star3} c="#fff" i={2} />
+      <Star className={s.star4} c="#ffe08a" i={3} />
+      <Star className={s.star5} c="#ffe08a" i={4} />
+      <Star className={s.star6} c="#fff" i={5} />
+    </>
+  ),
 };
 
-export function World({ k }: { k: Kind }) {
+export function World({ k }: { k: Scene }) {
   return (
     <div className={s.world} aria-hidden="true">
       {SKY[k]}
@@ -294,6 +391,20 @@ function Candles({ age }: { age: string }) {
   });
 }
 
+/** Lila bergelantungan terbalik di bulan sabit. Saat lilin ditiup dia berputar dan terbang ke atas kue. */
+const Hanging = () => (
+  <>
+    <g className={s.perch}>
+      <path d={SABIT} transform="translate(136 42) rotate(62) scale(0.5)" />
+    </g>
+    <g className={s.bat}>
+      <g className={s.sway}>
+        <FriendBody k="lila" />
+      </g>
+    </g>
+  </>
+);
+
 const SPRINKLES = [
   [66, 356, 30], [88, 388, 100], [60, 414, 150], [104, 420, 20], [330, 354, 70], [312, 390, 10], [342, 412, 120], [298, 424, 50],
   [150, 432, 80], [204, 436, 20], [250, 430, 130],
@@ -303,7 +414,7 @@ const SPRINKLES = [
  * Kue ulang tahun dengan karakter di belakangnya. Permukaan kue ada di y 292. Sebelum dibuka,
  * karakternya bertumpu di tepi kue; setelah lilinnya padam, dia melompat ke atas kue.
  */
-export function PartyCake({ k, age }: { k: Kind; age: string }) {
+export function PartyCake({ k, age, stickers }: { k: Scene; age: string; stickers?: Stickers }) {
   return (
     <svg viewBox="0 0 400 470" className={s.box} aria-hidden="true">
       <defs>
@@ -317,11 +428,21 @@ export function PartyCake({ k, age }: { k: Kind; age: string }) {
       <ellipse className={s.boxShadow} cx="200" cy="462" rx="150" ry="9" />
       <path className={s.plate} d="M4 430C4 420 396 420 396 430C396 446 330 462 200 462C70 462 4 446 4 430Z" />
       <g clipPath="url(#kk-belakang)">
-        <g className={s.friend}>
-          <g transform="translate(-6 67) scale(0.96)">
-            <FriendBody k={k} />
+        {k === "stiker" ? (
+          // Gambar klien berdiri diam di atas kue; yang bergerak cukup pestanya.
+          <>
+            {stickers?.cover ? <image className={stickers.party ? s.before : undefined} href={stickers.cover} x="10" y="6" width="256" height="284" preserveAspectRatio="xMidYMax meet" /> : null}
+            {stickers?.party ? <image className={stickers.cover ? s.after : undefined} href={stickers.party} x="10" y="6" width="256" height="284" preserveAspectRatio="xMidYMax meet" /> : null}
+          </>
+        ) : k === "lila" ? (
+          <Hanging />
+        ) : (
+          <g className={s.friend}>
+            <g transform="translate(-6 67) scale(0.96)">
+              <FriendBody k={k} />
+            </g>
           </g>
-        </g>
+        )}
       </g>
       <g clipPath="url(#kk-kue)">
         <rect className={s.cakeBody} x="30" y="286" width="340" height="170" />
@@ -341,7 +462,41 @@ export function PartyCake({ k, age }: { k: Kind; age: string }) {
         ))}
       </g>
       <Candles age={age} />
-      <Paw k={k} className={s.grip} x={62} y={286} />
+      {k === "lila" || k === "stiker" ? null : <Paw k={k} className={s.grip} x={62} y={286} />}
+    </svg>
+  );
+}
+
+/** Tirai pendek berenda dengan pita, pengganti umbul-umbul di panggung gambar sendiri. */
+export function Drape() {
+  const W = 412 / 4;
+  return (
+    <svg className={s.bunting} viewBox="0 0 412 84" aria-hidden="true">
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(${i * W} 0)`}>
+          <g className={s.tone3}>
+            {Array.from({ length: 11 }, (_, j) => {
+              const u = (j + 0.5) / 11;
+              return <circle key={j} cx={u * W} cy={(12 + 42 * Math.sin(u * Math.PI)).toFixed(1)} r="6.6" />;
+            })}
+          </g>
+          <path d={`M0 -6H${W}V12C${W - 14} 68 14 68 0 12Z`} fill="#5b3a94" />
+          <path d={`M12 0C22 34 40 44 ${W / 2} 46M${W - 12} 0C${W - 22} 34 ${W - 40} 44 ${W / 2} 46M30 0C36 18 44 26 ${W / 2} 28M${W - 30} 0C${W - 36} 18 ${W - 44} 26 ${W / 2} 28`} fill="none" stroke="#7d58bd" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      ))}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <DotBow key={i} x={i * W} y={15} r={0} k={0.44} a="#ff86b9" b="#ffe3f0" line="#2e1f45" />
+      ))}
+    </svg>
+  );
+}
+
+/** Pita untuk judul bagian dan bingkai foto. */
+export function Bow({ className }: { className?: string }) {
+  return (
+    <svg viewBox="-56 -44 112 88" className={className} aria-hidden="true">
+      <path d="M-6 8L-26 40L-12 36L-4 42L4 12ZM6 8L26 40L12 36L4 42L-4 12Z" fill="#ff86b9" stroke="#2e1f45" strokeWidth="5" strokeLinejoin="round" />
+      <DotBow x={0} y={-4} r={0} a="#ff86b9" b="#ffe3f0" line="#2e1f45" />
     </svg>
   );
 }

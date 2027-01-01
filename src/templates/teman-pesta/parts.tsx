@@ -2,8 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useOpening } from "@/components/invitation/opening";
-import { Balloon, Bunting, Burst, PartyCake, World } from "./art";
-import type { Kind } from "./friends";
+import { Balloon, Bunting, Burst, Drape, PartyCake, World, type Scene, type Stickers } from "./art";
 import s from "./template.module.css";
 
 /**
@@ -12,7 +11,7 @@ import s from "./template.module.css";
  */
 const OPEN_MS = 3250;
 
-export function Cover({ children, to, guest, k, age }: { children: ReactNode; to: string; guest: string; k: Kind; age: string }) {
+export function Cover({ children, to, guest, k, age, stickers }: { children: ReactNode; to: string; guest: string; k: Scene; age: string; stickers?: Stickers }) {
   const { opened, open } = useOpening();
   const [gone, setGone] = useState(false);
 
@@ -30,9 +29,9 @@ export function Cover({ children, to, guest, k, age }: { children: ReactNode; to
       <World k={k} />
       {/* Di HP cukup satu untai, di layar lebar tiga supaya benderanya tidak membesar. */}
       <div className={s.buntings}>
-        {[0, 1, 2].map((i) => (
-          <Bunting key={i} />
-        ))}
+        {[0, 1, 2].map((i) =>
+          k === "stiker" ? <Drape key={i} /> : <Bunting key={i} />,
+        )}
       </div>
       <Balloon className={s.balloon1} tone={1} i={0} />
       <Balloon className={s.balloon2} tone={2} i={1} />
@@ -42,7 +41,7 @@ export function Cover({ children, to, guest, k, age }: { children: ReactNode; to
         {/* Kuenya juga bisa diketuk, tombol di bawah tetap jalan utama. */}
         <div className={s.boxWrap} onClick={open}>
           <div className={s.boxFit}>
-            <PartyCake k={k} age={age} />
+            <PartyCake k={k} age={age} stickers={stickers} />
             <p className={s.tag} data-long={guest.length > 32}>
               <span>{to}</span>
               <strong>{guest}</strong>

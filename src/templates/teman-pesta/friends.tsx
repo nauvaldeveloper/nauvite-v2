@@ -7,7 +7,7 @@ import s from "./template.module.css";
  * mata di sekitar y 146, dagu di y 224, kaki di y 350. Jadi sampul, foto, dan hiasan judul
  * bisa memakai karakter mana pun tanpa mengatur ulang posisinya.
  */
-export type Kind = "kucing" | "peri" | "dino" | "astronot" | "unicorn";
+export type Kind = "kucing" | "peri" | "dino" | "astronot" | "unicorn" | "lila";
 
 type Look = {
   line: string;
@@ -27,7 +27,7 @@ type Look = {
 };
 
 /** Pita polkadot, berpusat di (0, 0). */
-const DotBow = ({ x, y, r, k = 1, a, b, line }: { x: number; y: number; r: number; k?: number; a: string; b: string; line: string }) => (
+export const DotBow = ({ x, y, r, k = 1, a, b, line }: { x: number; y: number; r: number; k?: number; a: string; b: string; line: string }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`} stroke={line} strokeWidth={5 / k} strokeLinejoin="round">
     <path d="M0 0C-12 -22 -40 -26 -44 -12C-47 2 -45 18 -37 20C-26 22 -10 12 0 4C10 12 26 22 37 20C45 18 47 2 44 -12C40 -26 12 -22 0 0Z" fill={a} />
     <g fill={b} stroke="none">
@@ -327,6 +327,71 @@ const LOOKS: Record<Kind, Look> = {
         <path d="M172 58C156 48 124 50 104 74C92 90 100 108 118 102C136 96 150 88 172 58Z" fill="#b99af0" />
         <path d="M168 58C184 50 208 58 214 78C216 92 204 98 194 92C182 86 174 76 168 58Z" fill="#8fdcd0" />
         <path d="M166 60C150 58 132 66 122 82" fill="none" stroke="#dccbfb" strokeWidth="6" strokeLinecap="round" />
+      </g>
+    ),
+  },
+
+  // Lila si kelelawar: telinga lebar, sayap berlekuk, syal rajut mint, dan jepit bulan sabit.
+  lila: {
+    line: "#2a1746",
+    fur: "#6d4ba3",
+    belly: "#b99ee8",
+    paw: "#9272cc",
+    back: (
+      <g fill="#8a67c6" stroke="#2a1746" strokeWidth="5" strokeLinejoin="round">
+        <g className={s.wingL}>
+          <path d="M110 260C86 212 42 192 -2 200C10 218 9 236 0 252C18 248 30 257 34 273C48 263 62 269 68 287C82 278 96 283 108 298Z" />
+          <path d="M104 262C72 244 40 236 0 252M104 268C76 260 54 262 34 273" fill="none" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+        <g className={s.wingR}>
+          <path d="M190 260C214 212 258 192 302 200C290 218 291 236 300 252C282 248 270 257 266 273C252 263 238 269 232 287C218 278 204 283 192 298Z" />
+          <path d="M196 262C228 244 260 236 300 252M196 268C224 260 246 262 266 273" fill="none" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+      </g>
+    ),
+    behind: (
+      <g strokeWidth="5" strokeLinejoin="round">
+        <path d="M62 128C22 104 -4 58 6 18C9 6 22 2 34 8C74 24 112 46 128 74Z" fill="#6d4ba3" stroke="#2a1746" />
+        <path d="M238 128C278 104 304 58 294 18C291 6 278 2 266 8C226 24 188 46 172 74Z" fill="#6d4ba3" stroke="#2a1746" />
+        <path d="M64 102C38 82 22 54 26 30C54 40 84 56 100 76Z" fill="#ffc3a3" />
+        <path d="M236 102C262 82 278 54 274 30C246 40 216 56 200 76Z" fill="#ffc3a3" />
+        <path d="M40 46C52 56 62 68 70 82M260 46C248 56 238 68 230 82" fill="none" stroke="#f0a27e" strokeWidth="4" strokeLinecap="round" />
+      </g>
+    ),
+    face: (
+      <>
+        <path d="M150 112C170 82 228 92 233 146C236 193 196 217 150 217C104 217 64 193 67 146C72 92 130 82 150 112Z" fill="#d9c6f7" />
+        <g className={s.eyes}>
+          {[108, 192].map((x) => (
+            <g key={x}>
+              <ellipse cx={x} cy="148" rx="20" ry="23" fill="#2a1746" />
+              <path d={`M${x - 14} 156C${x - 8} 170 ${x + 8} 170 ${x + 14} 156C${x + 8} 161 ${x - 8} 161 ${x - 14} 156Z`} fill="#f5b04a" />
+              <circle cx={x + 7} cy="139" r="7" fill="#fff" />
+              <circle cx={x - 7} cy="150" r="3" fill="#fff" />
+            </g>
+          ))}
+        </g>
+        <path d="M90 116C98 109 110 108 118 112M182 112C190 108 202 109 210 116" fill="none" stroke="#2a1746" strokeWidth="4.5" strokeLinecap="round" />
+        <Cheeks color="#ffa994" y={180} gap={64} />
+        <path d="M140 170C138 162 147 160 150 165C153 160 162 162 160 170C158 177 153 179 150 181C147 179 142 177 140 170Z" fill="#6d4ba3" />
+        <path d="M126 187C134 202 166 202 174 187" fill="none" stroke="#2a1746" strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M157 198L163 210L170 192Z" fill="#fff" stroke="#2a1746" strokeWidth="3" strokeLinejoin="round" />
+      </>
+    ),
+    front: (
+      <g stroke="#2a1746" strokeWidth="5" strokeLinejoin="round">
+        <path d="M124 66C124 48 134 36 146 26C147 36 154 41 166 36C163 45 168 54 178 58C174 72 134 78 124 66Z" fill="#6d4ba3" />
+        <path d="M128 69C142 74 160 73 174 64" fill="none" stroke="#6d4ba3" strokeWidth="8" />
+        <path d="M206 58A25 25 0 1 0 229 92A21 21 0 0 1 206 58Z" fill="#ffd76a" strokeWidth="4.5" />
+      </g>
+    ),
+    chest: (
+      <g stroke="#2a1746" strokeWidth="5" strokeLinejoin="round">
+        <path d="M168 250L208 304L182 318L150 260Z" fill="#7fd9c0" />
+        <path d="M176 277L191 268M186 296L202 286" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+        <path d="M184 319L180 330M194 314L193 326M204 308L206 319" fill="none" stroke="#7fd9c0" strokeLinecap="round" />
+        <path d="M102 228C130 246 170 246 198 228C208 236 208 248 200 254C170 274 130 274 100 254C92 248 92 236 102 228Z" fill="#7fd9c0" />
+        <path d="M122 245L118 258M150 249V263M178 245L182 258" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
       </g>
     ),
   },

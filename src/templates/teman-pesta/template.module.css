@@ -1,4 +1,4 @@
-/* Tema Teman Pesta. Dunia per karakter: .kucing / .peri / .dino / .astronot / .unicorn */
+/* Tema Teman Pesta. Dunia per karakter: .kucing / .peri / .dino / .astronot / .unicorn / .lila / .stiker */
 
 .kucing {
   --cake: #eadcfd;
@@ -148,6 +148,62 @@
   --t3: #c5adf5;
 }
 
+.lila {
+  --cake: #e9dcfb;
+  --layer: #8fe0c8;
+  --icing: #55378f;
+  --cream: #fff3d6;
+  --bg: #faf7ff;
+  --bg-2: #e9e0fb;
+  --surface: #ffffff;
+  --ink: #2a1746;
+  --soft: #62527f;
+  --line: #d6c8f0;
+  --accent: #5b3a9e;
+  --on-accent: #ffffff;
+  --band: #4a3186;
+  --on-band: #ffffff;
+  --sky: linear-gradient(180deg, #2b1b57 0%, #4b3390 46%, #8468cc 88%);
+  --on-sky: #ffffff;
+  --name: #fff6dc;
+  --edge: #2a1746;
+  --box: #55378f;
+  --box-dot: #7a5bbd;
+  --ribbon: #7fd9c0;
+  --t0: #ffd76a;
+  --t1: #7fd9c0;
+  --t2: #ffb98f;
+  --t3: #ffffff;
+}
+
+.stiker {
+  --cake: #f8f0ff;
+  --layer: #ff9cc8;
+  --icing: #33214d;
+  --cream: #ffcfe4;
+  --bg: #fdf9ff;
+  --bg-2: #efe3fc;
+  --surface: #ffffff;
+  --ink: #2e1f45;
+  --soft: #66547f;
+  --line: #dccbf0;
+  --accent: #7344b8;
+  --on-accent: #ffffff;
+  --band: #d4bdf4;
+  --on-band: #2e1f45;
+  --sky: linear-gradient(180deg, #b496e6 0%, #d3b9f5 46%, #f8d3e7 86%);
+  --on-sky: #2e1f45;
+  --name: #ffffff;
+  --edge: #2e1f45;
+  --box: #7c52c0;
+  --box-dot: #a07ada;
+  --ribbon: #ff86b9;
+  --t0: #ff86b9;
+  --t1: #6b46a8;
+  --t2: #ffd0e5;
+  --t3: #ffffff;
+}
+
 .root {
   --ease: cubic-bezier(0.25, 0.6, 0.3, 1);
   --display: var(--kk-puffy);
@@ -275,7 +331,7 @@
 @keyframes flapR { from { transform: rotate(5deg); } to { transform: rotate(-9deg); } }
 @keyframes nod { from { transform: rotate(-2.2deg); } to { transform: rotate(2.4deg); } }
 
-.root[data-moving="false"] :is(.eyes, .wave, .tail, .wingL, .wingR, .head, .drift, .twinkle, .balloon) {
+.root[data-moving="false"] :is(.eyes, .wave, .tail, .wingL, .wingR, .head, .drift, .twinkle, .balloon, .sway) {
   animation: none;
 }
 
@@ -482,6 +538,33 @@
   animation: none;
 }
 
+/* Lila: terbalik di bulan, lalu berputar dan turun ke atas kue. Titik tengah badannya (150, 190). */
+.perch {
+  fill: #ffe08a;
+  stroke: var(--edge);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  transition: opacity 0.4s ease 0.9s;
+}
+
+.bat {
+  transform: translate(138px, 160px) rotate(180deg) scale(0.6) translate(-150px, -190px);
+}
+
+.sway {
+  transform-origin: 150px 350px;
+  animation: sway 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+@keyframes swoop {
+  0% { transform: translate(138px, 160px) rotate(180deg) scale(0.6) translate(-150px, -190px); }
+  35% { transform: translate(112px, 60px) rotate(285deg) scale(0.78) translate(-150px, -190px); }
+  70% { transform: translate(146px, 84px) rotate(366deg) scale(0.94) translate(-150px, -190px); }
+  100% { transform: translate(138px, 119px) rotate(360deg) scale(0.96) translate(-150px, -190px); }
+}
+
 @keyframes peep {
   0%, 48%, 100% { transform: translateY(0); }
   62%, 84% { transform: translateY(-13px); }
@@ -637,6 +720,27 @@
 .grip { transition: opacity 0.12s linear 0.46s; }
 .cover[data-opened="true"] .grip { opacity: 0; }
 
+.lila .box :is(.wingL, .wingR) { opacity: 1; }
+
+.cover[data-opened="true"] .bat {
+  animation: swoop 1.25s cubic-bezier(0.4, 0.1, 0.3, 1) 0.4s both;
+}
+
+.cover[data-opened="true"] .sway { animation: none; }
+.cover[data-opened="true"] .perch { opacity: 0; }
+
+.cover[data-opened="true"] .bat .wingL { animation: flapL 0.2s ease-in-out infinite alternate; }
+.cover[data-opened="true"] .bat .wingR { animation: flapR 0.2s ease-in-out infinite alternate; }
+
+/* Gambar sendiri: gambarnya diam, hanya berganti saat lilin padam. */
+.before,
+.after { transition: opacity 0.35s ease 0.5s; }
+.after { opacity: 0; }
+.cover[data-opened="true"] .before { opacity: 0; }
+.cover[data-opened="true"] .after { opacity: 1; }
+
+.cover .skyMoon { display: none; }
+
 .cover[data-opened="true"] .iris {
   transform: scale(11);
 }
@@ -698,7 +802,7 @@
   margin-top: calc(var(--w) * 0.6);
 }
 
-.frame > img {
+.frame > img:not(.sticker) {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -744,6 +848,31 @@
   font-family: var(--display), sans-serif;
   font-weight: 700;
   text-anchor: middle;
+}
+
+.ownFrame {
+  --w: min(74vw, 320px, 43svh);
+  margin-top: calc(var(--w) * 0.12);
+}
+
+.topBow {
+  position: absolute;
+  top: -15%;
+  left: 50%;
+  z-index: 1;
+  width: 40%;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.sticker {
+  position: absolute;
+  bottom: -6%;
+  left: -15%;
+  z-index: 2;
+  width: 52%;
+  height: auto;
+  filter: drop-shadow(0 6px 0 rgb(46 31 69 / 0.22));
 }
 
 .solo {
