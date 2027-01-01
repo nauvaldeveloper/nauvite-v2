@@ -42,7 +42,7 @@ Pexels (lisensi Pexels), satu pasangan tanpa hijab, fotografer casper somia. Nam
 
 | File | Sumber |
 |---|---|
-| `gallery1.webp`, `story3.webp`, `mempelai-pria.webp` (dipotong dari foto ini) | https://www.pexels.com/photo/26665088/ |
+| `gallery1.webp`, `story3.webp`, `mempelai-pria.webp`, `mempelai-pria-potret.webp` (dipotong dari foto ini) | https://www.pexels.com/photo/26665088/ |
 | `gallery2.webp` (sampul), `story4.webp`, `og.jpg` | https://www.pexels.com/photo/26665086/ |
 | `gallery3.webp` | https://www.pexels.com/photo/26665087/ |
 | `gallery4.webp` | https://www.pexels.com/photo/26665089/ |
@@ -244,6 +244,9 @@ Folder: `public/templates/india-gulabi/`. Saudara India Mahal untuk pernikahan I
 
 ### Coretan Kita
 Folder: `public/templates/coretan-kita/`, 1 Jan 2027. Coretan spidol hitam dibuat Claude lewat konektor **Figma AI** (gpt-image-2.5-sunburst) dari deskripsi sendiri, tanpa gambar rujukan: pengantin naik vespa, jalan depan rumah, dan 12 coretan kecil. `olah.py` di `aset-mentah/coretan-kita/` (tidak ikut Git) mengubah tintanya jadi topeng transparan supaya bisa diwarnai lewat CSS, membuat dua versi garis untuk efek coretan hidup, dan menyambung ujung gambar jalan. Font Shantell Sans (lisensi OFL).
+
+### Satu Garis
+1 Jan 2027. Gambar garis (dua versi pasangan, pasangan berjalan, cincin, kado, buket, tenda, kamera, surat) dibuat Claude lewat konektor **Figma AI** (gpt-image-2.5-sunburst) dari deskripsi sendiri, tanpa gambar rujukan. `aset-mentah/satu-garis/jalur.py` (tidak ikut Git) mengubahnya jadi jalur SVG berikut urutan menggambarnya di `src/templates/satu-garis/lines.ts`, jadi tema ini tidak punya file gambar di `public/templates`. Font Italiana dan Hanken Grotesk (lisensi OFL).
 
 ### Pengantin bergerak di enam tema adat
 29 Des 2026, dibuat Claude lewat konektor **Figma AI** untuk gaya sampul "Ilustrasi pengantin" di Jawa, Sunda, Minang, Betawi, Batak, dan Bali: `pengantin-pria.webp` dan `pengantin-wanita.webp` di folder tiap tema (wajahnya karangan, bukan wajah klien), `bangunan.webp` (pendopo keraton di Jawa, rumah julang ngapak di Sunda), dan taburan mawar melati bersama di `public/templates/adat/kelopak-lantai.webp`. `*-gerak.png` (peta kain yang bergerak) dan `*-kedip.webp` dibuat lewat kode dengan `aset-mentah/_bersama/olah-pengantin-adat.py` (tidak ikut Git). Rincian busana sebaiknya dicek orang yang paham adatnya: paes dan beskap Jawa, siger Sunda, suntiang Minang, dandanan care haji dan none penganten Betawi, cara memakai ulos Batak, gelungan dan payas Bali.

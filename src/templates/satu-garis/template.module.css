@@ -1,0 +1,532 @@
+/* Tema Satu Garis. Gaya isi ada di ../acara/base.module.css. */
+.root {
+  --paper: #fbfaf7;
+  --pen: #1e1e1e;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --bg: var(--paper);
+  --bg-2: var(--paper);
+  --surface: var(--paper);
+  --ink: var(--pen);
+  --soft: color-mix(in srgb, var(--pen) 78%, var(--paper));
+  --line: color-mix(in srgb, var(--pen) 45%, var(--paper));
+  --accent: var(--pen);
+  --on-accent: var(--paper);
+  --band: var(--pen);
+  --on-band: var(--paper);
+  --display: var(--sg-title);
+  --radius: 4px;
+  --dock-bg: var(--paper);
+  --dock-ink: var(--pen);
+  --dock-line: var(--line);
+  --dock-accent: var(--pen);
+  --dock-radius: 26px;
+  position: relative;
+  overflow-x: clip;
+  font-family: var(--sg-sans), system-ui, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--pen);
+  background: var(--paper);
+}
+
+.root[data-palette="bata"] {
+  --paper: #faf4ec;
+  --pen: #96472b;
+  --soft: color-mix(in srgb, var(--pen) 92%, var(--paper));
+}
+
+.root[data-palette="malam"] {
+  --paper: #1a1e27;
+  --pen: #f2ede2;
+  --error: #ffb4a8;
+}
+
+.root p,
+.root h1,
+.root h2 {
+  margin: 0;
+}
+
+.main {
+  position: relative;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ---------- Garis ---------- */
+.line {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--sw, 4.2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.stroke {
+  stroke-dasharray: 1 2;
+  animation: draw calc(var(--span) * var(--total, 2.8s)) linear calc(var(--wait, 0.2s) + var(--at) * var(--total, 2.8s)) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Di bagian isi, garis mulai digambar saat terlihat */
+[data-visible="false"] .stroke {
+  animation: none;
+  stroke-dashoffset: 1.02;
+}
+
+/* ---------- Sampul ---------- */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: max(26px, 6.4svh) 0 max(24px, 4.6svh);
+  text-align: center;
+}
+
+.kicker {
+  font-size: 15.5px;
+  color: var(--soft);
+}
+
+.faces {
+  --total: 3.4s;
+  --sw: 4;
+  flex: none;
+  width: min(130vw, 59svh, 620px);
+}
+
+.names {
+  display: grid;
+  justify-items: center;
+  font-family: var(--sg-title), serif;
+  font-weight: 400;
+  font-size: min(7.6svh, 74px, calc(min(100vw, 620px) * 1.62 / var(--len)));
+  line-height: 1.06;
+  white-space: nowrap;
+}
+
+.names i {
+  font-style: normal;
+  font-size: 0.56em;
+  line-height: 1.25;
+}
+
+.card {
+  display: grid;
+  justify-items: center;
+  padding: 0 24px;
+  line-height: 1.4;
+}
+
+.card p:first-child {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.guest {
+  max-width: 360px;
+  margin-bottom: 12px !important;
+  font-weight: 600;
+  font-size: clamp(16px, calc(24px - var(--len) * 0.15px), 19px);
+  overflow-wrap: anywhere;
+}
+
+.openButton {
+  min-height: 50px;
+  padding: 10px 32px;
+  border: 1.5px solid var(--pen);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--pen);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.openButton:hover {
+  color: var(--paper);
+  background: var(--pen);
+}
+
+.openButton:focus-visible {
+  outline: 3px solid var(--line);
+  outline-offset: 3px;
+}
+
+.cover :is(.kicker, .names, .card) {
+  animation: appear 1.3s ease both;
+}
+
+.cover .names {
+  animation-delay: 1.2s;
+}
+
+.cover .card {
+  animation-delay: 0.3s;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.cover[data-opened="true"] {
+  pointer-events: none;
+}
+
+.cover[data-opened="true"] :is(.kicker, .names, .card) {
+  animation: vanish 0.55s ease both;
+}
+
+.cover[data-opened="true"] .stroke {
+  animation: leave 0.6s cubic-bezier(0.5, 0, 0.7, 0.6) calc(var(--at) * 0.5s) both;
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes leave {
+  from {
+    stroke-dashoffset: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    stroke-dashoffset: -1.02;
+  }
+}
+
+/* ---------- Halaman pertama ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: max(34px, 6svh);
+  box-sizing: border-box;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 1000px;
+  padding: max(24px, 3.4svh) 0 82px;
+}
+
+.arch {
+  --aw: min(56vw, 232px);
+  position: relative;
+  width: var(--aw);
+  aspect-ratio: 240 / 400;
+}
+
+.arch > .line {
+  --sw: 1.7;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroArch {
+  --aw: min(68vw, 33svh, 340px);
+  flex: none;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.root img:not([class*="bankLogo"]) {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: var(--sg-title), serif;
+  font-size: 150px;
+  line-height: 1;
+  background: color-mix(in srgb, var(--pen) 7%, var(--paper));
+}
+
+.empty .line {
+  --sw: 7;
+  width: 92%;
+}
+
+.heroText {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.heroText > p:first-child {
+  color: var(--soft);
+}
+
+.oneLine {
+  font-family: var(--sg-title), serif;
+  font-weight: 400;
+  font-size: min(6.8svh, 60px, calc(min(100vw, 620px) * 1.78 / var(--all)));
+  line-height: 1.24;
+  white-space: nowrap;
+}
+
+/* Nama panjang dipecah dua baris supaya tetap besar */
+.main .oneLine[data-long="true"] {
+  font-size: min(5.2svh, 46px, calc(min(100vw, 620px) * 1.6 / (var(--len) + 2)));
+}
+
+.oneLine[data-long="true"] span {
+  display: block;
+}
+
+.date {
+  font-size: 17px;
+}
+
+.hero[data-opened="false"] :is(.stroke, .photo, .heroText) {
+  visibility: hidden;
+}
+
+/* Animasi baru dipasang saat dibuka, supaya lengkungannya benar-benar digambar di depan tamu */
+.hero[data-opened="false"] .stroke {
+  animation: none;
+}
+
+.hero[data-opened="true"] {
+  --total: 1.9s;
+  --wait: 0.65s;
+}
+
+.hero[data-opened="true"] .photo {
+  animation: develop 1.6s ease-out 1.6s both;
+}
+
+@keyframes develop {
+  from {
+    opacity: 0;
+    filter: grayscale(1) contrast(0.7) brightness(1.5);
+  }
+}
+
+.hero[data-opened="true"] .heroText {
+  animation: rise 1.2s var(--ease) 2.3s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ---------- Mempelai ---------- */
+.people {
+  display: grid;
+  gap: 78px;
+}
+
+.person {
+  --total: 1.8s;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.person > h2 {
+  margin-top: 52px;
+  font-size: clamp(30px, 8.4vw, 38px) !important;
+}
+
+.person .photo {
+  transition:
+    opacity 1.2s ease 0.5s,
+    scale 1.6s var(--ease) 0.5s;
+}
+
+.person[data-visible="false"] .photo {
+  opacity: 0;
+}
+
+.parents {
+  display: grid;
+  color: var(--soft);
+}
+
+.parents strong {
+  font-weight: 600;
+  color: var(--pen);
+}
+
+.person a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 15.5px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Isi ---------- */
+.art {
+  --sw: 3.6;
+  width: min(112vw, 500px);
+  margin-inline: -60px;
+}
+
+.main h2 {
+  font-size: clamp(32px, 9vw, 40px);
+  text-wrap: balance;
+}
+
+.main .oneLine {
+  font-size: min(6.8svh, 60px, calc(min(100vw, 620px) * 1.78 / var(--all)));
+}
+
+.root :is([data-part="event"], [data-part="gift"], [data-part="story"]) {
+  border: 0;
+  background: none;
+}
+
+.root [data-part="event"] + [data-part="event"],
+.root [data-part="gift"] + [data-part="gift"] {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding-top: 46px;
+}
+
+.root [data-part="event"] > p {
+  font-family: inherit;
+}
+
+.root [data-part="event"] > p[class*="place"] {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.root [data-part="story"] > div {
+  padding-inline: 0;
+  text-align: center;
+}
+
+.root [data-part="story"] h3 {
+  font-size: 29px;
+}
+
+.root [data-part="band"] {
+  --surface: transparent;
+  --ink: var(--paper);
+  --soft: var(--paper);
+  left: 50%;
+  box-sizing: border-box;
+  width: 100vw;
+  margin-left: -50vw;
+  padding-block: 88px min(112vw, 480px);
+  color: var(--paper);
+}
+
+.root [data-part="band"] > div:not(.walk) {
+  max-width: 480px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.root .walk {
+  --total: 3.6s;
+  --sw: 5;
+  position: absolute;
+  right: 0;
+  bottom: 46px;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  overflow: visible;
+}
+
+.walk .line {
+  width: min(168vw, 760px);
+  margin-inline: -50vw;
+}
+
+.root p[class*="salam"] {
+  font-size: 25px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Logo bank berwarna gelap tetap terbaca di latar malam */
+.root[data-palette="malam"] img[class*="bankLogo"] {
+  box-sizing: content-box;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* ---------- Penutup ---------- */
+.footer {
+  padding-top: 40px;
+}
+
+.footerText {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 0 24px 54px;
+  text-align: center;
+}
+
+/* ---------- Gambar langsung utuh ---------- */
+.root[data-drawing="false"] .stroke {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root .stroke,
+  .root :is(.photo, .heroText, .kicker, .names, .card) {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .cover[data-opened="true"] {
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+}

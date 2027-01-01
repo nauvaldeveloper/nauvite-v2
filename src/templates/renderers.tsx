@@ -9,6 +9,7 @@ import PiringanHitam from "./piringan-hitam/Template";
 import Herbarium from "./herbarium/Template";
 import PasarMalam from "./pasar-malam/Template";
 import CoretanKita from "./coretan-kita/Template";
+import SatuGaris from "./satu-garis/Template";
 import DanauAngsa from "./danau-angsa/Template";
 import NegeriRajut from "./negeri-rajut/Template";
 import KacaPatri from "./kaca-patri/Template";
@@ -131,6 +132,8 @@ function Template(props: TemplateProps) {
       return <PasarMalam {...props} />;
     case "coretan-kita":
       return <CoretanKita {...props} />;
+    case "satu-garis":
+      return <SatuGaris {...props} />;
     case "danau-angsa":
       return <DanauAngsa {...props} />;
     case "negeri-rajut":
