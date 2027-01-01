@@ -1,0 +1,819 @@
+/* Tema Coretan Kita: satu warna spidol di atas kertas. Gaya isi ada di ../acara/base.module.css. */
+.root {
+  --paper: #fdfaf4;
+  --pen: #8a1f2d;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --bg: var(--paper);
+  --bg-2: color-mix(in srgb, var(--pen) 6%, var(--paper));
+  --surface: var(--paper);
+  --ink: var(--pen);
+  --soft: color-mix(in srgb, var(--pen) 88%, var(--paper));
+  --line: var(--pen);
+  --accent: var(--pen);
+  --on-accent: var(--paper);
+  --band: var(--pen);
+  --on-band: var(--paper);
+  --error: #b3261e;
+  --display: var(--ck-hand);
+  --radius: 16px;
+  --radius-button: 30px 24px 32px 22px / 24px 32px 22px 30px;
+  --wobbly: 255px 12px 225px 14px / 14px 225px 12px 255px;
+  --dock-bg: var(--paper);
+  --dock-ink: var(--pen);
+  --dock-line: var(--pen);
+  --dock-accent: var(--pen);
+  --dock-radius: 24px;
+  position: relative;
+  overflow-x: clip;
+  font-family: var(--ck-hand), "Comic Sans MS", sans-serif;
+  font-weight: 450;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--pen);
+  background: var(--paper);
+}
+
+.root[data-palette="hijau"] {
+  --paper: #fbfaf3;
+  --pen: #1f5a41;
+}
+
+.root[data-palette="biru"] {
+  --paper: #faf9f5;
+  --pen: #1f3f8f;
+}
+
+.root p,
+.root h1,
+.root h2 {
+  margin: 0;
+}
+
+.main h2,
+.main h3 {
+  font-weight: 800;
+  font-variation-settings: "BNCE" 12;
+  text-wrap: balance;
+}
+
+.sheet {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ---------- Coretan ---------- */
+.doodle {
+  display: block;
+  background: currentColor;
+  -webkit-mask: var(--img) 0 0 / 200% 100% no-repeat;
+  mask: var(--img) 0 0 / 200% 100% no-repeat;
+  animation: redraw 0.64s step-end infinite;
+}
+
+@keyframes redraw {
+  0% {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  50% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+
+[data-visible] .doodle {
+  clip-path: inset(0);
+  transition: clip-path 1.1s cubic-bezier(0.5, 0, 0.3, 1) 0.15s;
+}
+
+[data-visible="false"] .doodle {
+  clip-path: inset(0 100% 0 0);
+}
+
+.scooter {
+  position: relative;
+  animation: bump 0.46s ease-in-out infinite;
+  transform-origin: 30% 100%;
+}
+
+@keyframes bump {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-1.2%) rotate(-0.45deg);
+  }
+  70% {
+    transform: translateY(-0.3%) rotate(0.3deg);
+  }
+}
+
+.scooterBody {
+  position: absolute;
+  inset: 0;
+  background: var(--fill, var(--paper));
+  -webkit-mask: url("/templates/coretan-kita/motor-isi.webp") 0 0 / 100% 100% no-repeat;
+  mask: url("/templates/coretan-kita/motor-isi.webp") 0 0 / 100% 100% no-repeat;
+}
+
+.scooter .doodle {
+  position: relative;
+  width: 100%;
+}
+
+.wind i {
+  position: absolute;
+  top: 46%;
+  left: 2%;
+  width: 11%;
+  height: 2.5px;
+  border-radius: 3px;
+  background: currentColor;
+  animation: wind 0.9s linear infinite;
+}
+
+.wind i:nth-child(2) {
+  top: 56%;
+  left: 12%;
+  width: 7%;
+  animation-delay: -0.4s;
+}
+
+.wind i:nth-child(3) {
+  top: 88%;
+  left: 6%;
+  width: 14%;
+  animation-delay: -0.65s;
+}
+
+@keyframes wind {
+  from {
+    opacity: 0;
+    transform: translateX(60%) scaleX(0.3);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-90%) scaleX(1);
+  }
+}
+
+.streetClip {
+  --tile: calc(var(--sh) * 3.718);
+  position: absolute;
+  right: 0;
+  bottom: -30px;
+  left: 0;
+  height: calc(var(--sh) + 30px);
+  overflow: hidden;
+}
+
+.street,
+.road {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: calc(100% + var(--tile));
+  height: var(--sh);
+  background: currentColor;
+  opacity: 0.62;
+  -webkit-mask: url("/templates/coretan-kita/gang.webp") 0 100% / var(--tile) 100% repeat-x;
+  mask: url("/templates/coretan-kita/gang.webp") 0 100% / var(--tile) 100% repeat-x;
+  animation: drive 17s linear infinite;
+}
+
+@keyframes drive {
+  to {
+    transform: translateX(calc(var(--tile) * -1));
+  }
+}
+
+/* Garis tepi jalan dan garis putus di tengahnya */
+.streetClip::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 28px;
+  left: 0;
+  height: 3px;
+  background: currentColor;
+}
+
+.road {
+  bottom: 4px;
+  height: 3px;
+  opacity: 1;
+  -webkit-mask: linear-gradient(90deg, #000 58%, transparent 0) 0 0 / calc(var(--tile) / 14) 100% repeat-x;
+  mask: linear-gradient(90deg, #000 58%, transparent 0) 0 0 / calc(var(--tile) / 14) 100% repeat-x;
+}
+
+/* ---------- Sampul ---------- */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.coverText {
+  position: absolute;
+  top: max(26px, 6.4svh);
+  right: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.headline {
+  max-width: calc(0.68em * var(--len));
+  font-weight: 800;
+  font-size: min(9.6svh, 88px, calc(min(100vw, 640px) * 1.43 / var(--len)));
+  font-variation-settings:
+    "BNCE" 22,
+    "INFM" 40;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.underline {
+  width: min(58vw, 30svh, 290px);
+  height: 20px;
+  margin: 4px 0 8px;
+}
+
+.underline path,
+.circled path,
+.rope path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.underline path {
+  stroke-dasharray: 1;
+  animation: pen 1s cubic-bezier(0.5, 0, 0.3, 1) 0.5s both;
+}
+
+@keyframes pen {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.coverNames {
+  font-weight: 700;
+  font-size: min(3.6svh, 30px, calc(min(100vw, 560px) * 1.5 / var(--len)));
+  line-height: 1.25;
+}
+
+.coverDate {
+  font-size: clamp(14.5px, 2.1svh, 18px);
+}
+
+.card {
+  position: absolute;
+  right: 0;
+  bottom: max(20px, 3.6svh);
+  left: 0;
+  display: grid;
+  justify-items: center;
+  padding: 0 24px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.guest {
+  max-width: 360px;
+  margin-bottom: 11px !important;
+  font-weight: 800;
+  font-size: clamp(16px, calc(26px - var(--len) * 0.17px), 21px);
+  overflow-wrap: anywhere;
+}
+
+.openButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 9px 28px;
+  border: 0;
+  border-radius: var(--radius-button);
+  font: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--paper);
+  background: var(--pen);
+  cursor: pointer;
+}
+
+.openButton svg {
+  width: 19px;
+  height: 19px;
+}
+
+.openButton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--pen) 45%, transparent);
+  outline-offset: 3px;
+}
+
+.cover > div {
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s ease;
+}
+
+.cover[data-opened="true"] {
+  pointer-events: none;
+}
+
+.cover[data-opened="true"] .coverText {
+  opacity: 0;
+  transform: translateY(-18px);
+}
+
+.cover[data-opened="true"] .card {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* ---------- Halaman pertama ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 1000px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.world {
+  --sh: min(23.5svh, 230px);
+  --rw: min(95vw, 44.5svh, 520px);
+  position: absolute;
+  right: 0;
+  bottom: 112px;
+  left: 0;
+  height: 0;
+  transform: translateY(calc(112px - max(206px, 26.5svh)));
+  transition: transform 1.6s cubic-bezier(0.5, 0, 0.2, 1) 0.9s;
+}
+
+.hero[data-opened="true"] .world {
+  transform: none;
+}
+
+.rider {
+  position: absolute;
+  right: 0;
+  bottom: -17px;
+  left: 0;
+  width: var(--rw);
+  margin: 0 auto;
+}
+
+/* Tali di belakang vespa, terlihat saat vespanya ngebut */
+.tow {
+  position: absolute;
+  top: 73.4%;
+  right: 99%;
+  width: 130vw;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0;
+}
+
+.passer {
+  position: absolute;
+  bottom: -14px;
+  left: 0;
+  width: calc(var(--rw) * 0.56);
+  visibility: hidden;
+}
+
+.hero[data-opened="true"] .rider {
+  animation: leave 1.6s cubic-bezier(0.55, 0, 0.85, 0.5) 0.15s both;
+}
+
+.hero[data-opened="true"] .tow {
+  opacity: 1;
+}
+
+@keyframes leave {
+  18% {
+    transform: translateX(-5%) rotate(-2.4deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.8, 0.6);
+  }
+  99% {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+    transform: translateX(calc(50vw + 60%));
+  }
+}
+
+.hero[data-opened="true"] .passer {
+  animation: pass 17s linear 7s infinite;
+}
+
+@keyframes pass {
+  0% {
+    visibility: visible;
+    transform: translateX(-105%);
+  }
+  62% {
+    visibility: visible;
+    transform: translateX(105vw);
+  }
+  62.1%,
+  100% {
+    visibility: hidden;
+    transform: translateX(105vw);
+  }
+}
+
+/* Foto di tali */
+.rope {
+  --pw: min(52vw, 25.5svh, 250px);
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: calc(var(--pw) * 1.34 + 70px);
+}
+
+.rope > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62px;
+  overflow: visible;
+}
+
+.hang {
+  --x: 0;
+  position: absolute;
+  top: var(--y);
+  left: calc(50% + var(--pw) * (var(--x) - 0.5));
+  width: var(--pw);
+}
+
+.hang[data-place="0"] { --y: 51px; --tilt: -2deg; z-index: 1; }
+.hang[data-place="1"] { --x: 1.03; --y: 9px; --tilt: 4deg; }
+.hang[data-place="2"] { --x: -1.03; --y: 9px; --tilt: -5deg; }
+.hang[data-place="3"] { --x: 2.1; --y: -4px; --tilt: -3deg; }
+.hang[data-place="4"] { --x: -2.1; --y: -4px; --tilt: 4deg; }
+
+@media (min-aspect-ratio: 1/1) {
+  .hang[data-place="1"],
+  .hang[data-place="2"] { --y: 46px; }
+  .hang[data-place="3"],
+  .hang[data-place="4"] { --y: 32px; }
+}
+
+.swing {
+  position: relative;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 0;
+}
+
+.peg {
+  position: absolute;
+  top: -11px;
+  left: calc(50% - 6px);
+  z-index: 1;
+  width: 12px;
+  height: 27px;
+  border-radius: 4px 5px 3px 4px;
+  background: currentColor;
+}
+
+.frame {
+  box-sizing: border-box;
+  padding: 7px;
+  border: 3px solid currentColor;
+  border-radius: var(--wobbly);
+  background: var(--paper);
+}
+
+.frame img,
+.frameDoodle {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 240px 9px 210px 10px / 10px 210px 9px 240px;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.frameDoodle {
+  display: grid;
+  place-items: center;
+}
+
+.root img:not([class*="bankLogo"]) {
+  filter: grayscale(1) contrast(1.06);
+}
+
+.heroText {
+  position: absolute;
+  top: calc(min(52vw, 25.5svh, 250px) * 1.34 + 72px);
+  right: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  padding: 0 14px;
+  z-index: 1;
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(15px, 2.1svh, 18px);
+  line-height: 1.3;
+}
+
+.names {
+  font-weight: 800;
+  font-size: min(7.4svh, 62px, calc(min(100vw, 620px) * 1.5 / var(--len)));
+  font-variation-settings: "BNCE" 18;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.circled {
+  position: relative;
+  margin-top: 8px !important;
+  padding: 11px 30px 12px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.circled svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.circled path {
+  stroke-width: 3;
+  stroke-dasharray: 1;
+}
+
+.hero[data-opened="false"] :is(.rope, .heroText) {
+  visibility: hidden;
+}
+
+.hero[data-opened="true"] .rope {
+  animation: pulled 1.9s cubic-bezier(0.3, 0.45, 0.25, 1) 1s both;
+}
+
+@keyframes pulled {
+  from {
+    transform: translate(calc(-50vw - var(--pw) * 2.75), 34svh) rotate(5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero[data-opened="true"] .swing {
+  animation: swing 3.6s ease-in-out 1.4s both;
+}
+
+.hero[data-opened="true"] .hang:nth-child(odd) .swing {
+  animation-duration: 3.2s;
+}
+
+@keyframes swing {
+  0%,
+  30% {
+    transform: rotate(15deg);
+    animation-timing-function: ease-in-out;
+  }
+  48% {
+    transform: rotate(-11deg);
+  }
+  64% {
+    transform: rotate(6deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(var(--tilt));
+  }
+}
+
+.hero[data-opened="true"] .heroText > * {
+  animation: write 0.9s cubic-bezier(0.5, 0, 0.3, 1) 2.2s both;
+}
+
+.hero[data-opened="true"] .heroText > .names {
+  animation-duration: 1.2s;
+  animation-delay: 2.4s;
+}
+
+.hero[data-opened="true"] .heroText > .circled {
+  animation-delay: 3.1s;
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-20% 100% -20% -5%);
+  }
+  to {
+    clip-path: inset(-20% -5%);
+  }
+}
+
+.hero[data-opened="true"] .circled path {
+  animation: pen 1.1s cubic-bezier(0.5, 0, 0.3, 1) 3.7s both;
+}
+
+/* ---------- Mempelai ---------- */
+.people {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.person {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.person[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.person h2 {
+  font-size: clamp(25px, 7vw, 32px);
+}
+
+.portrait {
+  width: min(66vw, 270px);
+  margin-bottom: 16px;
+  transform: rotate(-1.6deg);
+}
+
+.portrait[data-role="Putri"] {
+  transform: rotate(1.8deg);
+}
+
+.portrait .frameDoodle {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.parents {
+  display: grid;
+}
+
+.person a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.and {
+  font-weight: 800;
+  font-size: 62px;
+  line-height: 1;
+}
+
+/* ---------- Isi ---------- */
+.root [data-part="alt"] {
+  background: none;
+}
+
+.root [data-part="event"],
+.root [data-part="gift"],
+.root [data-part="story"] {
+  border: 2.5px solid currentColor;
+  border-radius: var(--wobbly);
+}
+
+.root [data-part="event"]:nth-child(even),
+.root [data-part="gift"]:nth-child(even),
+.root [data-part="story"]:nth-child(even) {
+  border-radius: 14px 235px 12px 245px / 245px 12px 235px 14px;
+}
+
+.root [data-part="event"] b {
+  font-weight: 800;
+}
+
+.root [data-part="shot"] {
+  border: 2.5px solid currentColor;
+  border-radius: 190px 12px 170px 10px / 10px 170px 12px 190px;
+}
+
+.root [data-part="shot"]:nth-child(even) {
+  border-radius: 12px 180px 10px 190px / 190px 10px 180px 12px;
+}
+
+.root [data-part="band"] {
+  --fill: var(--pen);
+  left: 50%;
+  width: 100vw;
+  box-sizing: border-box;
+  margin-left: -50vw;
+  padding-bottom: 330px;
+}
+
+.root [data-part="band"] span {
+  font-weight: 800;
+}
+
+.root [data-part="band"] > div {
+  max-width: 492px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* ---------- Vespa yang terus jalan ---------- */
+.root .ride {
+  --sh: 190px;
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+  left: 0;
+  max-width: none;
+  height: 0;
+}
+
+.rideScooter {
+  position: absolute;
+  right: 0;
+  bottom: -15px;
+  left: 0;
+  width: min(62vw, 270px);
+  margin: 0 auto;
+}
+
+/* ---------- Penutup ---------- */
+.footer {
+  position: relative;
+  padding-top: 50px;
+}
+
+.footerText {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 0 12px 270px;
+  text-align: center;
+}
+
+.footer .ride {
+  bottom: 190px;
+}
+
+.credit {
+  position: relative;
+  height: 130px;
+  padding-top: 10px;
+}
+
+/* ---------- Gerak dimatikan ---------- */
+.root[data-moving="false"] :is(.doodle, .scooter, .street, .road, .wind i) {
+  animation: none;
+}
+
+.root[data-moving="false"] :is(.passer, .wind) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :is(.doodle, .scooter, .street, .road, .hero *, .underline path) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wind,
+  .passer,
+  .hero[data-opened="true"] .rider {
+    display: none;
+  }
+}

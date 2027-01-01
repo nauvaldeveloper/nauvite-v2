@@ -8,6 +8,8 @@ import KoranPagi from "./koran-pagi/Template";
 import PiringanHitam from "./piringan-hitam/Template";
 import Herbarium from "./herbarium/Template";
 import PasarMalam from "./pasar-malam/Template";
+import CoretanKita from "./coretan-kita/Template";
+import DanauAngsa from "./danau-angsa/Template";
 import NegeriRajut from "./negeri-rajut/Template";
 import KacaPatri from "./kaca-patri/Template";
 import TiketKereta from "./tiket-kereta/Template";
@@ -127,6 +129,10 @@ function Template(props: TemplateProps) {
       return <Herbarium {...props} />;
     case "pasar-malam":
       return <PasarMalam {...props} />;
+    case "coretan-kita":
+      return <CoretanKita {...props} />;
+    case "danau-angsa":
+      return <DanauAngsa {...props} />;
     case "negeri-rajut":
       return <NegeriRajut {...props} />;
     case "kaca-patri":

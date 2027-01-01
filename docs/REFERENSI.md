@@ -158,3 +158,8 @@ Katalog: https://fioricardandgift.com/template (21 template, Rp75.000 dan Rp99.0
 - Kekuatannya: satu tema adalah satu dunia dari satu bahan (benang rajut, lapisan kertas, lukisan), ada jalan ke dalam gambar, dan sesuatu datang mendekat saat dibuka (kereta, mobil bak, perahu).
 - Versi Nauvite: Pasar Malam (tanah liat, bianglala), Negeri Rajut (benang rajut, balon udara di atas lembah sawah lalu menembus awan), Kaca Patri (pintu kaca yang terbuka). Pemilik suka bahan rajut, jadi bahannya boleh dipakai, tapi adegan mereka tidak disalin: kereta dan air terjun, mobil bak berisi labu, masjid dengan mobil pengantin, kastel dan kereta kuda, benang berbentuk hati di antara nama, dan kunci.
 - Jamuan Teh (porselen) sempat dibuat 1 Jan 2027 lalu dibatalkan karena pemilik tidak suka tampilannya.
+- Pemilik suka sekali demo taman air mancur mereka (tpl=c-3e955aa7): cat air lembut, air yang bergerak, kelopak jatuh, burung terbang, bingkai emas. Versi Nauvite: Danau Angsa (danau pagi hari, tirai wisteria, gazebo, dua angsa bertemu). Air mancur, tirai kain, bingkai emas di atas, burung merah muda, dan cerita koinnya tidak dipakai.
+
+## Video undangan coretan dari TikTok @digitalweddinginvitation (1 Jan 2027)
+- Pemilik ingin tema Basic diperbanyak dengan gaya ini: coretan garis satu warna di kertas putih, tulisan spidol, foto hitam putih, banyak ruang kosong, gambar muncul seperti sedang digambar.
+- Versi Nauvite: Coretan Kita (pengantin naik vespa lewat depan rumah, menarik tali berisi foto). Yang tidak disalin: kalimat pembukanya, pasangan menutup wajah dengan foto, dua tangan dengan benang, kalender berlingkar dengan bola disko, dan strip foto miring.

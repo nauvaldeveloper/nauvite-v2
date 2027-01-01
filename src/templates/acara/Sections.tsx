@@ -78,6 +78,7 @@ export function Sections({
   people,
   storyArt,
   giftArt,
+  headArt = {},
 }: {
   invitation: PublicInvitation;
   guestName: string | null;
@@ -101,6 +102,8 @@ export function Sections({
   /** Gambar di atas judul cerita dan kado, menggantikan hiasan kecil. */
   storyArt?: ReactNode;
   giftArt?: ReactNode;
+  /** Gambar di atas judul bagian lain. */
+  headArt?: { events?: ReactNode; gallery?: ReactNode; rsvp?: ReactNode };
 }) {
   const { content, slug } = invitation;
   const child = content.couple.groom;
@@ -194,7 +197,7 @@ export function Sections({
 
       {content.events.length > 0 ? (
         <section id="acara" className={b.section}>
-          {heading(text.events)}
+          {heading(text.events, headArt.events)}
           <div className={b.events}>
             {content.events.map((event, i) => (
               <EventCard key={i} event={event} title={title} />
@@ -205,7 +208,7 @@ export function Sections({
 
       {content.gallery.length > 0 ? (
         <section id="galeri" className={`${b.section} ${b.alt}`} data-part="alt">
-          {heading(text.gallery)}
+          {heading(text.gallery, headArt.gallery)}
           <div className={b.gallery} data-count={content.gallery.length % 2 ? "ganjil" : "genap"}>
             {content.gallery.map((src, i) => (
               <Reveal key={i} className={`${b.shot} ${b.reveal}`} data-part="shot">
@@ -268,7 +271,7 @@ export function Sections({
       ) : null}
 
       <section id="ucapan" className={`${b.section} ${b.alt}`} data-part="alt">
-        {heading(text.rsvp)}
+        {heading(text.rsvp, headArt.rsvp)}
         <p className={b.lead}>{text.rsvpLead}</p>
         <div className={b.formBox}>
           <WishForm

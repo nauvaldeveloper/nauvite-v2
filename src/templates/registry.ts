@@ -22,6 +22,8 @@ import koranPagi from "./koran-pagi/manifest";
 import piringanHitam from "./piringan-hitam/manifest";
 import herbarium from "./herbarium/manifest";
 import pasarMalam from "./pasar-malam/manifest";
+import coretanKita from "./coretan-kita/manifest";
+import danauAngsa from "./danau-angsa/manifest";
 import negeriRajut from "./negeri-rajut/manifest";
 import kacaPatri from "./kaca-patri/manifest";
 import tiketKereta from "./tiket-kereta/manifest";
@@ -80,6 +82,8 @@ export const TEMPLATES = [
   kainSarung,
   tiupLilin,
   temanPesta,
+  danauAngsa,
+  coretanKita,
   negeriRajut,
   pasarMalam,
   kacaPatri,
