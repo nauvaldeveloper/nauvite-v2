@@ -21,11 +21,11 @@ const GROUPS: Group[] = [
 ];
 
 /** Urutan teratas di "Foto dan cerita", pilihan pemilik. Tema lain menyusul di belakangnya. */
-const PHOTO_FIRST = ["coretan-kita", "satu-garis", "danau-angsa", "negeri-rajut", "royal-gold", "solid-editorial", "sampul-majalah", "paspor-cinta"];
+const PHOTO_FIRST = ["coretan-kita", "satu-garis", "danau-angsa", "malam-teratai", "rumah-kaca", "kotak-cincin", "negeri-rajut", "royal-gold", "solid-editorial", "sampul-majalah", "paspor-cinta"];
 const photoRank = (t: CatalogItem) => (PHOTO_FIRST.includes(t.id) ? PHOTO_FIRST.indexOf(t.id) : PHOTO_FIRST.length);
 
 /** Tema yang dipajang besar di awal. */
-const TOP = ["danau-angsa", "satu-garis", "negeri-rajut", "coretan-kita", "pasar-malam", "kaca-patri"];
+const TOP = ["danau-angsa", "malam-teratai", "rumah-kaca", "kotak-cincin", "satu-garis", "negeri-rajut"];
 
 const INCLUDED = [
   ["Nama setiap tamu", "Tertulis di sampul undangan yang mereka terima."],

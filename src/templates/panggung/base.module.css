@@ -1,0 +1,422 @@
+/*
+ * Kerangka tema panggung (lihat Stage.tsx). Bagian isi memakai ../acara/base.module.css.
+ * --cw lebar panggung, --hh tingginya, --ih tinggi gambar adegan 9:16 yang menutupi panggung.
+ * Benda di dalam .plate memakai persen dari gambar itu, jadi selalu pas di tempatnya.
+ */
+.root {
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --cw: min(100vw, 540px);
+  --hh: max(600px, 100svh);
+  --ih: max(var(--hh), calc(var(--cw) * 1.7778));
+  /* letak tepi atas gambar: kalau terpotong, yang dipertahankan bagian atasnya */
+  --pt: calc((var(--hh) - var(--ih)) * 0.3);
+  --tail: 220px;
+  --dock-bg: var(--surface);
+  --dock-ink: var(--ink);
+  --dock-line: var(--line);
+  --dock-accent: var(--accent);
+  --dock-radius: 24px;
+  position: relative;
+  isolation: isolate;
+  font-family: var(--sans), system-ui, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.root p,
+.root h1,
+.root h2 {
+  margin: 0;
+}
+
+.root i {
+  font-style: normal;
+}
+
+.main {
+  position: relative;
+  max-width: 540px;
+  margin: 0 auto;
+  overflow: clip;
+  background: var(--bg);
+}
+
+@media (min-width: 620px) {
+  /* Layar laptop pendek: gambarnya dikecilkan supaya adegannya tetap terlihat utuh, tepinya memudar ke latar */
+  .root {
+    --cw: min(540px, max(370px, calc(var(--hh) * 0.64)));
+  }
+  .plate {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--edge, 13%) calc(100% - var(--edge, 13%)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--edge, 13%) calc(100% - var(--edge, 13%)), transparent);
+  }
+  .root::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--side) 50% 50% / cover;
+  }
+  .hero {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade, 110px) calc(100% - var(--fade, 110px)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade, 110px) calc(100% - var(--fade, 110px)), transparent);
+  }
+  /* Alas kolom isi: muncul pelan di ujung adegan, dan sisinya memudar ke latar supaya tidak tampak seperti balok */
+  .shore,
+  .root::after {
+    --soft: linear-gradient(
+      90deg,
+      transparent calc(50% - 460px),
+      color-mix(in srgb, var(--bg) 22%, transparent) calc(50% - 400px),
+      color-mix(in srgb, var(--bg) 72%, transparent) calc(50% - 320px),
+      var(--bg) calc(50% - 268px) calc(50% + 268px),
+      color-mix(in srgb, var(--bg) 72%, transparent) calc(50% + 320px),
+      color-mix(in srgb, var(--bg) 22%, transparent) calc(50% + 400px),
+      transparent calc(50% + 460px)
+    );
+    content: "";
+    position: absolute;
+    right: 0;
+    left: 0;
+    z-index: -1;
+    background: var(--soft);
+  }
+  .shore {
+    top: calc(var(--hh) * 0.72);
+    height: calc(var(--hh) * 0.28 + var(--tail));
+    -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / 50%) 55%, #000);
+    mask-image: linear-gradient(transparent, rgb(0 0 0 / 50%) 55%, #000);
+  }
+  .root::after {
+    top: calc(var(--hh) + var(--tail));
+    bottom: 0;
+  }
+  /* Gambar di bagian bawah selebar kolom isi, tidak ikut ukuran panggung di layar pendek */
+  .main > :not(.hero) {
+    --cw: 540px;
+    --hh: 860px;
+    --ih: 960px;
+    --pt: -30px;
+  }
+  /* Tepi bagian yang berwarna lain ikut memudar ke warna alas */
+  .main::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--hh) + var(--tail));
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--bg), transparent 30px calc(100% - 30px), var(--bg));
+    pointer-events: none;
+  }
+  .main {
+    background: none;
+  }
+}
+
+.shore {
+  pointer-events: none;
+}
+
+/* ---------- Adegan ---------- */
+/* Setelah satu layar penuh, adegannya masih berlanjut sejauh --tail lalu melebur ke warna isi. */
+.hero {
+  position: relative;
+  height: calc(var(--hh) + var(--tail));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--melt, calc(var(--tail) * 0.9));
+  /* dua gradasi sederhana yang ditumpuk: gradasi dengan banyak titik warna membuat gulir pertama tersendat di HP */
+  background: linear-gradient(transparent, var(--bg) 94%), linear-gradient(transparent 36%, var(--bg) 94%);
+  pointer-events: none;
+}
+
+.gauge {
+  position: absolute;
+  height: var(--hh);
+  visibility: hidden;
+}
+
+.plate {
+  position: absolute;
+  top: var(--pt);
+  left: 50%;
+  width: calc(var(--ih) * 0.5625);
+  height: var(--ih);
+  margin-left: calc(var(--ih) * -0.28125);
+}
+
+.plate > img:first-child {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Lanjutan gambar di bawah adegan: gambar yang sama dicerminkan, jadi sambungannya tidak terlihat */
+.mirror {
+  top: calc(var(--pt) + var(--ih) - 1px);
+  transform: scaleY(-1);
+}
+
+.initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12em;
+  width: 100%;
+  height: 100%;
+  font-family: var(--script), cursive;
+  font-size: calc(var(--cw) * 0.175);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.initials i {
+  font-size: 0.5em;
+  color: var(--gold);
+}
+
+/* ---------- Sampul ---------- */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  transition: opacity 0.6s ease;
+}
+
+.cover[data-opened="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.coverHead {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.card {
+  position: absolute;
+  right: 0;
+  bottom: max(22px, 3.6svh);
+  left: 0;
+  display: grid;
+  justify-items: center;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 250px;
+  max-width: min(86vw, 400px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.card .guest {
+  margin: 2px 0 12px;
+  font-family: var(--display), Georgia, serif;
+  font-size: clamp(18px, calc(28px - var(--len) * 0.2px), 25px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.openButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 9px 28px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--on-accent);
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.openButton svg {
+  width: 19px;
+  height: 19px;
+}
+
+.openButton:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.kicker,
+.date {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.names {
+  display: grid;
+  justify-items: center;
+  font-weight: 400;
+  line-height: 1.02;
+  white-space: nowrap;
+}
+
+.oneLine {
+  font-family: var(--script), cursive;
+  font-weight: 400;
+  font-size: min(58px, calc(var(--hh) * 0.084), calc(var(--cw) * 2.05 / var(--all)));
+  line-height: 1.16;
+  white-space: nowrap;
+}
+
+/* ---------- Halaman pertama ---------- */
+.heroText {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+  opacity: 0;
+}
+
+.hero[data-opened="true"] .heroText {
+  animation: rise 1.3s var(--ease) var(--text-at, 2.6s) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Mempelai ---------- */
+.people {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+}
+
+.person {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.person[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.person h2 {
+  font-size: clamp(25px, 7vw, 32px);
+}
+
+.parents {
+  display: grid;
+  color: var(--soft);
+}
+
+.parents strong {
+  color: var(--ink);
+}
+
+.person a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.portrait {
+  position: relative;
+  width: min(72vw, 290px);
+  margin-bottom: 14px;
+}
+
+.portraitPhoto {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.portraitLetter {
+  display: grid;
+  place-items: center;
+  font-family: var(--script), cursive;
+  font-size: 130px;
+  line-height: 1;
+  color: var(--accent);
+  background: var(--surface);
+}
+
+.and {
+  font-family: var(--script), cursive;
+  font-size: 62px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* ---------- Penutup ---------- */
+.footerScene {
+  position: relative;
+  box-sizing: border-box;
+  height: 760px;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+
+.footerText {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 84px 24px 0;
+  font-weight: 600;
+}
+
+/* ---------- Gerak dimatikan ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .root :is(.hero *, .footer *) {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .person {
+    transition: none;
+  }
+}

@@ -236,6 +236,13 @@ Folder: `public/templates/india-gulabi/`. Saudara India Mahal untuk pernikahan I
 - `public/templates/danau-angsa/`: lukisan cat air (danau tegak dan lebar, gazebo, dua pasang mempelai, angsa, wisteria, bunga tepi danau, medali nama (juga versi bolong di tengah, `medali-bingkai`, untuk peralihan nama ke foto), bingkai jendela, tangga batu, hiasan, kupu-kupu, perahu kado, surat). Riak air, kelopak, dan pantulan dibuat lewat CSS.
 - `public/templates/kaca-patri/`: kaca patri (latar, daun pintu, lengkung, masjid, gereja, dua pasang mempelai, merpati, bunga depan).
 
+### Tema panggung: Malam Teratai, Rumah Kaca, Kotak Cincin
+1 Jan 2027. Semua gambar dibuat Claude dari deskripsi sendiri, tanpa gambar dari situs lain: gambar utama (kolam, rumah kaca luar dan dalam, kotak cincin tertutup dan terbuka, bingkai anggrek) lewat konektor **Canva AI**, sedangkan kelopak, rumpun teratai, lilin, dan hiasan teratai lewat konektor **Figma AI** (gpt-image-2.5-sunburst). File mentah dan `olah.py` ada di `aset-mentah/<id tema>/` (tidak ikut Git). Kerangka bersamanya di `src/templates/panggung/`.
+
+- `public/templates/malam-teratai/`: bunga yang mekar disusun dari satu gambar kelopak yang diputar lewat CSS. `kuncup.webp` adalah potongan gambar kolam versi berkuncup.
+- `public/templates/rumah-kaca/`: daun pintu dipotong dari gambar luarnya, `luar.webp` berlubang di pintunya. Kupu-kupu diwarnai ulang dari Danau Angsa.
+- `public/templates/kotak-cincin/`: tutup kotak dipotong dari gambar terbuka dan tertutup. Tekstur beludru dibuat lewat kode. Hiasan cincin adalah SVG buatan sendiri.
+
 ### Coretan Kita
 Folder: `public/templates/coretan-kita/`, 1 Jan 2027. Coretan spidol hitam dibuat Claude lewat konektor **Figma AI** (gpt-image-2.5-sunburst) dari deskripsi sendiri, tanpa gambar rujukan: pengantin naik vespa, jalan depan rumah, dan 12 coretan kecil. `olah.py` di `aset-mentah/coretan-kita/` (tidak ikut Git) mengubah tintanya jadi topeng transparan supaya bisa diwarnai lewat CSS, membuat dua versi garis untuk efek coretan hidup, dan menyambung ujung gambar jalan. Font Shantell Sans (lisensi OFL).
 

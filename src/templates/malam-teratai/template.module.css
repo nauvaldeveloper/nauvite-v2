@@ -1,0 +1,508 @@
+/* Tema Malam Teratai. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #0f2c3f;
+  --bg-2: #153a51;
+  --surface: #1b455e;
+  --ink: #f8efe0;
+  --soft: #c6d3d8;
+  --line: #3d6a80;
+  --accent: #f3d9a6;
+  --on-accent: #17303d;
+  --band: #0f2c3f;
+  --on-band: #f8efe0;
+  --gold: #f0c98a;
+  --error: #ffb4a6;
+  --radius: 22px;
+  --side: url("/templates/malam-teratai/samping.webp");
+  --text-at: 2.9s;
+  --tail: 210px;
+  --melt: 230px;
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="cover-head"] {
+  top: max(22svh, 150px);
+  color: #f6ead6;
+  text-shadow: 0 2px 16px rgb(8 24 40 / 70%);
+}
+
+.theme [data-el="names"] {
+  font-family: var(--script), cursive;
+  color: #fff3e2;
+}
+
+.theme [data-el="names"] i {
+  color: var(--gold);
+}
+
+.theme [data-el="cover-head"] [data-el="names"] {
+  font-size: min(calc(var(--cw) * 0.205), 11svh, calc(var(--cw) * 1.5 / var(--len)));
+  line-height: 0.96;
+}
+
+.theme [data-el="cover-head"] [data-el="names"] i {
+  font-size: 0.62em;
+}
+
+.theme [data-el="card"] {
+  text-shadow: 0 1px 10px #0a1c2a, 0 0 4px #0a1c2a;
+}
+
+.theme [data-el="card"] button {
+  text-shadow: none;
+  box-shadow: 0 6px 22px rgb(6 20 32 / 45%);
+}
+
+.theme [data-el="hero-text"] {
+  top: calc(var(--hh) * 0.215);
+  text-shadow: 0 2px 14px rgb(8 24 40 / 75%);
+}
+
+/* ---------- Kolam ---------- */
+.pond {
+  pointer-events: none;
+}
+
+.water {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent 49%, #000 56%), repeating-linear-gradient(#000 0 2px, transparent 5px 9px, #000 12px);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent 49%, #000 56%), repeating-linear-gradient(#000 0 2px, transparent 5px 9px, #000 12px);
+  mask-composite: intersect;
+}
+
+.water img {
+  position: absolute;
+  inset: 0 -8px;
+  width: 100%;
+  height: 100%;
+  animation: wobble 4.6s ease-in-out infinite alternate;
+}
+
+@keyframes wobble {
+  from {
+    transform: translateX(-4px);
+  }
+  to {
+    transform: translateX(4px);
+  }
+}
+
+.bud {
+  position: absolute;
+  top: 57.81%;
+  left: 19.44%;
+  width: 61.11%;
+  height: 30.21%;
+}
+
+.budLight {
+  position: absolute;
+  top: 60%;
+  left: 36%;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 196 / 95%), rgb(255 205 160 / 42%) 42%, transparent);
+  z-index: 2;
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.flame {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--ih) * 0.13 * var(--s));
+  aspect-ratio: 1;
+  margin: calc(var(--ih) * -0.065 * var(--s));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 226 160 / 80%), rgb(255 170 80 / 26%) 40%, transparent);
+  animation: flicker 2.3s ease-in-out var(--d) infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  22% {
+    opacity: 0.85;
+  }
+  41% {
+    opacity: 0.55;
+  }
+  63% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.6;
+  }
+}
+
+/* ---------- Bunga ---------- */
+/* Titik (0,0) bunga = pangkal kelopaknya. --u = tinggi foto. */
+.flower {
+  --u: min(calc(var(--cw) * 0.88), calc((var(--hh) * 0.65 - 130px) / 1.13));
+  --pw: calc(var(--u) * 0.75);
+  position: absolute;
+  top: calc(var(--hh) * 0.865);
+  left: 50%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+/* Saat masih kuncup, ukurannya dan letaknya sama dengan kuncup di gambar kolam (pangkalnya di 72,4%). */
+.theme [data-opened="true"] .flower {
+  --from-y: calc(var(--pt) + var(--ih) * 0.724 - var(--hh) * 0.865);
+  animation:
+    show 0.35s ease 0.5s both,
+    grow 2.3s cubic-bezier(0.45, 0.02, 0.2, 1) 0.45s both;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: translateY(var(--from-y)) scale(0.24);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.petal {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--u) * var(--l) * -0.31);
+  width: calc(var(--u) * var(--l) * 0.62);
+  aspect-ratio: 420 / 676;
+  transform: rotate(var(--a)) scaleY(var(--q));
+  transform-origin: 50% 97%;
+}
+
+.petal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.theme [data-opened="true"] .petal {
+  animation: unfold 1.75s cubic-bezier(0.4, 0.02, 0.18, 1) calc(0.8s + var(--i) * 0.12s) both;
+}
+
+@keyframes unfold {
+  from {
+    transform: rotate(var(--c)) scaleY(1);
+  }
+}
+
+.photo {
+  position: absolute;
+  bottom: calc(var(--u) * 0.13);
+  left: calc(var(--pw) / -2);
+  width: var(--pw);
+  height: var(--u);
+}
+
+.photo > * {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #ffe9c4;
+  border-radius: 50% 50% 46% 46% / 42% 42% 30% 30%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: linear-gradient(#1f5672, #163b52);
+}
+
+.theme [data-opened="true"] .photo {
+  animation: emerge 1.9s cubic-bezier(0.3, 0.1, 0.15, 1) 1.15s both;
+}
+
+@keyframes emerge {
+  from {
+    opacity: 0;
+    transform: translateY(28%) scale(0.3);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.halo {
+  position: absolute;
+  bottom: calc(var(--u) * -0.1);
+  left: calc(var(--u) * -0.85);
+  width: calc(var(--u) * 1.7);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 224 165 / 60%), rgb(255 190 170 / 22%) 55%, transparent);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.theme [data-opened="true"] .bud {
+  animation: leave 0.5s ease 0.5s both;
+}
+
+/* Cahaya kuncup menyala sebentar, menutupi pergantian kuncup gambar ke kelopak yang bisa bergerak */
+.theme [data-opened="true"] .budLight {
+  animation: flare 1.5s ease-in-out both;
+}
+
+@keyframes flare {
+  0% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+.leaves {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  width: calc(var(--cw) * 1.14);
+  height: auto;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.theme [data-el="hero"] .leaves {
+  bottom: calc(var(--tail) - var(--hh) * 0.045);
+  transform: translateY(105%);
+}
+
+.theme [data-opened="true"] .leaves {
+  animation: leavesUp 2s cubic-bezier(0.25, 0.7, 0.2, 1) 1.3s both;
+}
+
+@keyframes leavesUp {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Kunang-kunang ---------- */
+.fireflies {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fireflies i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff2c4 18%, rgb(255 205 110 / 65%) 34%, transparent);
+  animation:
+    drift var(--t, 13s) ease-in-out var(--d) infinite,
+    blink 3.4s ease-in-out var(--d) infinite;
+}
+
+.fireflies i:nth-child(1) { --x: 10%; --y: 42%; --d: -1s; }
+.fireflies i:nth-child(2) { --x: 24%; --y: 30%; --d: -4s; --t: 17s; }
+.fireflies i:nth-child(3) { --x: 82%; --y: 36%; --d: -2.5s; }
+.fireflies i:nth-child(4) { --x: 70%; --y: 46%; --d: -6s; --t: 15s; }
+.fireflies i:nth-child(5) { --x: 91%; --y: 52%; --d: -3s; }
+.fireflies i:nth-child(6) { --x: 5%; --y: 58%; --d: -7.5s; --t: 18s; }
+.fireflies i:nth-child(7) { --x: 38%; --y: 47%; --d: -5.2s; }
+.fireflies i:nth-child(8) { --x: 60%; --y: 25%; --d: -8.3s; --t: 16s; }
+.fireflies i:nth-child(9) { --x: 16%; --y: 74%; --d: -2s; }
+.fireflies i:nth-child(10) { --x: 86%; --y: 72%; --d: -9s; --t: 14s; }
+.fireflies i:nth-child(11) { --x: 48%; --y: 16%; --d: -3.8s; --t: 19s; }
+.fireflies i:nth-child(12) { --x: 30%; --y: 86%; --d: -6.6s; }
+.fireflies i:nth-child(13) { --x: 74%; --y: 88%; --d: -1.7s; --t: 15s; }
+.fireflies i:nth-child(14) { --x: 94%; --y: 20%; --d: -5s; }
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(26px, -22px);
+  }
+  50% {
+    transform: translate(6px, -46px);
+  }
+  75% {
+    transform: translate(-22px, -16px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Isi ---------- */
+.theme [data-el="main"] :is(h2, h3) {
+  color: #fff3e2;
+}
+
+.mark {
+  width: min(58vw, 230px);
+  height: auto;
+}
+
+.candle {
+  width: 130px;
+  height: auto;
+  filter: drop-shadow(0 0 26px rgb(255 196 100 / 45%));
+}
+
+.theme [data-el="portrait-photo"] {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #ffe9c4;
+  box-sizing: border-box;
+  box-shadow: 0 0 46px 6px rgb(255 232 190 / 30%);
+}
+
+.theme [data-el="portrait"] {
+  margin-bottom: 44px;
+}
+
+.portraitLotus {
+  position: absolute;
+  bottom: -36px;
+  left: 4%;
+  width: 92%;
+  height: auto;
+}
+
+.theme [data-part="alt"] {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 90px 250px;
+  background: linear-gradient(var(--bg), #184660 130px calc(100% - 200px), var(--bg));
+}
+
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -14px;
+  left: 0;
+  z-index: -1;
+  height: 250px;
+  background: url("/templates/malam-teratai/rumpun.webp") 50% 100% / auto 232px no-repeat;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 96%);
+  mask-image: linear-gradient(#000 55%, transparent 96%);
+}
+
+.theme [data-part="band"] {
+  isolation: isolate;
+  padding-block: 90px 110px;
+}
+
+.bandArt,
+.footerArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bandArt {
+  -webkit-mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent);
+  mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent);
+}
+
+.bandArt .pond {
+  top: auto;
+  bottom: -120px;
+}
+
+.theme [data-part="band"] h2 {
+  text-shadow: 0 2px 16px rgb(8 24 40 / 80%);
+}
+
+.theme [data-part="event"],
+.theme [data-part="gift"] {
+  border-color: rgb(240 201 138 / 65%);
+  outline: 1px solid rgb(240 201 138 / 28%);
+  outline-offset: -8px;
+  padding: 40px 26px 36px;
+}
+
+.theme [data-part="gift"] img {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #fffaf0;
+}
+
+.theme [data-el="footer"] {
+  background: var(--bg);
+}
+
+.footerArt {
+  -webkit-mask-image: linear-gradient(transparent, #000 170px calc(100% - 70px), transparent);
+  mask-image: linear-gradient(transparent, #000 170px calc(100% - 70px), transparent);
+}
+
+.footerArt .pond {
+  top: 0;
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 200px;
+  text-shadow: 0 2px 14px rgb(8 24 40 / 85%);
+}
+
+.theme[data-moving="false"] :is(.water img, .budLight, .flame, .petal img, .halo) {
+  animation: none;
+}
+
+.theme[data-moving="false"] .fireflies {
+  display: none;
+}

@@ -1,0 +1,493 @@
+/* Tema Kotak Cincin. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #f7f2e9;
+  --bg-2: #ece4d6;
+  --surface: #fffcf5;
+  --ink: #2a3d33;
+  --soft: #6b6455;
+  --line: #ddcfae;
+  --accent: #1f4a38;
+  --on-accent: #f7efdd;
+  --band: #14442f;
+  --on-band: #f7efdd;
+  --gold: #a67c2e;
+  --radius: 8px;
+  --tail: calc(var(--hh) * 0.19 + 130px);
+  --melt: 190px;
+  --side: url("/templates/kotak-cincin/samping.webp");
+  --text-at: 2.7s;
+  --octagon: polygon(22% 0, 78% 0, 100% 19%, 100% 81%, 78% 100%, 22% 100%, 0 81%, 0 19%);
+}
+
+
+@media (min-width: 620px) {
+  .theme {
+    --fade: 46px;
+  }
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="cover-head"] {
+  top: max(28px, 8.4svh);
+  gap: 8px;
+  color: #5b5140;
+}
+
+.theme [data-el="names"] {
+  font-family: var(--display), Georgia, serif;
+  color: #1f4a38;
+}
+
+.theme [data-el="names"] i {
+  font-family: var(--script), cursive;
+  color: var(--gold);
+}
+
+.theme [data-el="cover-head"] [data-el="names"] {
+  font-size: min(calc(var(--cw) * 0.15), 8svh, calc(var(--cw) * 1.25 / var(--len)));
+  line-height: 1.08;
+}
+
+.theme [data-el="cover-head"] [data-el="names"] i {
+  font-size: 0.78em;
+  line-height: 0.95;
+}
+
+.theme :is([data-el="hero-text"], [data-el="footer-text"]) [data-el="names"] {
+  font-size: min(42px, calc(var(--hh) * 0.064), calc(var(--cw) * 1.5 / var(--all)));
+}
+
+.theme [data-el="card"] {
+  color: #4d4536;
+}
+
+.theme [data-el="card"] p {
+  text-shadow: 0 0 10px #f7f2e9, 0 0 4px #f7f2e9;
+}
+
+/* Layar pendek: tulisan tamu jatuh di atas kotaknya, jadi diberi alas */
+@media (max-height: 810px) {
+  .theme [data-el="card"] {
+    padding: 14px 28px 18px;
+    border-radius: 22px;
+    background: rgb(252 248 240 / 94%);
+    box-shadow: 0 10px 26px rgb(50 40 20 / 24%);
+  }
+}
+
+.theme [data-el="hero-text"] {
+  top: max(20px, calc(var(--hh) * 0.04));
+  color: #4d4536;
+}
+
+/* ---------- Kotak ---------- */
+/*
+ * Meja digambar langsung sebesar tampilan akhirnya (1,84 kali gambar penuh), lalu diperkecil selama kotaknya
+ * masih tertutup. Jadi setelah terbuka tidak ada lagi pembesaran yang menempel, dan gambarnya diam saat digulir.
+ * Titik putarnya puncak tutup kotak: 50,1% dan 35,4% dari gambar.
+ */
+.table {
+  --lid-top: max(150px, calc(var(--hh) * 0.19));
+  top: calc(var(--lid-top) - var(--ih) * 0.65136);
+  width: calc(var(--ih) * 1.035);
+  height: calc(var(--ih) * 1.84);
+  margin-left: calc(var(--ih) * -0.5175);
+  transform-origin: 50.1% 35.4%;
+}
+
+.theme [data-opened="false"] .table {
+  transform: translateY(calc(var(--pt) + var(--ih) * 0.354 - var(--lid-top))) scale(0.54348);
+}
+
+.theme [data-opened="true"] .table {
+  animation: nearer 2.9s cubic-bezier(0.5, 0, 0.2, 1) 0.7s backwards;
+}
+
+@keyframes nearer {
+  from {
+    transform: translateY(calc(var(--pt) + var(--ih) * 0.354 - var(--lid-top))) scale(0.54348);
+  }
+}
+
+.closed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.closedLid {
+  position: absolute;
+  top: 55.21%;
+  left: 27.41%;
+  width: 45.74%;
+  height: 12.08%;
+  transform-origin: 50% 20%;
+}
+
+/* Tutup rapat terangkat dan menipis, lalu tutup yang terbuka tegak di belakangnya */
+.theme [data-opened="true"] .closedLid {
+  animation: liftLid 0.75s cubic-bezier(0.5, 0, 0.8, 0.5) 0.3s both;
+}
+
+@keyframes liftLid {
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-34%) scaleY(0.34);
+  }
+}
+
+.theme [data-opened="true"] .closed {
+  animation: vanish 0.35s ease 0.35s both;
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.lid {
+  position: absolute;
+  top: 35.42%;
+  left: 30%;
+  width: 40.19%;
+  height: 22.19%;
+  transform-origin: 50% 100%;
+}
+
+.theme [data-opened="false"] .lid {
+  visibility: hidden;
+}
+
+.theme [data-opened="true"] .lid {
+  animation: standLid 1.15s cubic-bezier(0.15, 0.6, 0.25, 1) 0.9s both;
+}
+
+@keyframes standLid {
+  from {
+    opacity: 0;
+    transform: scaleY(0.06);
+  }
+  14% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lid > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Panel satin di balik tutup, tempat fotonya terpasang */
+.photo {
+  position: absolute;
+  top: 16.6%;
+  left: 11.6%;
+  width: 77.4%;
+  height: 70.5%;
+  clip-path: polygon(16.5% 0, 83.5% 0, 100% 18.5%, 100% 84%, 83% 100%, 17% 100%, 0 84%, 0 18.5%);
+}
+
+.photo > * {
+  width: 100%;
+  height: 100%;
+}
+
+.photo > img {
+  display: block;
+  object-fit: cover;
+  object-position: 50% 26%;
+}
+
+.photo > p {
+  font-size: calc(var(--ih) * 0.092);
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(60 40 10 / 22%), transparent 12% 84%, rgb(255 226 160 / 30%));
+}
+
+.theme [data-opened="true"] .photo {
+  animation: reveal 1.1s ease 1.5s both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Cahaya dari dalam kotak */
+.glow {
+  position: absolute;
+  top: 41%;
+  left: 15%;
+  width: 70%;
+  aspect-ratio: 1.15;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 244 214 / 95%), rgb(255 222 158 / 50%) 32%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme [data-opened="true"] .glow {
+  animation: burst 1.7s ease-in-out 0.35s both;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.3, 0.12);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(0.95, 0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25, 1);
+  }
+}
+
+.shine {
+  position: absolute;
+  top: 54%;
+  left: 36%;
+  width: 28%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 186 / 75%), transparent);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Kilau di kedua cincin */
+.glint {
+  position: absolute;
+  top: 58.9%;
+  width: 4.5%;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(transparent 47%, #fffdf2 49% 51%, transparent 53%),
+    linear-gradient(90deg, transparent 47%, #fffdf2 49% 51%, transparent 53%);
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  opacity: 0;
+}
+
+.glintLeft {
+  left: 40.8%;
+}
+
+.glintRight {
+  left: 54.4%;
+}
+
+.theme [data-opened="true"] .glint {
+  animation: sparkle 4.5s ease-in-out 2.6s infinite;
+}
+
+.theme [data-opened="true"] .glintRight {
+  animation-delay: 4.3s;
+}
+
+@keyframes sparkle {
+  0%,
+  34%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1.3) rotate(24deg);
+  }
+}
+
+/* ---------- Kelopak ---------- */
+.petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petals i {
+  position: absolute;
+  top: -30px;
+  left: var(--x);
+  width: var(--s, 16px);
+  height: calc(var(--s, 16px) * 1.25);
+  border-radius: 72% 22% 78% 34%;
+  background: linear-gradient(140deg, #fffefa, #f0e4cc 78%, #dfcfae);
+  box-shadow: 0 3px 6px rgb(90 70 40 / 18%);
+  animation: fall var(--t, 17s) linear var(--d, 0s) infinite;
+}
+
+.petals i:nth-child(1) { --x: 8%; --d: -3s; }
+.petals i:nth-child(2) { --x: 21%; --t: 21s; --d: -11s; --s: 12px; }
+.petals i:nth-child(3) { --x: 34%; --t: 19s; --d: -16s; --s: 14px; }
+.petals i:nth-child(4) { --x: 47%; --t: 23s; --d: -6s; --s: 11px; }
+.petals i:nth-child(5) { --x: 61%; --d: -9s; --s: 13px; }
+.petals i:nth-child(6) { --x: 73%; --t: 20s; --d: -1s; }
+.petals i:nth-child(7) { --x: 84%; --t: 18s; --d: -13s; --s: 12px; }
+.petals i:nth-child(8) { --x: 94%; --t: 22s; --d: -18s; }
+
+@keyframes fall {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(28px, 28svh) rotate(90deg);
+  }
+  50% {
+    transform: translate(-10px, 56svh) rotate(190deg);
+  }
+  75% {
+    transform: translate(24px, 84svh) rotate(290deg);
+  }
+  100% {
+    transform: translate(-6px, 112svh) rotate(400deg);
+  }
+}
+
+/* ---------- Isi ---------- */
+.theme [data-el="main"] :is(h2, h3) {
+  color: #1f4a38;
+}
+
+.mark {
+  width: 84px;
+  height: auto;
+}
+
+.gift {
+  width: 150px;
+  height: auto;
+}
+
+/* Foto mempelai berbentuk tutup kotaknya: beludru, garis emas, lalu foto */
+.theme [data-el="portrait"] {
+  aspect-ratio: 1 / 1.14;
+  background: linear-gradient(135deg, #24604a, #14442f 55%, #1d5540);
+  clip-path: var(--octagon);
+}
+
+.theme [data-el="portrait"]::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  background: linear-gradient(135deg, #f1d898, #a67c2e 45%, #ecd190 70%, #94691f);
+  clip-path: var(--octagon);
+}
+
+.theme [data-el="portrait-photo"] {
+  position: absolute;
+  inset: 18px;
+  width: calc(100% - 36px);
+  height: calc(100% - 36px);
+  clip-path: var(--octagon);
+}
+
+/* Bagian berlatar kain sutra dengan kelopak di bawahnya */
+.theme [data-part="alt"] {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 84px 210px;
+  background: linear-gradient(var(--bg), #ede5d8 130px calc(100% - 100px), var(--bg));
+}
+
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: 190px;
+  background: url("/templates/kotak-cincin/sutra.webp") 50% 100% / auto 190px;
+  -webkit-mask-image: linear-gradient(#000 52%, transparent 98%);
+  mask-image: linear-gradient(#000 52%, transparent 98%);
+}
+
+.theme [data-part="band"] {
+  z-index: 1;
+  padding-block: 84px 90px;
+  border-block: 5px solid #c9a252;
+  background:
+    linear-gradient(rgb(0 20 10 / 42%), transparent 44px calc(100% - 44px), rgb(0 20 10 / 42%)),
+    #14442f url("/templates/kotak-cincin/beludru.webp") 0 0 / 180px auto;
+}
+
+.theme [data-part="band"] h2 {
+  color: #f7efdd;
+}
+
+.theme [data-part="event"],
+.theme [data-part="gift"] {
+  border: 0;
+  border-radius: 0;
+  padding: 46px 28px 42px;
+  background:
+    linear-gradient(#fffcf5, #fffcf5) 50% 50% / calc(100% - 16px) calc(100% - 16px) no-repeat,
+    linear-gradient(#c9a252, #c9a252) 50% 50% / calc(100% - 13px) calc(100% - 13px) no-repeat,
+    #1f4a38;
+}
+
+.footerArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.footerArt {
+  -webkit-mask-image: linear-gradient(transparent, #000 170px calc(100% - 70px), transparent);
+  mask-image: linear-gradient(transparent, #000 170px calc(100% - 70px), transparent);
+}
+
+.footerArt > div:first-child {
+  top: auto;
+  bottom: -60px;
+}
+
+.theme [data-el="footer"] {
+  background: var(--bg);
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 72px;
+  color: #4d4536;
+}
+
+.theme[data-moving="false"] :is(.shine, .glint) {
+  animation: none;
+}
+
+.theme[data-moving="false"] .petals {
+  display: none;
+}

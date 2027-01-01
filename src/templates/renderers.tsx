@@ -11,6 +11,9 @@ import PasarMalam from "./pasar-malam/Template";
 import CoretanKita from "./coretan-kita/Template";
 import SatuGaris from "./satu-garis/Template";
 import DanauAngsa from "./danau-angsa/Template";
+import MalamTeratai from "./malam-teratai/Template";
+import RumahKaca from "./rumah-kaca/Template";
+import KotakCincin from "./kotak-cincin/Template";
 import NegeriRajut from "./negeri-rajut/Template";
 import KacaPatri from "./kaca-patri/Template";
 import TiketKereta from "./tiket-kereta/Template";
@@ -134,6 +137,12 @@ function Template(props: TemplateProps) {
       return <CoretanKita {...props} />;
     case "satu-garis":
       return <SatuGaris {...props} />;
+    case "malam-teratai":
+      return <MalamTeratai {...props} />;
+    case "rumah-kaca":
+      return <RumahKaca {...props} />;
+    case "kotak-cincin":
+      return <KotakCincin {...props} />;
     case "danau-angsa":
       return <DanauAngsa {...props} />;
     case "negeri-rajut":

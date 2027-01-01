@@ -1,0 +1,439 @@
+/* Tema Rumah Kaca. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #fbf6ea;
+  --bg-2: #eef0e2;
+  --surface: #fffdf6;
+  --ink: #3c4a35;
+  --soft: #65705c;
+  --line: #d8d2b4;
+  --accent: #5c6e4e;
+  --on-accent: #fffcf3;
+  --band: #efe6d3;
+  --on-band: #3c4a35;
+  --gold: #a98332;
+  --radius: 20px;
+  --side: url("/templates/rumah-kaca/samping.webp");
+  --text-at: 3.5s;
+  --tail: 230px;
+  --melt: 215px;
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="cover-head"] {
+  top: max(20px, 3.6svh);
+  color: #51604a;
+}
+
+.theme [data-el="names"] {
+  font-family: var(--script), cursive;
+  color: #4c5b42;
+}
+
+.theme [data-el="names"] i {
+  color: var(--gold);
+}
+
+.theme [data-el="card"] {
+  padding: 17px 30px 20px;
+  border-radius: 24px;
+  background: rgb(255 252 245 / 93%);
+  box-shadow: 0 10px 28px rgb(80 76 44 / 24%);
+}
+
+.theme [data-el="hero-text"] {
+  top: max(18px, calc(var(--hh) * 0.038));
+}
+
+/* ---------- Bagian depan dan pintunya ---------- */
+/* Titik tengah pintu: 50,2% dan 59,6% dari gambar */
+.front {
+  transform-origin: 50.2% 59.6%;
+}
+
+.facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.doorway {
+  position: absolute;
+  top: 43.44%;
+  left: 32.96%;
+  width: 34.44%;
+  height: 32.4%;
+  perspective: calc(var(--ih) * 0.7);
+}
+
+.doorway > img {
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  display: block;
+  width: 50.2%;
+  height: 100%;
+  backface-visibility: visible;
+}
+
+.doorLeft {
+  left: 0;
+  right: auto;
+  transform-origin: 0 50%;
+}
+
+.doorRight {
+  right: 0;
+  left: auto;
+  transform-origin: 100% 50%;
+}
+
+.theme [data-opened="true"] .doorLeft {
+  animation: openLeft 1.9s cubic-bezier(0.45, 0.05, 0.25, 1) 0.35s both;
+}
+
+.theme [data-opened="true"] .doorRight {
+  animation: openRight 1.9s cubic-bezier(0.45, 0.05, 0.25, 1) 0.42s both;
+}
+
+@keyframes openLeft {
+  to {
+    transform: rotateY(84deg);
+  }
+}
+
+@keyframes openRight {
+  to {
+    transform: rotateY(-84deg);
+  }
+}
+
+.theme [data-opened="true"] .front {
+  animation:
+    walk 2.5s cubic-bezier(0.55, 0, 0.3, 1) 1.15s both,
+    vanish 0.8s ease-in 2.15s both;
+}
+
+@keyframes walk {
+  to {
+    transform: scale(4.6);
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Di dalam ---------- */
+.inside {
+  --fh: min(calc(var(--cw) * 1.43), calc(var(--hh) - 150px));
+  --arch-mid: calc(var(--hh) * 0.985 - var(--fh) / 2);
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hh);
+}
+
+/* Taman mendekat sedikit, sedangkan gapura fotonya mendekat dari ujung jalan */
+.garden {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.14);
+  transform-origin: 50% 58%;
+}
+
+.theme [data-opened="true"] .garden {
+  animation: closer 3.3s cubic-bezier(0.55, 0, 0.3, 1) 0.35s both;
+}
+
+@keyframes closer {
+  from {
+    transform: none;
+  }
+}
+
+.theme [data-opened="false"] .inside {
+  visibility: hidden;
+}
+
+.theme [data-opened="true"] .arch {
+  --from-y: calc(var(--pt) + var(--ih) * 0.6 - var(--arch-mid));
+  animation: arrive 3.3s cubic-bezier(0.55, 0, 0.3, 1) 0.35s both;
+}
+
+@keyframes arrive {
+  0%,
+  12% {
+    transform: translateY(var(--from-y)) scale(0.43);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.wash {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46%;
+  background: radial-gradient(75% 62% at 50% 24%, rgb(255 250 236 / 94%), rgb(255 250 236 / 70%) 52%, transparent);
+}
+
+.arch {
+  position: absolute;
+  bottom: calc(var(--hh) * 0.015);
+  left: 50%;
+  width: calc(var(--fh) * 0.73);
+  height: var(--fh);
+  margin-left: calc(var(--fh) * -0.365);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 10px rgb(90 80 50 / 22%));
+}
+
+.photo,
+.theme [data-el="portrait-photo"] {
+  position: absolute;
+  top: 4.2%;
+  left: 14.6%;
+  width: 72.4%;
+  height: 91.5%;
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 29% 29% 0 0;
+  background: linear-gradient(#f7f1df, #e6ead6);
+}
+
+.photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.theme [data-el="portrait"] {
+  aspect-ratio: 957 / 1311;
+}
+
+/* ---------- Kupu-kupu dan kelopak ---------- */
+.butterflies,
+.petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.butterflies span {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w, 30px);
+  animation: wander var(--t, 16s) ease-in-out var(--d, 0s) infinite;
+}
+
+.butterflies img {
+  display: block;
+  width: 100%;
+  animation: flap 0.36s ease-in-out infinite alternate;
+}
+
+.butterflies span:nth-child(1) { --x: 14%; --y: 46%; --d: -3s; }
+.butterflies span:nth-child(2) { --x: 80%; --y: 40%; --d: -8s; --t: 19s; --w: 24px; }
+
+/* Lima kupu-kupu yang keluar saat pintu terbuka */
+.butterflies span:nth-child(n + 3) {
+  top: 62%;
+  left: 47%;
+  opacity: 0;
+  animation: none;
+}
+
+.theme [data-opened="true"] .butterflies span:nth-child(n + 3) {
+  animation: escape 2.7s cubic-bezier(0.3, 0.3, 0.5, 1) var(--d) both;
+}
+
+.butterflies span:nth-child(3) { --tx: -46vw; --ty: -44svh; --r: -28deg; --d: 0.9s; --w: 34px; }
+.butterflies span:nth-child(4) { --tx: 44vw; --ty: -38svh; --r: 32deg; --d: 1.05s; --w: 30px; }
+.butterflies span:nth-child(5) { --tx: -24vw; --ty: -62svh; --r: -12deg; --d: 1.25s; --w: 26px; }
+.butterflies span:nth-child(6) { --tx: 22vw; --ty: -60svh; --r: 14deg; --d: 1.15s; --w: 38px; }
+.butterflies span:nth-child(7) { --tx: 52vw; --ty: -8svh; --r: 60deg; --d: 1.4s; --w: 28px; }
+
+@keyframes escape {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  18% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(1.6);
+  }
+}
+
+@keyframes flap {
+  to {
+    transform: scaleX(0.28);
+  }
+}
+
+@keyframes wander {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(20deg);
+  }
+  30% {
+    transform: translate(46px, -60px) rotate(44deg);
+  }
+  58% {
+    transform: translate(10px, -110px) rotate(-22deg);
+  }
+  82% {
+    transform: translate(-26px, -36px) rotate(-8deg);
+  }
+}
+
+.petals i {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: var(--s, 11px);
+  height: calc(var(--s, 11px) * 1.3);
+  border-radius: 78% 14% 78% 30%;
+  background: linear-gradient(135deg, #fff6ee, #f0c6bd);
+  animation: fall var(--t, 15s) linear var(--d, 0s) infinite;
+}
+
+.petals i:nth-child(1) { --x: 7%; --d: -2s; }
+.petals i:nth-child(2) { --x: 17%; --t: 19s; --d: -9s; --s: 9px; }
+.petals i:nth-child(3) { --x: 28%; --t: 16s; --d: -12s; }
+.petals i:nth-child(4) { --x: 38%; --t: 21s; --d: -5s; --s: 8px; }
+.petals i:nth-child(5) { --x: 49%; --d: -8s; }
+.petals i:nth-child(6) { --x: 60%; --t: 18s; --d: -15s; --s: 9px; }
+.petals i:nth-child(7) { --x: 70%; --t: 17s; --d: -3s; }
+.petals i:nth-child(8) { --x: 79%; --t: 14s; --d: -11s; --s: 8px; }
+.petals i:nth-child(9) { --x: 88%; --t: 20s; --d: -7s; }
+.petals i:nth-child(10) { --x: 95%; --t: 16s; --d: -1s; --s: 12px; }
+
+@keyframes fall {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(24px, 27svh) rotate(110deg);
+  }
+  50% {
+    transform: translate(-8px, 54svh) rotate(200deg);
+  }
+  75% {
+    transform: translate(20px, 81svh) rotate(320deg);
+  }
+  100% {
+    transform: translate(-6px, 110svh) rotate(430deg);
+  }
+}
+
+/* ---------- Isi ---------- */
+.theme [data-el="main"] :is(h2, h3) {
+  color: #4c5b42;
+}
+
+.mark {
+  width: 150px;
+  height: auto;
+}
+
+.theme [data-part="alt"] {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 84px 300px;
+  background: linear-gradient(var(--bg), #eef0e2 130px calc(100% - 130px), var(--bg));
+}
+
+/* Kaki bingkai berbunga di kiri dan kanan bawah */
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: -8px;
+  left: -6px;
+  z-index: -1;
+  height: 300px;
+  background: url("/templates/rumah-kaca/bingkai.webp") 50% 100% / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 130px 76%, transparent 99%);
+  mask-image: linear-gradient(transparent, #000 130px 76%, transparent 99%);
+}
+
+.theme [data-part="band"] {
+  isolation: isolate;
+  padding-block: 110px 120px;
+  background: none;
+}
+
+.bandArt,
+.footerArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bandArt {
+  -webkit-mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent);
+  mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent);
+}
+
+.bandArt > div {
+  top: -60px;
+}
+
+.bandArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 50% 46%, rgb(255 250 236 / 92%), rgb(255 250 236 / 45%) 70%, transparent);
+}
+
+.theme [data-part="event"],
+.theme [data-part="gift"] {
+  border-color: var(--gold);
+  outline: 1px solid rgb(169 131 50 / 42%);
+  outline-offset: -8px;
+  padding: 40px 26px 36px;
+  box-shadow: 0 10px 26px rgb(90 86 50 / 12%);
+}
+
+.theme [data-el="footer"] {
+  background: linear-gradient(var(--bg), #f6e9de 120px);
+}
+
+.footerArt {
+  -webkit-mask-image: linear-gradient(transparent 50px, #000 150px calc(100% - 70px), transparent);
+  mask-image: linear-gradient(transparent 50px, #000 150px calc(100% - 70px), transparent);
+}
+
+.footerArt .front {
+  top: 50px;
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 40px;
+  gap: 6px;
+  color: #43523a;
+}
+
+.theme[data-moving="false"] :is(.butterflies, .petals) {
+  display: none;
+}

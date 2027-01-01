@@ -25,6 +25,9 @@ import pasarMalam from "./pasar-malam/manifest";
 import coretanKita from "./coretan-kita/manifest";
 import satuGaris from "./satu-garis/manifest";
 import danauAngsa from "./danau-angsa/manifest";
+import malamTeratai from "./malam-teratai/manifest";
+import rumahKaca from "./rumah-kaca/manifest";
+import kotakCincin from "./kotak-cincin/manifest";
 import negeriRajut from "./negeri-rajut/manifest";
 import kacaPatri from "./kaca-patri/manifest";
 import tiketKereta from "./tiket-kereta/manifest";
@@ -78,6 +81,9 @@ export const TEMPLATES = [
   tiupLilin,
   temanPesta,
   danauAngsa,
+  malamTeratai,
+  rumahKaca,
+  kotakCincin,
   coretanKita,
   satuGaris,
   negeriRajut,

@@ -176,3 +176,10 @@ Katalog: https://senaraivisual-katalog.netlify.app/ dan contoh Bugis: https://se
 - Yang mereka jual: file MP4 (Rp65.000, Premium Rp85.000), atau MP4 ditambah link dan nama tamu (Rp95.000, Premium Rp115.000). Mereka menulis sendiri bahwa RSVP, ucapan, dan buku tamu tidak tersedia.
 - Contoh Bugis: sampul diam dengan nama tamu, lalu satu video 1080x1920 berdurasi 64 detik, 24 MB. Isinya rumah adat, pasangan berbaju adat, daun berjatuhan, teks yang muncul bergantian.
 - Versi Nauvite: masih dibahas, belum ada yang dibuat. Desain dan gambar mereka tidak disalin.
+
+## riungin.id (1 Jan 2027)
+Katalog: https://riungin.id/#catalog (29 tema, Rp75.000 dan Rp95.000; undangan pop-up 3D Rp50.000)
+
+- Yang disukai pemilik: temanya bagus, dan ia ingin tema baru yang arahnya seperti Danau Angsa.
+- Kekuatannya: bahan terasa nyata (beludru, renda, kulit timbul, mutiara, kain), satu benda di tengah sampul yang dibuka (amplop, segel, pita), sedikit warna.
+- Yang tidak disalin: amplop dengan segel lilin, kalung mutiara di atas amplop, renda di kulit cokelat, pita merah muda di atas kebun teh, tirai linen bersegel, foto anak kecil, dan tema bermerek (Hot Wheels, Bing, Cinnamoroll, tiruan Netflix dan Spotify).

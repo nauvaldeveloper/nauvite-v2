@@ -51,17 +51,50 @@ export function GuideDock({
     const top = rsvp ? rsvp.getBoundingClientRect().top + window.scrollY : Infinity;
     // Kalau tamu menekan Putar saat sudah di RSVP, lanjut sampai bawah.
     const stopAtRsvp = window.scrollY < top - 4;
-    let y = window.scrollY;
+    const ratio = window.devicePixelRatio || 1;
+    let unit = 1 / ratio;
+    let y = Math.round(window.scrollY * ratio) / ratio;
     let last = performance.now();
     let raf = 0;
+    /** Jarak tiap langkah, dan berapa frame sekali melangkah (layar 120 Hz bisa dua frame sekali). */
+    let size = 0;
+    let every = 1;
+    let waited = 0;
+    let period = 0;
+    const gaps: number[] = [];
+
+    // Layar hanya bisa bergeser sebanyak piksel bulat. Supaya tidak tersendat, tiap langkah dibuat sama besar
+    // dan pas di piksel layar, bukan dihitung dari waktu yang hasilnya lalu dibulatkan browser.
+    const measure = () => {
+      period = [...gaps].sort((a, b) => a - b)[gaps.length >> 1] || 16.7;
+      // Browser yang hanya menerima angka bulat (Safari) memakai satuan satu piksel CSS.
+      window.scrollTo({ top: y + unit, behavior: "instant" });
+      if (Math.abs(window.scrollY - (y + unit)) > 0.05) unit = 1;
+      y = unit === 1 ? Math.round(window.scrollY) : y + unit;
+      const ideal = (PX_PER_SECOND * SPEEDS[speed] * period) / 1000 / unit;
+      size = Math.max(1, Math.round(ideal)) * unit;
+      every = ideal < 1 ? Math.max(1, Math.round(1 / ideal)) : 1;
+    };
+
     const step = (now: number) => {
-      y += (PX_PER_SECOND * SPEEDS[speed] * Math.min(now - last, 100)) / 1000;
+      const gap = now - last;
       last = now;
+      if (!size) {
+        gaps.push(gap);
+        if (gaps.length > 9) measure();
+        raf = requestAnimationFrame(step);
+        return;
+      }
+      // Frame yang terlewat dikejar dengan kelipatan langkah yang sama.
+      waited += Math.min(6, Math.max(1, Math.round(gap / period)));
+      const count = Math.floor(waited / every);
+      waited -= count * every;
+      y += count * size;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       // Posisi RSVP dihitung tiap langkah karena gambar bisa mengubah tinggi halaman.
       const target = rsvp && stopAtRsvp ? rsvp.getBoundingClientRect().top + window.scrollY : max;
       const end = Math.min(max, target);
-      window.scrollTo({ top: Math.min(y, end), behavior: "instant" });
+      if (count) window.scrollTo({ top: Math.min(y, end), behavior: "instant" });
       if (y >= end) setRunning(false);
       else raf = requestAnimationFrame(step);
     };
