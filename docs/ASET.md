@@ -80,6 +80,22 @@ Pexels (lisensi Pexels), beberapa fotografer (sebagian besar Ricky S, `story2` o
 | `story1.webp` | https://www.pexels.com/photo/31659394/ |
 | `story2.webp` | https://www.pexels.com/photo/30720681/ |
 
+## Foto demo pasangan di taman hijau (`public/demo/pasangan-6/`)
+Pexels (lisensi Pexels), satu pasangan dengan jas krem dan gaun biru pucat berhijab, fotografer Ismael Abdal Naby studio. Diunduh 1 Jan 2027, file asli dan `olah.py` di `aset-mentah/pasangan-6/` (tidak ikut Git). Nama file sama dengan `pasangan-2/`. Tembok oranye dipudarkan jadi krem persik dan hijaunya dikalemkan, orangnya tidak diubah. Dipakai `contoh-rumah-kaca`.
+
+| File | Sumber |
+|---|---|
+| `gallery1.webp` (sampul), `og.jpg` | https://www.pexels.com/photo/38019972/ |
+| `gallery2.webp`, `story4.webp` | https://www.pexels.com/photo/38019973/ |
+| `gallery3.webp` | https://www.pexels.com/photo/38019875/ |
+| `gallery4.webp` | https://www.pexels.com/photo/38019967/ |
+| `gallery5.webp`, `story1.webp` | https://www.pexels.com/photo/38019873/ |
+| `gallery6.webp` | https://www.pexels.com/photo/38019969/ |
+| `mempelai-pria.webp` | https://www.pexels.com/photo/38019971/ |
+| `mempelai-wanita.webp` | https://www.pexels.com/photo/38019874/ |
+| `story2.webp` | https://www.pexels.com/photo/38019871/ |
+| `story3.webp` | https://www.pexels.com/photo/38019966/ |
+
 ## Foto demo pasangan berbusana India (`public/demo/pasangan-5/`)
 Pexels (lisensi Pexels), fotografer Radhe Studio. Diunduh 29 Des 2026, sedikit dicerahkan. Dipakai `contoh-india-mahal`. Tautan: `https://www.pexels.com/photo/<nomor>/`.
 

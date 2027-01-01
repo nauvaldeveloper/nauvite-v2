@@ -358,22 +358,27 @@
 .theme [data-part="alt"] {
   isolation: isolate;
   overflow: hidden;
-  padding-block: 84px 300px;
+  padding-block: 84px 118px;
   background: linear-gradient(var(--bg), #eef0e2 130px calc(100% - 130px), var(--bg));
 }
 
-/* Kaki bingkai berbunga di kiri dan kanan bawah */
+/* Bagian yang ditutup tulisan, bukan kartu, jadi perlu jarak lebih dari bunganya */
+.theme [data-part="alt"]:is(:global(#profil), :global(#ucapan)) {
+  padding-bottom: 158px;
+}
+
+/* Bunga rendah di dua sudut bawah, menempel ke isi supaya tidak ada ruang kosong di tengahnya */
 .theme [data-part="alt"]::after {
   content: "";
   position: absolute;
-  right: -6px;
-  bottom: -8px;
-  left: -6px;
+  right: -22px;
+  bottom: -4px;
+  left: -22px;
   z-index: -1;
-  height: 300px;
+  height: 176px;
   background: url("/templates/rumah-kaca/bingkai.webp") 50% 100% / 100% auto no-repeat;
-  -webkit-mask-image: linear-gradient(transparent, #000 130px 76%, transparent 99%);
-  mask-image: linear-gradient(transparent, #000 130px 76%, transparent 99%);
+  -webkit-mask-image: linear-gradient(transparent, #000 64px 80%, transparent 99%);
+  mask-image: linear-gradient(transparent, #000 64px 80%, transparent 99%);
 }
 
 .theme [data-part="band"] {
