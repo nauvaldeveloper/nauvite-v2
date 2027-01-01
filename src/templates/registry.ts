@@ -28,6 +28,9 @@ import danauAngsa from "./danau-angsa/manifest";
 import malamTeratai from "./malam-teratai/manifest";
 import rumahKaca from "./rumah-kaca/manifest";
 import kotakCincin from "./kotak-cincin/manifest";
+import amplopBeludru from "./amplop-beludru/manifest";
+import amplopTaman from "./amplop-taman/manifest";
+import amplopUkir from "./amplop-ukir/manifest";
 import negeriRajut from "./negeri-rajut/manifest";
 import kacaPatri from "./kaca-patri/manifest";
 import tiketKereta from "./tiket-kereta/manifest";
@@ -84,6 +87,9 @@ export const TEMPLATES = [
   malamTeratai,
   rumahKaca,
   kotakCincin,
+  amplopBeludru,
+  amplopTaman,
+  amplopUkir,
   coretanKita,
   satuGaris,
   negeriRajut,

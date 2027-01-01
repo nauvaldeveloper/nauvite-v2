@@ -141,6 +141,11 @@
   pointer-events: none;
 }
 
+/* Kalimat pembuka langsung menyusul begitu adegannya melebur, tanpa jeda kosong */
+.main > .hero + section {
+  padding-top: 18px;
+}
+
 .gauge {
   position: absolute;
   height: var(--hh);

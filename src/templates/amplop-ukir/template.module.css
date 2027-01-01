@@ -1,0 +1,117 @@
+/* Tema Amplop Ukir. Adegan dan bentuk isinya di ../amplop, kerangkanya di ../panggung. */
+.theme {
+  --bg: #faf3ee;
+  --bg-2: #f3e5dc;
+  --surface: #fffcf8;
+  --ink: #57403a;
+  --title: #64302a;
+  --soft: #78605a;
+  --line: #e4cfc4;
+  --accent: #8d4a40;
+  --on-accent: #fff6ef;
+  --band: #a45c50;
+  --on-band: #fff6ef;
+  --gold: #a87634;
+  --glow: #e9cfc2;
+  --petal: linear-gradient(140deg, #fff4f0, #ecc3bb 78%, #d9a59c);
+  --side: url("/templates/amplop-ukir/samping.webp");
+  --wallpaper: url("/templates/amplop-ukir/motif.webp") 50% 0 / 84px auto;
+  --liner: url("/templates/amplop-ukir/lapisan.webp");
+  --trim: #e9d8ca;
+  --card-radius: 26px;
+  --lift-at: 0.95s;
+}
+
+.medal {
+  position: absolute;
+  inset: 0;
+}
+
+.medal > img:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Medalinya di tengah (0, -0,2) dengan jari-jari 0,235 satuan: 18,8% lebar bingkai */
+.medal svg {
+  position: absolute;
+  top: 63.8%;
+  left: 40.6%;
+  width: 18.8%;
+  overflow: visible;
+  font-family: var(--display), Georgia, serif;
+  font-size: 25px;
+  fill: #8a5527;
+}
+
+.medal tspan {
+  font-size: 19px;
+}
+
+.spray {
+  position: absolute;
+  top: 73.2%;
+  left: 41%;
+  width: 18%;
+}
+
+.theme [data-opened="true"] .medal {
+  transform-origin: 50% 71.7%;
+  animation: unlock 0.9s ease-in-out 0.1s both;
+}
+
+@keyframes unlock {
+  45% {
+    transform: scale(1.06);
+  }
+}
+
+.posy {
+  --x: 3%;
+  --y: 44%;
+  --w: 36%;
+}
+
+.corner {
+  --away: -40%, -30%;
+  top: calc(var(--hh) * -0.015);
+  width: calc(var(--cw) * 0.33);
+  margin-left: calc(var(--cw) * -0.55);
+}
+
+.mark {
+  width: 128px;
+  height: auto;
+  fill: var(--accent);
+}
+
+.theme [data-part="band"] .mark {
+  fill: #f6e2d6;
+}
+
+/* Pita hitung mundur: kertas bata dengan renda kertas berukir di kedua tepinya */
+.theme [data-part="band"] {
+  padding-block: 118px 122px;
+  background: linear-gradient(rgb(70 20 14 / 20%), transparent 90px calc(100% - 90px), rgb(70 20 14 / 20%)), var(--band);
+}
+
+.theme [data-part="band"]::before,
+.theme [data-part="band"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 62px;
+  background: url("/templates/amplop-ukir/renda.webp") 50% 0 / auto 100% repeat-x;
+}
+
+.theme [data-part="band"]::before {
+  top: 0;
+}
+
+.theme [data-part="band"]::after {
+  bottom: 0;
+  transform: scaleY(-1);
+}

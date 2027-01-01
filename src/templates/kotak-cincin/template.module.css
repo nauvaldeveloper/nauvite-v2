@@ -12,8 +12,9 @@
   --on-band: #f7efdd;
   --gold: #a67c2e;
   --radius: 8px;
-  --tail: calc(var(--hh) * 0.19 + 130px);
-  --melt: 190px;
+  /* dihitung dari kaki kotaknya, supaya kakinya tidak ikut memudar di layar pendek */
+  --tail: calc(max(150px, var(--hh) * 0.19) + var(--ih) * 0.821 - var(--hh) + 140px);
+  --melt: 128px;
   --side: url("/templates/kotak-cincin/samping.webp");
   --text-at: 2.7s;
   --octagon: polygon(22% 0, 78% 0, 100% 19%, 100% 81%, 78% 100%, 22% 100%, 0 81%, 0 19%);

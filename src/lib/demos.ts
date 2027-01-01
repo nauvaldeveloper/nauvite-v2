@@ -29,6 +29,9 @@ const DEMO_SLUG: Record<string, string> = {
   "malam-teratai": "contoh-malam-teratai",
   "rumah-kaca": "contoh-rumah-kaca",
   "kotak-cincin": "contoh-kotak-cincin",
+  "amplop-beludru": "contoh-amplop-beludru",
+  "amplop-taman": "contoh-amplop-taman",
+  "amplop-ukir": "contoh-amplop-ukir",
   "satu-garis": "contoh-satu-garis",
   "coretan-kita": "contoh-coretan-kita",
   "negeri-rajut": "contoh-negeri-rajut",
@@ -64,7 +67,7 @@ const NO_DEMO = new Set(["teman-pesta/stiker"]);
 const CARD_COVER: Record<string, string> = { "satu-garis": "50% 30%", "coretan-kita": "50% 12%", "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%", "kain-sarung": "50% 45%", "tiup-lilin": "50% 45%", "teman-pesta": "50% 39%", "pasar-malam": "50% 30%", "negeri-rajut": "50% 22%" };
 
 /** Tema unggulan yang selalu tampil paling depan di katalog. */
-const FEATURED = new Set(["danau-angsa", "malam-teratai", "rumah-kaca", "kotak-cincin", "negeri-rajut", "pasar-malam", "kaca-patri"]);
+const FEATURED = new Set(["danau-angsa", "malam-teratai", "rumah-kaca", "kotak-cincin", "amplop-ukir", "amplop-beludru", "amplop-taman", "negeri-rajut", "pasar-malam", "kaca-patri"]);
 
 export type CatalogDemo = {
   slug: string;

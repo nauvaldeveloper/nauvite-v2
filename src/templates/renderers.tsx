@@ -14,6 +14,9 @@ import DanauAngsa from "./danau-angsa/Template";
 import MalamTeratai from "./malam-teratai/Template";
 import RumahKaca from "./rumah-kaca/Template";
 import KotakCincin from "./kotak-cincin/Template";
+import AmplopBeludru from "./amplop-beludru/Template";
+import AmplopTaman from "./amplop-taman/Template";
+import AmplopUkir from "./amplop-ukir/Template";
 import NegeriRajut from "./negeri-rajut/Template";
 import KacaPatri from "./kaca-patri/Template";
 import TiketKereta from "./tiket-kereta/Template";
@@ -143,6 +146,12 @@ function Template(props: TemplateProps) {
       return <RumahKaca {...props} />;
     case "kotak-cincin":
       return <KotakCincin {...props} />;
+    case "amplop-beludru":
+      return <AmplopBeludru {...props} />;
+    case "amplop-taman":
+      return <AmplopTaman {...props} />;
+    case "amplop-ukir":
+      return <AmplopUkir {...props} />;
     case "danau-angsa":
       return <DanauAngsa {...props} />;
     case "negeri-rajut":

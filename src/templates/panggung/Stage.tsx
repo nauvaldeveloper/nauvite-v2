@@ -41,8 +41,8 @@ export type StageTheme = {
   coverDate?: boolean;
   button: string;
   icon: ReactNode;
-  /** Foto kalian, atau inisial kalau fotonya belum ada. */
-  scene: (photo: ReactNode) => ReactNode;
+  /** Foto kalian (atau inisial kalau fotonya belum ada), lalu inisial untuk hiasan seperti medali. */
+  scene: (photo: ReactNode, initials: [string, string]) => ReactNode;
   /** Hiasan di sekeliling foto mempelai. */
   frame: ReactNode;
   ornament: ReactNode;
@@ -101,7 +101,7 @@ export function Stage({ invitation, guestName, theme }: TemplateProps & { theme:
         <span className={b.shore} aria-hidden="true" />
         <main className={b.main} data-el="main">
           <HeroStage>
-            {theme.scene(photo)}
+            {theme.scene(photo, [first.name.charAt(0), second.name.charAt(0)])}
             <div className={b.heroText} data-el="hero-text" style={len}>
               <p className={b.kicker}>Kami menikah</p>
               <h2 className={b.oneLine} data-el="names">

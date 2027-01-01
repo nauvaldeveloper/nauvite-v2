@@ -259,6 +259,12 @@ Folder: `public/templates/india-gulabi/`. Saudara India Mahal untuk pernikahan I
 - `public/templates/rumah-kaca/`: daun pintu dipotong dari gambar luarnya, `luar.webp` berlubang di pintunya. Kupu-kupu diwarnai ulang dari Danau Angsa.
 - `public/templates/kotak-cincin/`: tutup kotak dipotong dari gambar terbuka dan tertutup. Tekstur beludru dibuat lewat kode. Hiasan cincin adalah SVG buatan sendiri.
 
+### Tema amplop: Amplop Beludru, Amplop Taman, Amplop Ukir
+1 Jan 2027. Amplop dan kainnya dirender sendiri dalam 3D lewat kode (three.js dan three-gpu-pathtracer), tanpa gambar dari situs lain dan tanpa gambar AI. Tekstur bahan dan cahayanya dari **Poly Haven** (lisensi CC0, bebas komersial): `velour_velvet`, `crepe_satin`, `rough_linen`, dan satu HDRI studio. Motif kawung, tali, kancing, medali, dan renda kertas dibuat lewat kode. Bunganya memakai ulang aset Nauvite yang sudah ada: buket Dusty Blue, Dusty Rose, Melati Putih, dan bunga taman Danau Angsa. Sumber render, `lap.sh`, dan `olah-amplop.py` ada di `aset-mentah/_render3d/` (tidak ikut Git). Adegan bersamanya di `src/templates/amplop/`.
+
+- `belakang`, `dalam`, `saku`, `tutup`, `tali`, `medali`: lapisan amplop dengan bingkai yang sama, tinggal ditumpuk.
+- `utuh.webp`: amplop tertutup untuk bagian kado dan penutup. Medali di Amplop Ukir sengaja kosong, inisialnya ditulis lewat kode.
+
 ### Coretan Kita
 Folder: `public/templates/coretan-kita/`, 1 Jan 2027. Coretan spidol hitam dibuat Claude lewat konektor **Figma AI** (gpt-image-2.5-sunburst) dari deskripsi sendiri, tanpa gambar rujukan: pengantin naik vespa, jalan depan rumah, dan 12 coretan kecil. `olah.py` di `aset-mentah/coretan-kita/` (tidak ikut Git) mengubah tintanya jadi topeng transparan supaya bisa diwarnai lewat CSS, membuat dua versi garis untuk efek coretan hidup, dan menyambung ujung gambar jalan. Font Shantell Sans (lisensi OFL).
 

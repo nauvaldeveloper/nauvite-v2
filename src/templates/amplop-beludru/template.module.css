@@ -1,0 +1,96 @@
+/* Tema Amplop Beludru. Adegan dan bentuk isinya di ../amplop, kerangkanya di ../panggung. */
+.theme {
+  --bg: #f6f1e9;
+  --bg-2: #ebe6df;
+  --surface: #fffcf6;
+  --ink: #3a4654;
+  --title: #2b3f57;
+  --soft: #5f6874;
+  --line: #d5cfc4;
+  --accent: #3c5878;
+  --on-accent: #fbf6ec;
+  --band: #3d5978;
+  --on-band: #fbf6ec;
+  --gold: #a0752a;
+  --glow: #e9e1d5;
+  --petal: linear-gradient(140deg, #f7f9fc, #bccbde 78%, #a5b8cf);
+  --side: url("/templates/amplop-beludru/samping.webp");
+  --wallpaper: url("/templates/amplop-beludru/motif.webp") 50% 0 / 300px auto;
+  --liner: url("/templates/amplop-beludru/lapisan.webp");
+  --trim: #5b7897;
+  --lift-at: 1.35s;
+}
+
+.thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.unwind {
+  stroke-dasharray: 1 1.2;
+}
+
+.theme [data-opened="true"] .unwind {
+  animation: unwind 1.25s cubic-bezier(0.45, 0, 0.6, 1) 0.15s both;
+}
+
+@keyframes unwind {
+  to {
+    stroke-dashoffset: 1.02;
+    visibility: hidden;
+  }
+}
+
+.posy {
+  --x: 2.5%;
+  --y: 42.5%;
+  --w: 33%;
+}
+
+.cornerTop {
+  --away: 40%, -30%;
+  top: calc(var(--hh) * -0.045);
+  width: calc(var(--cw) * 0.33);
+  margin-left: calc(var(--cw) * 0.22);
+}
+
+.cornerBottom {
+  --away: -50%, 10%;
+  top: calc(var(--hh) * 0.86);
+  width: calc(var(--cw) * 0.36);
+  margin-left: calc(var(--cw) * -0.6);
+}
+
+.mark {
+  width: 150px;
+  height: auto;
+  overflow: visible;
+}
+
+/* Pita hitung mundur: beludru dengan tali emas di kedua tepinya */
+.theme [data-part="band"] {
+  background:
+    linear-gradient(rgb(14 26 42 / 40%), transparent 46px calc(100% - 46px), rgb(14 26 42 / 40%)),
+    url("/templates/amplop-beludru/beludru.webp") 50% 0 / 420px auto;
+}
+
+.theme [data-part="band"]::before,
+.theme [data-part="band"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 7px;
+  background: url("/templates/amplop-beludru/tali-tepi.webp") 0 50% / auto 100% repeat-x;
+}
+
+.theme [data-part="band"]::before {
+  top: 0;
+}
+
+.theme [data-part="band"]::after {
+  bottom: 0;
+}
