@@ -24,7 +24,7 @@ import type { PublicInvitation } from "@/lib/invitation/public";
 import b from "./base.module.css";
 
 /**
- * Bagian isi undangan satu orang (khitanan dan ulang tahun): pembuka, profil, cerita,
+ * Bagian isi undangan satu orang (khitanan dan ulang tahun), juga pernikahan lewat isian `people`: pembuka, profil, cerita,
  * hitung mundur, acara, galeri, amplop, dan ucapan. Sampul, halaman pertama, dan penutup
  * dibuat masing-masing tema. Warna, huruf, dan bentuk diatur tema lewat variabel CSS
  * di base.module.css, atau lewat penanda [data-part] untuk perubahan khusus.
@@ -75,13 +75,17 @@ export function Sections({
   ornament,
   bandArt,
   photoFrame,
+  people,
+  storyArt,
+  giftArt,
 }: {
   invitation: PublicInvitation;
   guestName: string | null;
   guest: string;
   to: string;
   opening: string;
-  salam: boolean;
+  /** true untuk salam Islami, atau tulisan salam lain. */
+  salam: boolean | string;
   /** Judul acara untuk kalender: "Khitanan Rafa". */
   title: string;
   role: "Putra" | "Putri" | "Putra/Putri";
@@ -92,6 +96,11 @@ export function Sections({
   bandArt?: ReactNode;
   /** Hiasan di sekeliling foto profil. */
   photoFrame?: ReactNode;
+  /** Pengganti profil satu orang, mis. kedua mempelai. */
+  people?: ReactNode;
+  /** Gambar di atas judul cerita dan kado, menggantikan hiasan kecil. */
+  storyArt?: ReactNode;
+  giftArt?: ReactNode;
 }) {
   const { content, slug } = invitation;
   const child = content.couple.groom;
@@ -99,9 +108,9 @@ export function Sections({
   const video = youtubeId(content.youtubeUrl);
   const parents = parentsText(child, role === "Putri" ? "Putri" : "Putra");
   const address = content.giftAddress;
-  const heading = (children: string) => (
+  const heading = (children: string, art: ReactNode = ornament) => (
     <Reveal className={`${b.heading} ${b.reveal}`}>
-      {ornament}
+      {art}
       <h2>{children}</h2>
     </Reveal>
   );
@@ -110,7 +119,7 @@ export function Sections({
     <>
       <section className={`${b.section} ${b.intro}`}>
         <Reveal className={b.reveal}>
-          {salam ? <p className={b.salam}>Assalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}
+          {salam ? <p className={b.salam}>{salam === true ? "Assalamu\u2019alaikum warahmatullahi wabarakatuh" : salam}</p> : null}
           <p className={b.to}>
             {to} {guest},
           </p>
@@ -121,7 +130,7 @@ export function Sections({
       </section>
 
       <section id="profil" className={`${b.section} ${b.alt}`} data-part="alt">
-        <Reveal className={`${b.person} ${b.reveal}`}>
+        {people ?? (<Reveal className={`${b.person} ${b.reveal}`}>
           {child.image ? (
             <div className={b.portrait} data-part="portrait">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -143,7 +152,7 @@ export function Sections({
               <SocialIcon kind={child.social.kind} /> @{child.social.handle}
             </a>
           ) : null}
-        </Reveal>
+        </Reveal>)}
         {content.quotes ? (
           <Reveal className={`${b.quote} ${b.reveal}`}>
             <blockquote>{content.quotes}</blockquote>
@@ -154,7 +163,7 @@ export function Sections({
 
       {content.stories.length > 0 ? (
         <section id="cerita" className={b.section}>
-          {heading(text.stories)}
+          {heading(text.stories, storyArt)}
           <ol className={b.stories}>
             {content.stories.map((story, i) => (
               <Reveal as="li" key={i} className={`${b.story} ${b.reveal}`} data-part="story">
@@ -217,7 +226,7 @@ export function Sections({
 
       {content.gifts.length > 0 || address ? (
         <section id="kado" className={b.section}>
-          {heading(text.gifts)}
+          {heading(text.gifts, giftArt)}
           <p className={b.lead}>{text.giftLead}</p>
           <div className={b.gifts}>
             {content.gifts.map((gift, i) => {

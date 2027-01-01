@@ -148,3 +148,13 @@ Dicari Claude atas permintaan pemilik karena ada calon klien yang menanyakan. Su
 - Khitanan: urutannya salam, nama anak dan orang tua, waktu dan tempat, konfirmasi, tanda kasih, lalu doa supaya anak jadi saleh.
 - Ulang tahun: yang ditonjolkan nama, umur, tema pesta, dan dress code. Ada juga versi syukuran yang Islami.
 - Versi Nauvite: khitanan memakai sarung dan peci sebagai motif utama, ulang tahun memakai kue dengan lilin angka yang ditiup tamu.
+
+---
+
+## fioricardandgift.com (1 Jan 2027)
+Katalog: https://fioricardandgift.com/template (21 template, Rp75.000 dan Rp99.000 promo)
+
+- Yang disukai pemilik: sampulnya sudah menarik sebelum undangan dibuka.
+- Kekuatannya: satu tema adalah satu dunia dari satu bahan (benang rajut, lapisan kertas, lukisan), ada jalan ke dalam gambar, dan sesuatu datang mendekat saat dibuka (kereta, mobil bak, perahu).
+- Versi Nauvite: Pasar Malam (tanah liat, bianglala), Negeri Rajut (benang rajut, balon udara di atas lembah sawah lalu menembus awan), Kaca Patri (pintu kaca yang terbuka). Pemilik suka bahan rajut, jadi bahannya boleh dipakai, tapi adegan mereka tidak disalin: kereta dan air terjun, mobil bak berisi labu, masjid dengan mobil pengantin, kastel dan kereta kuda, benang berbentuk hati di antara nama, dan kunci.
+- Jamuan Teh (porselen) sempat dibuat 1 Jan 2027 lalu dibatalkan karena pemilik tidak suka tampilannya.

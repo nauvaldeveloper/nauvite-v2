@@ -1,0 +1,822 @@
+/* Tema Negeri Rajut: dunia dari benang. Gaya isi ada di ../acara/base.module.css. */
+.root {
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --kain: url("/templates/negeri-rajut/kain.webp");
+  --benang: url("/templates/negeri-rajut/benang.webp");
+  --bg: #f8f1e4;
+  --bg-2: #f1d9d2;
+  --surface: #fdf8ee;
+  --ink: #47352f;
+  --soft: #735d54;
+  --line: #e0cdb4;
+  --accent: #a8434a;
+  --on-accent: #fff7ec;
+  --band: #a9c3de;
+  --on-band: #3a3540;
+  --blue: #3f658e;
+  --sage: #587650;
+  --display: var(--nr-sign);
+  --radius: 26px;
+  --dock-bg: var(--surface);
+  --dock-ink: var(--ink);
+  --dock-line: var(--line);
+  --dock-accent: var(--accent);
+  --dock-radius: 24px;
+  font-family: var(--nr-sans), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: #a9c3de;
+}
+
+.root p,
+.root h1,
+.root h2 {
+  margin: 0;
+}
+
+.main {
+  position: relative;
+  max-width: 540px;
+  margin: 0 auto;
+  overflow: clip;
+  background: var(--bg) var(--kain) 0 0 / 620px;
+  box-shadow: 0 0 60px rgb(60 50 70 / 30%);
+}
+
+/* Layar lebar: lembahnya ikut tampil di kanan kiri undangan */
+@media (min-width: 900px) {
+  .root {
+    position: relative;
+    isolation: isolate;
+  }
+  .root::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("/templates/negeri-rajut/lembah-lebar.webp") 50% 100% / cover;
+  }
+}
+
+/* Huruf dari benang: pola rajut dipotong mengikuti bentuk huruf */
+.yarn {
+  display: block;
+  padding: 0.06em 0.12em 0.2em;
+  margin-bottom: -0.2em;
+  color: transparent;
+  background: var(--benang) 0 0 / 300px, var(--accent);
+  background-blend-mode: multiply;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 #7b2a31) drop-shadow(0 3px 2px rgb(80 30 20 / 30%));
+}
+
+.names {
+  display: grid;
+  justify-items: center;
+  font-family: var(--display), Georgia, serif;
+  font-weight: 400;
+  font-size: min(calc(var(--nw) * 0.27), calc(var(--nw) * 1.7 / var(--len)));
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+/* ---------- Pemandangan ---------- */
+.valley,
+.sky {
+  position: absolute;
+  inset: 0;
+}
+
+.sky {
+  overflow: hidden;
+}
+
+.valley picture {
+  position: absolute;
+  inset: 0;
+}
+
+.valley .flip {
+  top: calc(-100% + 1px);
+  bottom: auto;
+  height: 100%;
+  transform: scaleY(-1);
+}
+
+.valley img,
+.sky img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 0;
+}
+
+.sky img {
+  object-position: 50% 60%;
+}
+
+.cloud {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.drift1 {
+  top: 21%;
+  left: -26%;
+  width: min(46vw, 230px);
+  animation: drift 64s linear -18s infinite;
+}
+
+.drift2 {
+  top: 47%;
+  left: -26%;
+  width: min(34vw, 170px);
+  animation: drift 82s linear -60s infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(min(160vw, 1900px));
+  }
+}
+
+/* ---------- Sampul ---------- */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: #8fb3da;
+}
+
+.lift {
+  --bw: min(90vw, 45svh, 480px);
+  position: absolute;
+  top: max(8px, 1.8svh);
+  right: 0;
+  left: 0;
+  width: var(--bw);
+  margin: 0 auto;
+}
+
+.balloon {
+  position: relative;
+  aspect-ratio: 860 / 1290;
+  background: url("/templates/negeri-rajut/balon.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 18px 16px rgb(60 40 50 / 26%));
+  transform-origin: 50% 90%;
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.7deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(0.7deg);
+  }
+}
+
+.balloon > * {
+  position: absolute;
+  right: 0;
+  left: 0;
+  text-align: center;
+}
+
+.balloon .kicker {
+  top: 13%;
+  font-size: clamp(11.5px, calc(var(--bw) * 0.038), 17px);
+}
+
+.balloon h1 {
+  --nw: calc(var(--bw) * 0.53);
+  top: 20%;
+  height: 24%;
+  display: grid;
+  align-content: center;
+  font: inherit;
+}
+
+.kicker {
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--blue);
+}
+
+/* Taman rajut diulang ke samping di layar lebar */
+.garden {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 440px;
+  background: url("/templates/negeri-rajut/bunga.webp") 50% 100% / max(100%, 400px) auto repeat-x;
+  filter: drop-shadow(0 -4px 8px rgb(40 50 30 / 22%));
+  pointer-events: none;
+}
+
+@media (min-width: 620px) {
+  .cover .garden {
+    background: url("/templates/negeri-rajut/bunga-lebar.webp") calc(50% + 280px) 100% / 1120px auto repeat-x;
+  }
+}
+
+/* Label kain dengan jahitan di tepinya */
+.label,
+.root [data-part="event"],
+.root [data-part="gift"] {
+  border: 0;
+  border-radius: 30px;
+  outline: 2px dashed rgb(168 67 74 / 55%);
+  outline-offset: -11px;
+  background: var(--surface) var(--kain) 0 0 / 460px;
+  box-shadow:
+    0 3px 0 #dcc8ab,
+    0 12px 22px rgb(70 45 35 / 24%);
+}
+
+.label {
+  position: absolute;
+  right: 0;
+  bottom: max(22px, 3.6svh);
+  left: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  width: fit-content;
+  min-width: 250px;
+  max-width: min(84vw, 400px);
+  margin: 0 auto;
+  padding: 20px 30px 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.label p {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--soft);
+}
+
+.label .guest {
+  margin-bottom: 10px;
+  font-weight: 800;
+  font-size: clamp(16px, calc(25px - var(--len) * 0.16px), 20px);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.openButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 9px 24px;
+  border: 0;
+  border-radius: 999px;
+  outline: 1.5px dashed rgb(255 240 225 / 75%);
+  outline-offset: -6px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow:
+    0 3px 0 #7b2a31,
+    0 7px 12px rgb(80 30 30 / 25%);
+  cursor: pointer;
+}
+
+.openButton svg {
+  width: 19px;
+  height: 19px;
+}
+
+.openButton:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Saat dibuka ---------- */
+.mist {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mist::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#f6ead9, #f9e0d5);
+  opacity: 0;
+}
+
+.puff {
+  --w: max(120vw, 78svh);
+  bottom: 100%;
+  width: var(--w);
+}
+
+.puff:nth-child(1) {
+  left: calc(50vw - var(--w) * 0.95);
+  --at: 0.55s;
+}
+
+.puff:nth-child(2) {
+  left: calc(50vw - var(--w) * 0.1);
+  --at: 0.72s;
+}
+
+.puff:nth-child(3) {
+  left: calc(50vw - var(--w) * 0.6);
+  --at: 0.9s;
+}
+
+.puff:nth-child(4) {
+  left: calc(50vw - var(--w) * 1.05);
+  --at: 1.06s;
+}
+
+.puff:nth-child(5) {
+  left: calc(50vw - var(--w) * 0.05);
+  --at: 1.14s;
+}
+
+.puff:nth-child(6) {
+  left: calc(50vw - var(--w) * 0.5);
+  --at: 1.28s;
+}
+
+.cover[data-opened="true"] {
+  pointer-events: none;
+  animation: fade 0.75s ease 1.9s both;
+}
+
+.cover[data-opened="true"] .mist {
+  visibility: visible;
+}
+
+.cover[data-opened="true"] .mist::before {
+  animation: show 0.6s ease 1.25s both;
+}
+
+.cover[data-opened="true"] .puff {
+  animation: pass 1.35s cubic-bezier(0.45, 0.1, 0.5, 1) var(--at) both;
+}
+
+.cover[data-opened="true"] .lift {
+  animation: liftoff 1.9s cubic-bezier(0.5, 0, 0.5, 1) both;
+}
+
+.cover[data-opened="true"] .valley {
+  animation: sink 2s cubic-bezier(0.55, 0, 0.6, 1) 0.1s both;
+}
+
+.cover[data-opened="true"] .garden {
+  animation: drop 1s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+
+.cover[data-opened="true"] .label {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.4s ease;
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pass {
+  to {
+    transform: translateY(calc(100svh + 30%));
+  }
+}
+
+@keyframes liftoff {
+  35% {
+    transform: translateY(1.5svh) scale(0.99);
+  }
+  to {
+    transform: translateY(-9svh) scale(1.1);
+  }
+}
+
+@keyframes sink {
+  to {
+    transform: translateY(52svh);
+  }
+}
+
+@keyframes drop {
+  to {
+    transform: translateY(110%);
+  }
+}
+
+/* ---------- Halaman pertama ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 1000px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ascend {
+  position: absolute;
+  top: max(14px, 2.4svh);
+  right: 0;
+  left: 0;
+  width: min(82%, 36.5svh, 390px);
+  margin: 0 auto;
+  transform: translateY(105svh);
+}
+
+.float {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 18px 16px rgb(90 50 50 / 30%));
+  animation: float 7s ease-in-out infinite;
+}
+
+.sideLeft,
+.sideRight {
+  width: 78%;
+}
+
+.sideLeft {
+  bottom: min(20svh, 190px);
+  left: -44%;
+}
+
+.sideRight {
+  right: -42%;
+  bottom: min(25svh, 236px);
+}
+
+.nameCloud {
+  --bw: min(118vw, 62svh, 600px);
+  position: absolute;
+  right: -50%;
+  bottom: max(50px, 7.4svh);
+  left: -50%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  width: var(--bw);
+  aspect-ratio: 900 / 498;
+  margin: 0 auto;
+  padding-top: calc(var(--bw) * 0.06);
+  text-align: center;
+  background: url("/templates/negeri-rajut/awan.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 -4px 16px rgb(150 80 70 / 22%));
+}
+
+.nameCloud h2 {
+  --nw: calc(var(--bw) * 0.46);
+  font: inherit;
+}
+
+.nameCloud .kicker {
+  font-size: clamp(13px, calc(var(--bw) * 0.034), 17px);
+}
+
+.nameCloud .date {
+  margin-top: calc(var(--bw) * 0.022);
+  font-weight: 800;
+  font-size: clamp(13px, calc(var(--bw) * 0.034), 17px);
+  line-height: 1.3;
+}
+
+.hero[data-opened="true"] .ascend {
+  animation: ascend 2.6s cubic-bezier(0.16, 0.7, 0.25, 1) 1.95s both;
+}
+
+.hero .nameCloud,
+.hero .sideLeft,
+.hero .sideRight {
+  opacity: 0;
+}
+
+.hero[data-opened="true"] .nameCloud {
+  animation: rise 1.5s var(--ease) 2.9s both;
+}
+
+.hero[data-opened="true"] .sideLeft {
+  animation: fromLeft 2s var(--ease) 2.1s both;
+}
+
+.hero[data-opened="true"] .sideRight {
+  animation: fromRight 2s var(--ease) 2.1s both;
+}
+
+@keyframes ascend {
+  from {
+    transform: translateY(105svh);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fromRight {
+  from {
+    opacity: 0;
+    transform: translateX(50%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Mempelai ---------- */
+.people {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.person {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.person[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.person h2 {
+  font-size: clamp(28px, 8vw, 36px);
+  color: var(--accent);
+}
+
+.parents {
+  display: grid;
+  color: var(--soft);
+}
+
+.parents strong {
+  color: var(--ink);
+}
+
+.person a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--blue);
+}
+
+.portrait {
+  position: relative;
+  width: min(80vw, 330px);
+  aspect-ratio: 1;
+  margin-bottom: 10px;
+}
+
+.wreath {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 10px rgb(70 45 35 / 28%));
+}
+
+.portraitPhoto,
+.portraitLetter {
+  position: absolute;
+  inset: 16%;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+}
+
+.portraitPhoto {
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.portraitLetter {
+  display: grid;
+  place-items: center;
+  font-family: var(--display), Georgia, serif;
+  font-size: 110px;
+  line-height: 1;
+  background: var(--surface) var(--kain) 0 0 / 460px;
+}
+
+.and {
+  font-family: var(--display), Georgia, serif;
+  font-size: 62px;
+  line-height: 1;
+}
+
+/* ---------- Hiasan isi ---------- */
+.mark {
+  width: 56px;
+  animation: float 6s ease-in-out infinite;
+  filter: drop-shadow(0 5px 5px rgb(70 45 35 / 25%));
+}
+
+.prop {
+  display: block;
+  width: min(60vw, 230px);
+  margin: 0 auto 14px;
+  filter: drop-shadow(0 12px 12px rgb(70 45 35 / 26%));
+}
+
+.main h2,
+.main h3 {
+  color: var(--accent);
+}
+
+/* Bagian berwarna diberi renda rajut di tepi atas dan bawah */
+.root [data-part="alt"] {
+  --alt: #fbdfe0;
+  --renda: #f3d2c7;
+  background: var(--alt) var(--kain) 0 0 / 620px;
+  background-blend-mode: multiply;
+}
+
+.root [data-part="alt"][id="galeri"] {
+  --alt: #dcebdc;
+  --renda: #d5ddc4;
+}
+
+.root [data-part="alt"]::before,
+.root [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: 15px;
+  background: radial-gradient(circle at 15px 0, transparent 4px, var(--renda) 4.5px 14px, transparent 14.5px) 50% 0 / 30px 15px repeat-x;
+  filter: drop-shadow(0 2px 1px rgb(70 45 35 / 18%));
+}
+
+.root [data-part="alt"]::before {
+  bottom: 100%;
+  transform: scaleY(-1);
+}
+
+.root [data-part="alt"]::after {
+  top: 100%;
+}
+
+.root [data-part="band"] {
+  isolation: isolate;
+  padding-block: 96px 120px;
+}
+
+.root [data-part="band"] .sky {
+  z-index: -1;
+}
+
+.root [data-part="band"] h2 {
+  color: #8a2f38;
+}
+
+/* Matahari digeser ke bawah kotak angka supaya judulnya terbaca */
+.root [data-part="band"] .sky img {
+  height: 128%;
+}
+
+.root [data-part="event"] {
+  padding: 40px 28px 36px;
+}
+
+.root [data-part="event"]:nth-child(even) {
+  outline-color: rgb(63 101 142 / 60%);
+}
+
+.root [data-part="event"]:nth-child(even) h3 {
+  color: var(--blue);
+}
+
+.root [data-part="gift"] {
+  padding: 32px 26px 34px;
+  outline-color: rgb(88 118 80 / 60%);
+}
+
+/* ---------- Penutup ---------- */
+.footer {
+  color: #33303d;
+  background: #a9c3de;
+}
+
+.footerScene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 860px;
+  padding: 64px 24px 0;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+
+.footerScene .valley {
+  z-index: -1;
+}
+
+.footerText {
+  display: grid;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.footerNames .names {
+  --nw: 250px;
+}
+
+.footerBalloon {
+  position: absolute;
+  bottom: 130px;
+  width: min(50%, 224px);
+  animation: float 7s ease-in-out infinite;
+  filter: drop-shadow(0 18px 14px rgb(40 40 30 / 35%));
+}
+
+/* ---------- Gerak dimatikan ---------- */
+.root[data-moving="false"] :is(.balloon, .float, .mark, .drift1, .drift2, .footerBalloon) {
+  animation: none !important;
+}
+
+.root[data-moving="false"] :is(.drift1, .drift2) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :is(.cover, .cover *, .hero *, .mark, .footerBalloon) {
+    animation: none !important;
+  }
+  .drift1,
+  .drift2,
+  .mist {
+    display: none;
+  }
+  .cover[data-opened="true"] {
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .ascend {
+    transform: none;
+  }
+  .hero :is(.nameCloud, .sideLeft, .sideRight) {
+    opacity: 1;
+  }
+}

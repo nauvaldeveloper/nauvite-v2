@@ -1,0 +1,676 @@
+/* Tema Pasar Malam: diorama tanah liat. Gaya isi ada di ../acara/base.module.css. */
+.root {
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --bg: #fbf1de;
+  --bg-2: #f3e3c6;
+  --surface: #fffaf0;
+  --ink: #3b2418;
+  --soft: #74584a;
+  --line: #e2c9a3;
+  --accent: #a83c25;
+  --on-accent: #fff6e6;
+  --band: #1b4a61;
+  --on-band: #fff3dc;
+  --teal: #1d5a70;
+  --mustard: #d9a032;
+  --display: var(--pm-sign);
+  --radius: 22px;
+  --dock-bg: var(--surface);
+  --dock-ink: var(--ink);
+  --dock-line: var(--line);
+  --dock-accent: var(--accent);
+  --dock-radius: 22px;
+  font-family: var(--pm-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: #173f54;
+}
+
+.root p,
+.root h1,
+.root h2 {
+  margin: 0;
+}
+
+.main {
+  position: relative;
+  max-width: 540px;
+  margin: 0 auto;
+  overflow: clip;
+  background: var(--bg) url("/templates/pasar-malam/kertas.webp") 0 0 / 760px;
+  box-shadow: 0 0 60px rgb(0 0 0 / 35%);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+/* ---------- Sampul ---------- */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  --d: min(80vw, 42svh, 460px);
+  color: var(--ink);
+}
+
+.wheel {
+  position: absolute;
+  top: calc(min(28svh, 262px) + 10px);
+  left: 50%;
+  width: var(--d);
+  height: var(--d);
+  margin-left: calc(var(--d) / -2);
+  filter: drop-shadow(0 14px 12px rgb(40 16 6 / 35%));
+}
+
+.stand {
+  position: absolute;
+  top: 41%;
+  left: 14%;
+  width: 72%;
+}
+
+.spin {
+  position: absolute;
+  inset: 0;
+  animation: spin 46s linear infinite;
+}
+
+.rim {
+  display: block;
+  width: 100%;
+}
+
+.seat {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.seat img {
+  position: absolute;
+  top: 0;
+  left: calc(var(--d) * -0.0775);
+  width: calc(var(--d) * 0.155);
+  max-width: none;
+  transform-origin: 50% 0;
+  animation: spin 46s linear infinite reverse;
+}
+
+.seat .seatCouple {
+  left: calc(var(--d) * -0.115);
+  width: calc(var(--d) * 0.23);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Semak depan diulang ke samping di layar lebar */
+.front {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 340px;
+  background: url("/templates/pasar-malam/depan.webp") 50% 100% / max(100%, 440px) auto repeat-x;
+  pointer-events: none;
+}
+
+@media (min-width: 620px) {
+  .cover .front {
+    background-size: 600px auto;
+  }
+}
+
+.board {
+  position: absolute;
+  --bw: min(94vw, 44svh, 430px);
+  top: min(4svh, 34px);
+  right: 0;
+  left: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  width: var(--bw);
+  aspect-ratio: 900 / 502;
+  margin: 0 auto;
+  padding: 0 calc(var(--bw) * 0.13) calc(var(--bw) * 0.01);
+  text-align: center;
+  background: url("/templates/pasar-malam/papan.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 10px 10px rgb(30 12 4 / 40%));
+}
+
+/* Tali papan ke atas layar */
+.board::before {
+  content: "";
+  position: absolute;
+  bottom: 88%;
+  left: 24%;
+  z-index: -1;
+  width: 52%;
+  height: 60svh;
+  border: solid #4a2c1a;
+  border-width: 0 4px;
+}
+
+.kicker {
+  font-weight: 700;
+  font-size: clamp(11.5px, calc(var(--bw) * 0.036), 15px);
+  line-height: 1.3;
+  color: var(--teal);
+}
+
+.names {
+  display: grid;
+  font-family: var(--display), Georgia, serif;
+  font-weight: 400;
+  font-size: calc(var(--bw, 390px) * 0.1);
+  line-height: 1.06;
+  color: var(--accent);
+  text-shadow:
+    0 1px 0 #7d2615,
+    0 2px 0 #7d2615,
+    0 4px 5px rgb(70 25 10 / 28%);
+  white-space: nowrap;
+}
+
+.names[data-long="true"] {
+  font-size: calc(var(--bw, 390px) * 0.077);
+}
+
+.names i {
+  font-style: normal;
+  color: var(--mustard);
+  text-shadow:
+    0 1px 0 #8f6412,
+    0 2px 0 #8f6412;
+}
+
+.board h1,
+.board h2 {
+  font: inherit;
+}
+
+.coverBottom {
+  position: absolute;
+  right: 0;
+  bottom: max(26px, 4.4svh);
+  left: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  width: fit-content;
+  max-width: min(84vw, 400px);
+  margin: 0 auto;
+  padding: 12px 24px 18px;
+  text-align: center;
+  border-radius: 26px;
+  background: #fbeed3;
+  box-shadow:
+    inset 0 -4px 0 #e5cfa6,
+    0 10px 20px rgb(30 12 4 / 38%);
+}
+
+.coverBottom p {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.coverBottom .guest {
+  margin-bottom: 11px;
+  font-weight: 800;
+  font-size: clamp(16px, calc(25px - var(--len) * 0.16px), 20px);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.openButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 22%),
+    inset 0 -4px 0 #7d2615;
+  cursor: pointer;
+}
+
+.openButton svg {
+  width: 19px;
+  height: 19px;
+}
+
+.openButton:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 3px;
+}
+
+/* ---------- Saat dibuka ---------- */
+.cover[data-opened="true"] {
+  pointer-events: none;
+  animation: fade 0.75s ease 1.3s both;
+}
+
+.cover[data-opened="true"] .board {
+  animation: lift 1s cubic-bezier(0.6, 0, 0.8, 0.4) both;
+}
+
+.cover[data-opened="true"] .wheel {
+  transform-origin: 50% 60%;
+  animation: near 2s cubic-bezier(0.55, 0, 0.6, 1) both;
+}
+
+.cover[data-opened="true"] .backdrop {
+  transform-origin: 50% 62%;
+  animation: walk 2.1s cubic-bezier(0.5, 0, 0.4, 1) both;
+}
+
+.cover[data-opened="true"] .front {
+  animation: pass 1.5s cubic-bezier(0.5, 0, 0.8, 0.6) both;
+}
+
+.cover[data-opened="true"] .coverBottom {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.35s ease;
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lift {
+  to {
+    transform: translateY(-130%);
+  }
+}
+
+@keyframes near {
+  to {
+    transform: scale(2.5);
+  }
+}
+
+@keyframes walk {
+  to {
+    transform: scale(1.22);
+  }
+}
+
+@keyframes pass {
+  to {
+    transform: translateY(70%) scale(1.5);
+  }
+}
+
+/* ---------- Halaman pertama ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 1000px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero .backdrop {
+  transform: scale(1.22);
+  transform-origin: 50% 62%;
+}
+
+.cabin {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: min(74%, 36svh, 360px);
+  margin: 0 auto;
+  padding-top: min(7svh, 64px);
+  transform: translateY(-105%);
+}
+
+.cabin img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 16px 14px rgb(30 12 4 / 40%));
+}
+
+.sway {
+  position: relative;
+  transform-origin: 50% -30svh;
+}
+
+/* Tali gondola */
+.sway::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 8px);
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 120svh;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3c464b, #75858b 45%, #333c41);
+}
+
+.hero[data-opened="true"] .cabin {
+  animation: descend 2.5s cubic-bezier(0.2, 0.65, 0.25, 1) 1.45s both;
+}
+
+.hero[data-opened="true"] .sway {
+  animation: sway 6.5s ease-in-out 1.45s infinite;
+}
+
+@keyframes descend {
+  from {
+    transform: translateY(-105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(1.3deg);
+  }
+  75% {
+    transform: rotate(-1.3deg);
+  }
+}
+
+.heroBoard {
+  --bw: min(92vw, 48svh, 430px);
+  top: auto;
+  bottom: min(14svh, 124px);
+  z-index: 1;
+  opacity: 0;
+}
+
+.heroBoard::before {
+  display: none;
+}
+
+.hero[data-opened="true"] .heroBoard {
+  animation: rise 1s var(--ease) 3.1s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero .front {
+  z-index: 2;
+}
+
+.date {
+  margin-top: calc(var(--bw) * 0.016) !important;
+  font-weight: 700;
+  font-size: clamp(12px, calc(var(--bw) * 0.037), 16px);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+/* ---------- Mempelai ---------- */
+.people {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+
+.person {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.person[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.person h2 {
+  font-size: clamp(28px, 8vw, 36px);
+  color: var(--accent);
+}
+
+.parents {
+  display: grid;
+  color: var(--soft);
+}
+
+.parents strong {
+  color: var(--ink);
+}
+
+.person a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--teal);
+}
+
+.portrait {
+  position: relative;
+  width: min(74vw, 300px);
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 10px 12px rgb(60 25 10 / 25%));
+}
+
+.portraitRim {
+  width: 100%;
+  animation: spin 60s linear infinite;
+}
+
+.portraitPhoto,
+.portraitLetter {
+  position: absolute;
+  inset: 11.5%;
+  width: 77%;
+  height: 77%;
+  border-radius: 50%;
+}
+
+.portraitPhoto {
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.portraitLetter {
+  display: grid;
+  place-items: center;
+  font-family: var(--display), Georgia, serif;
+  font-size: 92px;
+  line-height: 1;
+  color: var(--accent);
+  background: #fbeed3;
+}
+
+.and {
+  font-family: var(--display), Georgia, serif;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--mustard);
+  text-shadow:
+    0 1px 0 #8f6412,
+    0 2px 0 #8f6412;
+}
+
+/* ---------- Hiasan isi ---------- */
+.mark {
+  width: 62px;
+  transform-origin: 50% 0;
+  animation: sway 5s ease-in-out infinite;
+  filter: drop-shadow(0 5px 5px rgb(60 25 10 / 25%));
+}
+
+.carousel,
+.cart {
+  display: block;
+  width: min(62vw, 250px);
+  margin: 0 auto 26px;
+  filter: drop-shadow(0 12px 12px rgb(60 25 10 / 28%));
+}
+
+.root [data-part="alt"] {
+  background: rgb(214 168 98 / 20%);
+}
+
+.root [data-part="band"] {
+  isolation: isolate;
+  padding-block: 92px 104px;
+}
+
+.root [data-part="band"] .backdrop {
+  z-index: -1;
+}
+
+.root [data-part="band"] .backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(13 44 60 / 72%), rgb(13 44 60 / 35%));
+}
+
+/* Kartu acara seperti papan berlampu */
+.root [data-part="event"] {
+  border: 9px solid var(--accent);
+  border-radius: 30px;
+  background: radial-gradient(circle, #fffaf0, #fbeed3);
+  box-shadow:
+    inset 0 0 0 2px #7d261533,
+    0 4px 0 #7d2615,
+    0 14px 22px rgb(60 25 10 / 20%);
+}
+
+.root [data-part="event"] h3 {
+  color: var(--accent);
+}
+
+.root [data-part="event"]:nth-child(even) {
+  border-color: var(--teal);
+  box-shadow:
+    inset 0 0 0 2px #123e4f33,
+    0 4px 0 #123e4f,
+    0 14px 22px rgb(60 25 10 / 20%);
+}
+
+.root [data-part="event"]:nth-child(even) h3 {
+  color: var(--teal);
+}
+
+/* ---------- Penutup ---------- */
+.footer {
+  color: var(--on-band);
+  background: #173f54;
+}
+
+.footerScene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 720px;
+  padding: 64px 24px 0;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+
+.footerScene .backdrop {
+  z-index: -1;
+}
+
+.footerText {
+  display: grid;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.footerNames .names {
+  font-size: 44px;
+  color: #fff3dc;
+  text-shadow:
+    0 2px 0 #7d2615,
+    0 3px 0 #7d2615,
+    0 6px 8px rgb(0 0 0 / 35%);
+}
+
+.footerNames .names[data-long="true"] {
+  font-size: 35px;
+}
+
+.footerCarousel {
+  position: absolute;
+  bottom: 110px;
+  width: min(60%, 270px);
+  filter: drop-shadow(0 14px 12px rgb(30 12 4 / 45%));
+}
+
+/* ---------- Layar pendek dan gerak ---------- */
+.root[data-moving="false"] :is(.spin, .seat img, .sway, .mark, .portraitRim) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :is(.cover, .cover *, .hero *, .mark, .portraitRim) {
+    animation: none !important;
+  }
+  .cover[data-opened="true"] {
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .cabin {
+    transform: none;
+  }
+  .heroBoard {
+    opacity: 1;
+  }
+}
