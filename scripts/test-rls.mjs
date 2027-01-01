@@ -58,6 +58,9 @@ const anon = client();
   const pw = await anon.rpc('get_public_wishes', { p_slug: 'budi-ani' });
   check('daftar ucapan publik hanya nama + ucapan',
     pw.data?.length >= 2 && !('attendance' in pw.data[0]) && !('guest_count' in pw.data[0]), JSON.stringify(pw));
+  const kat = await anon.rpc('get_partner_catalog', { p_slug: 'sahabat-wedding' });
+  check('katalog mitra hanya memuat nama, link, logo, dan WhatsApp',
+    Object.keys(kat.data ?? {}).sort().join() === 'logo,name,slug,url,whatsapp', JSON.stringify(kat));
   const up = await anon.storage.from('invitation-media').upload(`${BUDI}/hack.png`, png);
   check('tamu tidak bisa mengunggah file', !!up.error, 'upload berhasil');
   const pr = await anon.from('profiles').select('*');
@@ -135,6 +138,8 @@ const mitra = await login('mitra@nauvite.test');
   check('mitra melihat RSVP undangan kliennya', ws.data?.length === 1 && ws.data[0].invitation_id === SARI, JSON.stringify(ws));
   const up = await mitra.storage.from('invitation-media').upload(`${SARI}/foto.png`, png, { upsert: true });
   check('mitra bisa unggah foto undangan kliennya', !up.error, JSON.stringify(up.error));
+  const ks = await mitra.from('profiles').update({ catalog_slug: 'alamat-lain' }).eq('role', 'partner').select();
+  check('mitra tidak bisa mengganti alamat katalog', !!ks.error, JSON.stringify(ks));
   const st = await mitra.from('invitations').update({ partner_id: null }).eq('id', SARI).select();
   check('mitra tidak bisa melepas tanda mitra / status', !!st.error, JSON.stringify(st));
 }

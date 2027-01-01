@@ -58,7 +58,7 @@ const COLOR_DEMOS = new Set(["surat-cinta", "koran-pagi", "piringan-hitam", "her
 const NO_DEMO = new Set(["teman-pesta/stiker"]);
 
 /** Tema yang gambar kartunya memakai sampul (bukan isi), beserta titik potongnya. */
-const CARD_COVER: Record<string, string> = { "satu-garis": "50% 30%", "coretan-kita": "50% 43%", "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%", "kain-sarung": "50% 45%", "tiup-lilin": "50% 45%", "teman-pesta": "50% 39%", "pasar-malam": "50% 30%", "negeri-rajut": "50% 22%" };
+const CARD_COVER: Record<string, string> = { "satu-garis": "50% 30%", "coretan-kita": "50% 12%", "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%", "kain-sarung": "50% 45%", "tiup-lilin": "50% 45%", "teman-pesta": "50% 39%", "pasar-malam": "50% 30%", "negeri-rajut": "50% 22%" };
 
 /** Tema unggulan yang selalu tampil paling depan di katalog. */
 const FEATURED = new Set(["danau-angsa", "negeri-rajut", "pasar-malam", "kaca-patri"]);

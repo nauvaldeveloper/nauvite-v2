@@ -44,7 +44,8 @@ update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-00
 update public.profiles
 set role = 'partner',
     business_name = 'Sahabat Wedding',
-    business_url = 'https://instagram.com/contoh'
+    business_url = 'https://instagram.com/contoh',
+    catalog_slug = 'sahabat-wedding'
 where id = '00000000-0000-0000-0000-00000000000b';
 
 insert into public.invitations (id, slug, owner_id, partner_id, template_id, status, active_until, content)

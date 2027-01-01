@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Card, CardTitle, PageHeader } from "@/components/ui";
 import { shortDate } from "@/components/panel/format";
 import { countByPartner, getAccounts, listPartners } from "@/lib/admin/data";
-import { PartnerForm, PartnerResetPassword } from "./form";
+import { SITE_URL } from "@/lib/site-url";
+import { PartnerCatalogLink, PartnerForm, PartnerResetPassword } from "./form";
 import { PartnerLogo } from "./logo";
 
 export const metadata: Metadata = { title: "Mitra | Admin Nauvite" };
@@ -63,6 +64,7 @@ export default async function PartnersPage() {
                           ) : null}
                         </div>
                       </div>
+                      <PartnerCatalogLink partnerId={p.id} slug={p.catalog_slug} siteUrl={SITE_URL} />
                     </td>
                     <td className="px-4 py-3">
                       <PartnerResetPassword

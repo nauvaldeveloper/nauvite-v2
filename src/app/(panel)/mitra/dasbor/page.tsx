@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PanelLoading } from "@/components/panel/loading";
 import { PanelShell } from "@/components/panel/shell";
 import { PartnerInvitations } from "@/components/panel/my-invitations";
+import { CatalogCard } from "@/components/panel/catalog-card";
 import { PageHeader } from "@/components/ui";
 import { homeFor, requireUser } from "@/lib/auth/dal";
 
@@ -33,6 +34,7 @@ async function Content() {
         title="Undangan klien"
         description="Semua undangan klien yang kamu bawa ke Nauvite. Untuk menambah undangan baru, hubungi admin lewat WhatsApp."
       />
+      <CatalogCard />
       <PartnerInvitations />
     </PanelShell>
   );

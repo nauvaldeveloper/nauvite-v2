@@ -51,6 +51,7 @@ Panel editor **menampilkan isian secara otomatis** berdasarkan manifest template
    - Nama mitra tampil di undangan, misalnya "Dipersembahkan oleh [Nama WO]".
    - Dasbor mitra untuk mengelola undangan semua klien mereka.
    - Halaman "Jadi Mitra Nauvite" di landing.
+   - Katalog khusus tiap mitra di `/katalog/<alamat>` (1 Jan 2027): nama, logo, dan WhatsApp mitra, tanpa harga. Hanya tema pernikahan, tanpa tombol tanya, karena undangannya sudah masuk paket WO. Klien membuka contoh dengan nama mereka, menandai tema, lalu mengirim pilihannya ke WhatsApp mitra. Kode di `src/components/partner-catalog/`.
 4. **Template tambahan secara rutin**, termasuk adat lain (Minang, Bali, Bugis, Palembang) dan versi tanpa foto sebagai paket hemat.
 
 ## Ide fitur yang dicatat (belum dijadwalkan)

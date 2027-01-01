@@ -8,6 +8,7 @@ import { createLoginAccount } from "@/lib/auth/accounts";
 import { generatePassword } from "@/lib/auth/login-id";
 import { DEFAULT_MUSIC } from "@/lib/invitation/music";
 import { invitationTag } from "@/lib/invitation/public";
+import { partnerCatalogTag } from "@/lib/partner/catalog";
 import { SITE_SETTINGS_TAG } from "@/lib/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
@@ -353,8 +354,41 @@ export async function createPartner(_prev: PartnerState, formData: FormData): Pr
 
   const account = await createLoginAccount({ ...d, role: "partner" });
   if (!account.ok) return { error: account.error };
+
+  // Halaman katalog langsung jadi, alamatnya dari nama usaha. Kalau sudah dipakai mitra lain, diberi angka.
+  const base = catalogSlugOf(d.businessName);
+  for (const slug of base ? [base, `${base}-2`, `${base}-3`] : []) {
+    const { error } = await createAdminClient().from("profiles").update({ catalog_slug: slug }).eq("id", account.userId);
+    if (!error) break;
+  }
   refresh();
   return { credentials: { login: d.login, password: account.password, whatsapp: d.whatsapp, businessName: d.businessName } };
+}
+
+/** "RA Wedding" menjadi "ra-wedding". Kosong kalau namanya tidak punya cukup huruf latin. */
+function catalogSlugOf(name: string) {
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 46).replace(/^-+|-+$/g, "");
+  return SLUG_RE.test(slug) ? slug : null;
+}
+
+/** Ubah alamat halaman katalog mitra. Dikosongkan berarti halamannya dimatikan. */
+export async function setPartnerCatalogSlug(partnerId: string, _prev: SimpleState, formData: FormData): Promise<SimpleState> {
+  await requireAdmin();
+  if (!uuid.safeParse(partnerId).success) return { error: "Mitra tidak dikenal" };
+  const raw = String(formData.get("slug") ?? "").trim();
+  const parsed = raw ? slugSchema.safeParse(raw) : null;
+  if (parsed && !parsed.success) return { error: parsed.error.issues[0]?.message };
+  const slug = parsed ? parsed.data : null;
+
+  const supabase = await createClient();
+  const { data: before } = await supabase.from("profiles").select("catalog_slug").eq("id", partnerId).eq("role", "partner").maybeSingle();
+  if (!before) return { error: "Mitra tidak ditemukan" };
+  const { error } = await supabase.from("profiles").update({ catalog_slug: slug }).eq("id", partnerId);
+  if (error) return { error: error.code === "23505" ? "Alamat ini sudah dipakai mitra lain." : friendlyDbError(error.message, error.code) };
+
+  for (const old of [before.catalog_slug, slug]) if (old) updateTag(partnerCatalogTag(old));
+  refresh();
+  return { ok: slug ? "Tersimpan." : "Halaman katalog dimatikan." };
 }
 
 // ---------------------------------------------------------------------------
@@ -436,7 +470,7 @@ export async function setPartnerLogo(partnerId: string, formData: FormData): Pro
   const supabase = await createClient();
   const { data: before } = await supabase
     .from("profiles")
-    .select("business_logo")
+    .select("business_logo, catalog_slug")
     .eq("id", partnerId)
     .eq("role", "partner")
     .maybeSingle();
@@ -461,6 +495,7 @@ export async function setPartnerLogo(partnerId: string, formData: FormData): Pro
   // Undangan klien mitra ini langsung memakai logo baru.
   const { data: invs } = await supabase.from("invitations").select("slug").eq("partner_id", partnerId);
   for (const inv of invs ?? []) updateTag(invitationTag(inv.slug));
+  if (before.catalog_slug) updateTag(partnerCatalogTag(before.catalog_slug));
   refresh();
   return { ok: path ? "Logo disimpan" : "Logo dihapus" };
 }

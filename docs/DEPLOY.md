@@ -150,6 +150,8 @@ Migration `20261119000000_pengamanan.sql` (hasil uji keamanan 19 Nov 2026): tema
 
 Migration `20261122000000_katalog_cetak.sql` dan `20261122000100_katalog_cetak_isi.sql` (22 Nov 2026): tabel katalog undangan cetak `print_designs`, bucket storage `print-media` (hanya admin yang unggah), pengaturan `print` (minimal pesanan, lama produksi, harga plastik dan label), dan isi awal 51 desain. Gambar isi awal ada di `public/cetak/` jadi ikut ter-deploy bersama kode. Kode vendor dan harga modal tidak terbaca publik maupun klien (izin per kolom); panel admin membacanya lewat service role.
 
+Migration `20270101000000_katalog_mitra.sql` (1 Jan 2027): kolom `catalog_slug` di `profiles` dan fungsi `get_partner_catalog` untuk halaman `/katalog/<alamat mitra>`. Hanya menambah, tidak mengubah data lama, jadi aman dijalankan **sebelum** kode di-push. Mitra yang sudah ada langsung mendapat alamat dari nama usahanya; ubah di panel admin, menu Mitra.
+
 **Status:** migration pengamanan dan undangan cetak di atas sudah masuk database produksi (dikonfirmasi pemilik 25 Nov 2026).
 
 ## Supaya muncul di Google

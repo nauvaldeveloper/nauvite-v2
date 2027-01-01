@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
       { source: "/coba/contoh-midnight-dark", destination: "/coba/contoh-royal-gold-midnight", permanent: false },
       { source: "/tema/:id(bioskop|galeri-seni)", destination: "/tema", permanent: false },
       { source: "/tema/:id(floral-light|midnight-dark)", destination: "/tema/royal-gold", permanent: false },
+      { source: "/katalog", destination: "/tema", permanent: false },
       { source: "/undangan-digital", destination: "/tema", permanent: false },
     ];
   },

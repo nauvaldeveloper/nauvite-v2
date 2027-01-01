@@ -3,7 +3,8 @@
 import { useActionState, useState, useTransition } from "react";
 import { Button, Field, Input, Notice } from "@/components/ui";
 import { CredentialsCard } from "@/components/panel/credentials";
-import { createPartner, resetPassword, type AccountState, type PartnerState } from "@/lib/admin/actions";
+import { CopyButton } from "@/components/invitation/copy-button";
+import { createPartner, resetPassword, setPartnerCatalogSlug, type AccountState, type PartnerState, type SimpleState } from "@/lib/admin/actions";
 
 /** Tombol "Buat password baru" di tabel mitra. Password tidak pernah bisa dilihat ulang, jadi caranya dibuat baru. */
 export function PartnerResetPassword({
@@ -56,6 +57,48 @@ export function PartnerResetPassword({
           </div>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/** Link halaman katalog mitra, dengan tombol salin dan ganti alamat. */
+export function PartnerCatalogLink({ partnerId, slug, siteUrl }: { partnerId: string; slug: string | null; siteUrl: string }) {
+  const [editing, setEditing] = useState(false);
+  const [state, action, pending] = useActionState<SimpleState, FormData>(async (prev, form) => {
+    const res = await setPartnerCatalogSlug(partnerId, prev, form);
+    if (!res.error) setEditing(false);
+    return res;
+  }, {});
+  const link = "text-[13px] font-medium text-[#96711f] hover:underline disabled:opacity-60";
+
+  if (editing) {
+    return (
+      <form action={action} className="mt-2 grid gap-1.5">
+        <label className="text-[13px] text-[#5b655f]" htmlFor={`k-${partnerId}`}>
+          Alamat katalog, kosongkan untuk mematikan
+        </label>
+        <Input id={`k-${partnerId}`} name="slug" defaultValue={slug ?? ""} autoCapitalize="none" placeholder="mis. ra-wedding" />
+        {state.error ? <span className="text-[13px] text-red-700">{state.error}</span> : null}
+        <span className="flex gap-3">
+          <button type="submit" disabled={pending} className={link}>{pending ? "Menyimpan..." : "Simpan"}</button>
+          <button type="button" onClick={() => setEditing(false)} className={link}>Batal</button>
+        </span>
+      </form>
+    );
+  }
+  return (
+    <div className="mt-2">
+      {slug ? (
+        <a href={`/katalog/${slug}`} target="_blank" rel="noreferrer" className="text-[13px] hover:underline">
+          /katalog/{slug}
+        </a>
+      ) : (
+        <span className="text-[13px] text-[#5b655f]">Belum punya halaman katalog</span>
+      )}
+      <span className="flex gap-3">
+        {slug ? <CopyButton value={`${siteUrl}/katalog/${slug}`} label="Salin link" className={link} /> : null}
+        <button type="button" onClick={() => setEditing(true)} className={link}>{slug ? "Ganti alamat" : "Buat halaman"}</button>
+      </span>
     </div>
   );
 }

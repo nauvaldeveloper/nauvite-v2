@@ -194,7 +194,7 @@ Tanpa file gambar: bukit teh, pohon pelindung, pondok, kabut, dan pucuk teh semu
 Tanpa file gambar: ilustrasi SVG buatan sendiri di `src/templates/koran-pagi/art.tsx`. Font Grenze Gotisch, Frank Ruhl Libre, Source Serif 4, Archivo Narrow dari Google Fonts (OFL).
 
 ## Tema Surat Cinta (`surat-cinta`)
-Tanpa file gambar: semua ilustrasi SVG buatan sendiri di `src/templates/surat-cinta/art.tsx`. Semua font dari Google Fonts (lisensi OFL). `assets/fonts/PetitFormalScript-Regular.ttf` (OFL, lisensinya di folder yang sama) dipakai untuk gambar preview WhatsApp.
+Tanpa file gambar: semua ilustrasi SVG buatan sendiri di `src/templates/surat-cinta/art.tsx`. Semua font dari Google Fonts (lisensi OFL). `assets/fonts/PetitFormalScript-Regular.ttf` (OFL, lisensinya di folder yang sama) dipakai untuk gambar preview WhatsApp. `assets/fonts/Fraunces-Medium.ttf` (Google Fonts, OFL) dipakai untuk gambar preview katalog mitra; latarnya `assets/og-katalog.jpg` dan `public/landing/dinding-*.webp` disusun dari sampul tema sendiri lewat `scripts/dinding-katalog.py`.
 
 ## Landing page (`public/landing/`)
 Dibuat dari undangan demo milik Nauvite sendiri (bukan aset luar), dengan skrip puppeteer di luar repo.

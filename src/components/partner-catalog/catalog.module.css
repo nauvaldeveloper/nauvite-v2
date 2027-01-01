@@ -1,0 +1,187 @@
+/* Halaman katalog mitra. Sisanya memakai Tailwind dan token warna di globals.css. */
+
+/* ---------- Dinding sampul di layar pertama ---------- */
+.wall {
+  position: absolute;
+  inset: -12% -14%;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  transform: rotate(-7deg);
+}
+
+.lane {
+  flex: none;
+  width: 42%;
+  max-width: 230px;
+}
+
+.lane img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lane > div {
+  animation: naik 90s linear infinite;
+}
+
+.lane:nth-child(even) > div {
+  animation-direction: reverse;
+  animation-duration: 110s;
+}
+
+/* Dua salinan lajur yang sama, jadi bergeser setengah tinggi kembali ke gambar awal. */
+@keyframes naik {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(23 38 31 / 0.1) 0%, rgb(23 38 31 / 0.35) 30%, rgb(23 38 31 / 0.94) 60%, #17261f 76%);
+}
+
+.enter > * {
+  animation: masuk 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.enter > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.enter > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.enter > :nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+@keyframes masuk {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .wall {
+    inset: -20% -4% -20% 44%;
+    gap: 20px;
+  }
+
+  .lane {
+    width: 31%;
+    max-width: 260px;
+  }
+
+  .shade {
+    background: linear-gradient(to right, #17261f 40%, rgb(23 38 31 / 0.72) 54%, rgb(23 38 31 / 0.05) 82%);
+  }
+}
+
+/* ---------- Logo mitra di dalam lengkung ---------- */
+.medal {
+  position: relative;
+  display: grid;
+  width: 108px;
+  height: 108px;
+  place-items: center;
+}
+
+.medal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.medal img,
+.medal span {
+  display: grid;
+  width: 84px;
+  height: 84px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffcf6;
+  object-fit: cover;
+}
+
+/* ---------- Deretan tema pilihan ---------- */
+.rail {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* ---------- Tanda suka ---------- */
+
+/* Di samping nama tema, supaya tidak menutupi nama di gambar sampul. */
+.tile {
+  container-type: inline-size;
+}
+
+.heartTile {
+  top: calc(160cqw + 8px);
+}
+
+.heartTall {
+  top: calc(192.6cqw + 8px);
+}
+
+.heart svg {
+  transition:
+    fill 0.25s,
+    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.heart[aria-pressed="true"] svg {
+  fill: currentColor;
+  transform: scale(1.12);
+}
+
+/* ---------- Layar contoh ---------- */
+.viewer {
+  animation: buka 0.35s ease-out both;
+}
+
+.tray {
+  animation: trayNaik 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes buka {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes trayNaik {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane > div,
+  .enter > *,
+  .viewer,
+  .tray {
+    animation: none;
+  }
+}
