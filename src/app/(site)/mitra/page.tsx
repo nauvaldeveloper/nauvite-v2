@@ -12,7 +12,8 @@ import s from "@/components/landing/landing.module.css";
 import { getSiteSettings, rupiah, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Program Mitra | Nauvite",
+  title: "Program Mitra Undangan Digital untuk WO dan Vendor | Nauvite",
+  alternates: { canonical: "/mitra" },
   description:
     "Untuk WO, EO, MUA, fotografer, dan vendor dekorasi: tambahkan undangan digital ke paket acara klien dengan harga khusus mitra.",
   openGraph: {

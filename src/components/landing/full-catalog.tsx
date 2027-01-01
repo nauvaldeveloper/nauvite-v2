@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { CatalogItem } from "@/lib/demos";
 
@@ -166,7 +167,7 @@ function ThemeCard({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={demo.card}
-          alt=""
+          alt={`Undangan ${item.occasion.replace("-", " ")} digital tema ${item.name}${color}`}
           loading="lazy"
           className="block aspect-[5/8] w-full object-cover transition-opacity duration-500 group-hover:opacity-0"
           style={{ objectPosition: item.cardPosition }}
@@ -181,7 +182,9 @@ function ThemeCard({
         />
       </a>
 
-      <h3 className="mt-2.5 font-display text-[17px] font-medium leading-tight sm:text-[19px]">{item.name}</h3>
+      <h3 className="mt-2.5 font-display text-[17px] font-medium leading-tight sm:text-[19px]">
+        <Link href={`/tema/${item.id}`} className="hover:underline">{item.name}</Link>
+      </h3>
       <p className="mt-0.5 text-[12.5px] font-semibold text-muted">
         {item.region ?? item.categoryLabel}
         {item.withPhoto ? "" : ", tanpa foto"}

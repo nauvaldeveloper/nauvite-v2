@@ -6,7 +6,8 @@ import { getSiteSettings, priceLabels } from "@/lib/site";
 import { TrialFlow } from "./form";
 
 export const metadata: Metadata = {
-  title: "Coba gratis 1 hari | Nauvite",
+  title: "Coba Buat Undangan Digital Gratis 1 Hari | Nauvite",
+  alternates: { canonical: "/daftar" },
   description: "Pilih tema, isi undangan digital kalian sendiri, dan lihat hasilnya selama 1 hari, tanpa bayar.",
 };
 

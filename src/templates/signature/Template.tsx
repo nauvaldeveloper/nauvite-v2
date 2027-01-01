@@ -45,6 +45,13 @@ const body = Crimson_Pro({
 
 export type SignatureVariant = "royal-gold" | "floral-light" | "midnight-dark";
 
+/** Pilihan warna di tema gabungan (royal-gold/manifest.ts) dan variannya. */
+export const PALETTE_VARIANT: Record<string, SignatureVariant> = {
+  gold: "royal-gold",
+  floral: "floral-light",
+  midnight: "midnight-dark",
+};
+
 const VARIANT_CLASS: Record<SignatureVariant, string> = {
   "royal-gold": s.royal,
   "floral-light": s.floral,

@@ -638,26 +638,6 @@ insert into public.wishes (invitation_id, name, message, attendance, guest_count
   ('abababab-abab-abab-abab-abababababc3', 'Pakde Harto', 'Selamat jalan, Bayu dan Kinanti. Semoga perjalanannya lancar dan bahagia.', 'hadir', 2),
   ('abababab-abab-abab-abab-abababababc3', 'Teman satu gerbong', 'Kami antar sampai peron, oleh-olehnya jangan lupa.', 'hadir', 4);
 
--- Undangan demo tema Bioskop (dengan foto), tiga warna. Isi disalin dari demo Signature.
-insert into public.invitations (id, slug, template_id, status, active_until, content, template_options)
-select 'abababab-abab-abab-abab-abababababd1', 'contoh-bioskop', 'bioskop', 'active', now() + interval '365 days',
-  content, '{"bioskop": {"palette": "beludru"}}'::jsonb
-from public.invitations where slug = 'contoh-royal-gold';
-insert into public.invitations (id, slug, template_id, status, active_until, content, template_options)
-select 'abababab-abab-abab-abab-abababababd2', 'contoh-bioskop-malam', 'bioskop', 'active', now() + interval '365 days',
-  content, '{"bioskop": {"palette": "malam"}}'::jsonb
-from public.invitations where slug = 'contoh-royal-gold';
-insert into public.invitations (id, slug, template_id, status, active_until, content, template_options)
-select 'abababab-abab-abab-abab-abababababd3', 'contoh-bioskop-sepia', 'bioskop', 'active', now() + interval '365 days',
-  content, '{"bioskop": {"palette": "sepia"}}'::jsonb
-from public.invitations where slug = 'contoh-royal-gold';
-insert into public.wishes (invitation_id, name, message, attendance, guest_count)
-select id, w.name, w.message, 'hadir', w.n
-from public.invitations,
-  (values ('Tante Rina', 'Sudah pesan kursi paling depan. Selamat untuk Ozy dan Zelda!', 2),
-          ('Geng nonton Jumat malam', 'Akhirnya film yang kita tunggu tayang juga. Semoga bahagia sampai sekuelnya.', 5)) as w(name, message, n)
-where slug in ('contoh-bioskop', 'contoh-bioskop-malam', 'contoh-bioskop-sepia');
-
 -- Undangan demo tema Album Polaroid (dengan foto), tiga warna. Isi disalin dari demo Signature.
 insert into public.invitations (id, slug, template_id, status, active_until, content, template_options)
 select 'abababab-abab-abab-abab-abababababe1', 'contoh-album-polaroid', 'album-polaroid', 'active', now() + interval '365 days',
@@ -718,25 +698,13 @@ from public.invitations,
           ('Keluarga Tante Wulan', 'Semoga rumah tangganya selalu hangat seperti senja. Kami pasti datang.', 3)) as w(name, message, n)
 where slug in ('contoh-senja-pantai', 'contoh-senja-pantai-lembayung', 'contoh-senja-pantai-toska');
 
--- Undangan demo tema Galeri Seni (dengan foto), tiga warna. Isi disalin dari demo Signature.
-insert into public.invitations (id, slug, template_id, status, active_until, content, template_options)
-select 'abababab-abab-abab-abab-ababababa0b1', 'contoh-galeri-seni', 'galeri-seni', 'active', now() + interval '365 days',
-  content, '{"galeri-seni": {"palette": "putih"}}'::jsonb
-from public.invitations where slug = 'contoh-royal-gold';
-insert into public.invitations (id, slug, template_id, status, active_until, content, template_options)
-select 'abababab-abab-abab-abab-ababababa0b2', 'contoh-galeri-seni-zamrud', 'galeri-seni', 'active', now() + interval '365 days',
-  content, '{"galeri-seni": {"palette": "zamrud"}}'::jsonb
-from public.invitations where slug = 'contoh-royal-gold';
-insert into public.invitations (id, slug, template_id, status, active_until, content, template_options)
-select 'abababab-abab-abab-abab-ababababa0b3', 'contoh-galeri-seni-anggur', 'galeri-seni', 'active', now() + interval '365 days',
-  content, '{"galeri-seni": {"palette": "anggur"}}'::jsonb
-from public.invitations where slug = 'contoh-royal-gold';
-insert into public.wishes (invitation_id, name, message, attendance, guest_count)
-select id, w.name, w.message, 'hadir', w.n
-from public.invitations,
-  (values ('Mas Bayu', 'Konsepnya keren banget, berasa diundang ke pameran. Selamat ya kalian!', 2),
-          ('Keluarga Pak Harun', 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Kami akan hadir.', 4)) as w(name, message, n)
-where slug in ('contoh-galeri-seni', 'contoh-galeri-seni-zamrud', 'contoh-galeri-seni-anggur');
+-- Dua warna lain tema Royal Classic (royal-gold). Isi disalin dari demo lama yang warnanya sama.
+insert into public.invitations (slug, template_id, status, active_until, content, template_options)
+select 'contoh-royal-gold-floral', 'royal-gold', 'active', now() + interval '365 days', content, '{"royal-gold": {"palette": "floral"}}'::jsonb
+from public.invitations where slug = 'contoh-floral-light';
+insert into public.invitations (slug, template_id, status, active_until, content, template_options)
+select 'contoh-royal-gold-midnight', 'royal-gold', 'active', now() + interval '365 days', content, '{"royal-gold": {"palette": "midnight"}}'::jsonb
+from public.invitations where slug = 'contoh-midnight-dark';
 
 -- Undangan demo tema Paspor Cinta (dengan foto), tiga warna. Isi disalin dari demo Signature.
 insert into public.invitations (id, slug, template_id, status, active_until, content, template_options)

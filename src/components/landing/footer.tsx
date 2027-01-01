@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { OCCASION_PAGES } from "@/lib/landing/occasion-pages";
 import { IconWhatsapp } from "@/components/invitation/icons";
 
 /** Footer dan tombol WhatsApp melayang, dipakai semua halaman publik. */
@@ -21,6 +22,11 @@ export function SiteFooter({ businessName, waHref }: { businessName: string; waH
             <a href={waHref} target="_blank" rel="noreferrer" className="hover:text-white">WhatsApp</a>
           </nav>
         </div>
+        <nav aria-label="Jenis undangan" className="mx-auto mt-8 flex max-w-6xl flex-wrap gap-x-6 gap-y-2 text-[14px]">
+          {OCCASION_PAGES.map((p) => (
+            <Link key={p.slug} href={`/undangan-digital/${p.slug}`} className="hover:text-white">{p.h1}</Link>
+          ))}
+        </nav>
         <p className="mx-auto mt-8 max-w-6xl border-t border-white/10 pt-6 text-[13px]">
           &copy; {businessName}. Undangan dibuat dan diaktifkan oleh tim {businessName}.
         </p>

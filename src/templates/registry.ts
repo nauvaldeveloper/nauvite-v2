@@ -29,12 +29,10 @@ import negeriRajut from "./negeri-rajut/manifest";
 import kacaPatri from "./kaca-patri/manifest";
 import tiketKereta from "./tiket-kereta/manifest";
 import suratCinta from "./surat-cinta/manifest";
-import bioskop from "./bioskop/manifest";
 import albumPolaroid from "./album-polaroid/manifest";
 import lengkungBoho from "./lengkung-boho/manifest";
 import senjaPantai from "./senja-pantai/manifest";
 import kebunTeh from "./kebun-teh/manifest";
-import galeriSeni from "./galeri-seni/manifest";
 import pasporCinta from "./paspor-cinta/manifest";
 import sampulMajalah from "./sampul-majalah/manifest";
 import kainSarung from "./kain-sarung/manifest";
@@ -49,8 +47,6 @@ import tiupLilin from "./tiup-lilin/manifest";
  */
 export const TEMPLATES = [
   royalGold,
-  floralLight,
-  midnightDark,
   solidEditorial,
   sundaneseElegance,
   betawiHeritage,
@@ -72,12 +68,10 @@ export const TEMPLATES = [
   piringanHitam,
   herbarium,
   tiketKereta,
-  bioskop,
   albumPolaroid,
   lengkungBoho,
   senjaPantai,
   kebunTeh,
-  galeriSeni,
   pasporCinta,
   sampulMajalah,
   kainSarung,
@@ -91,9 +85,15 @@ export const TEMPLATES = [
   kacaPatri,
 ] as const satisfies readonly TemplateManifest[];
 
-export type TemplateId = (typeof TEMPLATES)[number]["id"];
+/**
+ * Tema lama yang sudah digabung ke tema lain (sekarang pilihan warna di royal-gold). Tidak ditawarkan lagi di
+ * katalog, tapi tetap terdaftar karena masih dipakai undangan klien dan link demo yang sudah tersebar.
+ */
+const RETIRED = [floralLight, midnightDark] as const satisfies readonly TemplateManifest[];
 
-const byId = new Map<string, TemplateManifest>(TEMPLATES.map((t) => [t.id, t]));
+export type TemplateId = (typeof TEMPLATES | typeof RETIRED)[number]["id"];
+
+const byId = new Map<string, TemplateManifest>([...TEMPLATES, ...RETIRED].map((t) => [t.id, t]));
 
 export function getManifest(id: string): TemplateManifest | undefined {
   return byId.get(id);
@@ -110,6 +110,6 @@ for (const t of TEMPLATES) {
     throw new Error(`Template ${t.id} punya key isian yang kembar`);
   }
 }
-if (byId.size !== TEMPLATES.length) {
+if (byId.size !== TEMPLATES.length + RETIRED.length) {
   throw new Error("Ada id template yang kembar di registry");
 }

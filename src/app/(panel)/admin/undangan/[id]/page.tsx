@@ -13,12 +13,19 @@ import { getAccounts, getInvitation, getWishStats, listPartners } from "@/lib/ad
 import { parseContent } from "@/lib/invitation/content";
 import { mainEventDate } from "@/lib/invitation/format";
 import type { TemplateManifest } from "@/templates/manifest";
-import { TEMPLATES } from "@/templates/registry";
+import { getManifest, TEMPLATES } from "@/templates/registry";
 import { AccountPanel, MetaForm } from "./forms";
 
 export const metadata: Metadata = { title: "Detail undangan | Admin Nauvite" };
 // Selalu butuh data login, jadi tidak disiapkan lebih dulu (lihat layout admin).
 export const instant = false;
+
+/** Tema untuk acara yang sama. Tema lama yang sudah ditarik tetap muncul kalau undangan ini memakainya. */
+function themeChoices(templateId: string): TemplateManifest[] {
+  const list: TemplateManifest[] = TEMPLATES.filter((t: TemplateManifest) => (t.occasion ?? "pernikahan") === occasionOf(templateId));
+  const current = getManifest(templateId);
+  return current && !list.some((t) => t.id === templateId) ? [current, ...list] : list;
+}
 
 export default async function InvitationDetail({ params, searchParams }: PageProps<"/admin/undangan/[id]">) {
   const { id } = await params;
@@ -239,7 +246,7 @@ export default async function InvitationDetail({ params, searchParams }: PagePro
                 partnerId: inv.partner_id ?? "",
                 adminNote: inv.admin_note ?? "",
               }}
-              templates={TEMPLATES.filter((t: TemplateManifest) => (t.occasion ?? "pernikahan") === occasionOf(inv.template_id)).map((t: TemplateManifest) => ({ id: t.id, name: t.name, category: categoryName(t) }))}
+              templates={themeChoices(inv.template_id).map((t: TemplateManifest) => ({ id: t.id, name: t.name, category: categoryName(t) }))}
               partners={partners.map((p) => ({ id: p.id, name: p.business_name ?? "Mitra" }))}
             />
           </Card>

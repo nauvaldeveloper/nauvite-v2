@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { TemplateProps } from "./types";
 import SolidEditorial from "./solid-editorial/Template";
-import Signature from "./signature/Template";
+import Signature, { PALETTE_VARIANT } from "./signature/Template";
 import Illustrated from "./illustrated/Template";
 import Adat from "./adat/Template";
 import KoranPagi from "./koran-pagi/Template";
@@ -15,17 +15,17 @@ import NegeriRajut from "./negeri-rajut/Template";
 import KacaPatri from "./kaca-patri/Template";
 import TiketKereta from "./tiket-kereta/Template";
 import SuratCinta from "./surat-cinta/Template";
-import Bioskop from "./bioskop/Template";
 import AlbumPolaroid from "./album-polaroid/Template";
 import LengkungBoho from "./lengkung-boho/Template";
 import SenjaPantai from "./senja-pantai/Template";
 import KebunTeh from "./kebun-teh/Template";
-import GaleriSeni from "./galeri-seni/Template";
 import PasporCinta from "./paspor-cinta/Template";
 import SampulMajalah from "./sampul-majalah/Template";
 import KainSarung from "./kain-sarung/Template";
 import TemanPesta from "./teman-pesta/Template";
 import TiupLilin from "./tiup-lilin/Template";
+import { resolveOptions } from "./options";
+import royalGold from "./royal-gold/manifest";
 import { occasionOf } from "@/lib/invitation/occasion";
 import sageGarden from "./sage-garden/manifest";
 import sageGardenTheme from "./sage-garden/theme";
@@ -144,8 +144,6 @@ function Template(props: TemplateProps) {
       return <TiketKereta {...props} />;
     case "surat-cinta":
       return <SuratCinta {...props} />;
-    case "bioskop":
-      return <Bioskop {...props} />;
     case "album-polaroid":
       return <AlbumPolaroid {...props} />;
     case "lengkung-boho":
@@ -154,8 +152,6 @@ function Template(props: TemplateProps) {
       return <SenjaPantai {...props} />;
     case "kebun-teh":
       return <KebunTeh {...props} />;
-    case "galeri-seni":
-      return <GaleriSeni {...props} />;
     case "paspor-cinta":
       return <PasporCinta {...props} />;
     case "sampul-majalah":
@@ -166,7 +162,10 @@ function Template(props: TemplateProps) {
       return <TiupLilin {...props} />;
     case "teman-pesta":
       return <TemanPesta {...props} />;
-    case "royal-gold":
+    case "royal-gold": {
+      const { palette } = resolveOptions(royalGold, props.invitation.templateOptions, props.invitation.id);
+      return <Signature {...props} variant={PALETTE_VARIANT[palette] ?? "royal-gold"} />;
+    }
     case "floral-light":
     case "midnight-dark":
       return <Signature {...props} variant={props.invitation.templateId} />;

@@ -31,12 +31,10 @@ const DEMO_SLUG: Record<string, string> = {
   "negeri-rajut": "contoh-negeri-rajut",
   "kaca-patri": "contoh-kaca-patri",
   "tiket-kereta": "contoh-tiket-kereta",
-  bioskop: "contoh-bioskop",
   "album-polaroid": "contoh-album-polaroid",
   "lengkung-boho": "contoh-lengkung-boho",
   "senja-pantai": "contoh-senja-pantai",
   "kebun-teh": "contoh-kebun-teh",
-  "galeri-seni": "contoh-galeri-seni",
   "paspor-cinta": "contoh-paspor-cinta",
   "sampul-majalah": "contoh-sampul-majalah",
   herbarium: "contoh-herbarium",
@@ -45,8 +43,6 @@ const DEMO_SLUG: Record<string, string> = {
   "surat-cinta": "contoh-surat-cinta",
   "solid-editorial": "dimas-laras",
   "royal-gold": "contoh-royal-gold",
-  "floral-light": "contoh-floral-light",
-  "midnight-dark": "contoh-midnight-dark",
   "kain-sarung": "contoh-kain-sarung",
   "tiup-lilin": "contoh-tiup-lilin",
   "teman-pesta": "contoh-teman-pesta",
@@ -56,13 +52,13 @@ const DEMO_SLUG: Record<string, string> = {
  * Tema dengan beberapa demo warna. Demo pertama memakai slug di DEMO_SLUG, sisanya
  * `<slug>-<warna>`. Nama warna diambil dari isian `palette` dan `paletteSwatches` manifest.
  */
-const COLOR_DEMOS = new Set(["surat-cinta", "koran-pagi", "piringan-hitam", "herbarium", "tiket-kereta", "bioskop", "album-polaroid", "lengkung-boho", "senja-pantai", "kebun-teh", "galeri-seni", "paspor-cinta", "sampul-majalah", "kain-sarung", "tiup-lilin", "teman-pesta", "kaca-patri", "coretan-kita", "satu-garis"]);
+const COLOR_DEMOS = new Set(["surat-cinta", "koran-pagi", "piringan-hitam", "herbarium", "tiket-kereta", "royal-gold", "album-polaroid", "lengkung-boho", "senja-pantai", "kebun-teh", "paspor-cinta", "sampul-majalah", "kain-sarung", "tiup-lilin", "teman-pesta", "kaca-patri", "coretan-kita", "satu-garis"]);
 
 /** Pilihan yang menunggu gambar milik klien, jadi tidak punya demo dan hanya muncul di editor. */
 const NO_DEMO = new Set(["teman-pesta/stiker"]);
 
 /** Tema yang gambar kartunya memakai sampul (bukan isi), beserta titik potongnya. */
-const CARD_COVER: Record<string, string> = { "satu-garis": "50% 30%", "coretan-kita": "50% 43%", "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", bioskop: "50% 40%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%", "kain-sarung": "50% 45%", "tiup-lilin": "50% 45%", "teman-pesta": "50% 39%", "pasar-malam": "50% 30%", "negeri-rajut": "50% 22%" };
+const CARD_COVER: Record<string, string> = { "satu-garis": "50% 30%", "coretan-kita": "50% 43%", "surat-cinta": "50% 50%", "koran-pagi": "50% 50%", "piringan-hitam": "50% 50%", herbarium: "50% 45%", "tiket-kereta": "50% 45%", "album-polaroid": "50% 40%", "paspor-cinta": "50% 45%", "kain-sarung": "50% 45%", "tiup-lilin": "50% 45%", "teman-pesta": "50% 39%", "pasar-malam": "50% 30%", "negeri-rajut": "50% 22%" };
 
 /** Tema unggulan yang selalu tampil paling depan di katalog. */
 const FEATURED = new Set(["danau-angsa", "negeri-rajut", "pasar-malam", "kaca-patri"]);

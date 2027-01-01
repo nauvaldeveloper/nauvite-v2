@@ -6,7 +6,8 @@ import { getCatalog, getOtherCatalog } from "@/lib/demos";
 import { getSiteSettings, priceLabels, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Katalog tema | Nauvite",
+  title: "Katalog Tema Undangan Digital | Nauvite",
+  alternates: { canonical: "/tema" },
   description:
     "Semua tema undangan digital Nauvite untuk pernikahan, khitanan, dan ulang tahun. Lihat demo dan coba gratis 24 jam.",
   openGraph: {

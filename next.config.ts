@@ -20,6 +20,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Tema yang sudah dihapus atau digabung: link demo lama diarahkan ke tempat yang masih ada.
+  redirects() {
+    return [
+      { source: "/:demo(contoh-bioskop.*|contoh-galeri-seni.*)", destination: "/tema", permanent: false },
+      { source: "/coba/contoh-floral-light", destination: "/coba/contoh-royal-gold-floral", permanent: false },
+      { source: "/coba/contoh-midnight-dark", destination: "/coba/contoh-royal-gold-midnight", permanent: false },
+      { source: "/tema/:id(bioskop|galeri-seni)", destination: "/tema", permanent: false },
+      { source: "/tema/:id(floral-light|midnight-dark)", destination: "/tema/royal-gold", permanent: false },
+      { source: "/undangan-digital", destination: "/tema", permanent: false },
+    ];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

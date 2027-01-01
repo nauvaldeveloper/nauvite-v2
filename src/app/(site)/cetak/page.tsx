@@ -17,6 +17,7 @@ import { getSiteSettings, rupiah, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Undangan Cetak | Nauvite",
+  alternates: { canonical: "/cetak" },
   description:
     "Undangan cetak dengan pilihan foil emas dan silver, set amplop, sampai hard cover. Bisa dipadukan dengan undangan digital lewat QR code.",
   openGraph: {

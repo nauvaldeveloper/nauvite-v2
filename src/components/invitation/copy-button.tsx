@@ -6,16 +6,19 @@ export function CopyButton({
   value,
   className,
   label = "Salin nomor",
+  keepSpaces = false,
 }: {
   value: string;
   className?: string;
   label?: string;
+  /** true untuk menyalin kalimat utuh. Bawaannya spasi dibuang, untuk nomor rekening. */
+  keepSpaces?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(value.replace(/\s+/g, ""));
+      await navigator.clipboard.writeText(keepSpaces ? value : value.replace(/\s+/g, ""));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {

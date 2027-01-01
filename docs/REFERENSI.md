@@ -163,3 +163,8 @@ Katalog: https://fioricardandgift.com/template (21 template, Rp75.000 dan Rp99.0
 ## Video undangan coretan dari TikTok @digitalweddinginvitation (1 Jan 2027)
 - Pemilik ingin tema Basic diperbanyak dengan gaya ini: coretan garis satu warna di kertas putih, tulisan spidol, foto hitam putih, banyak ruang kosong, gambar muncul seperti sedang digambar.
 - Versi Nauvite: Coretan Kita (pengantin naik vespa lewat depan rumah, menarik tali berisi foto). Yang tidak disalin: kalimat pembukanya, pasangan menutup wajah dengan foto, dua tangan dengan benang, kalender berlingkar dengan bola disko, dan strip foto miring.
+
+## indoinvite.com (1 Jan 2027)
+- Yang disukai pemilik: muncul di Google saat orang mencari "undangan khitanan digital" atau "undangan nikah digital".
+- Kekuatannya: sudah ada sejak 2022, punya sitemap, satu halaman khusus untuk tiap jenis acara, dan ribuan ulasan Google.
+- Versi Nauvite: halaman `/undangan-digital/<acara>` dan satu halaman per tema, dengan tulisan, contoh kata-kata WhatsApp, dan tanya jawab buatan sendiri.

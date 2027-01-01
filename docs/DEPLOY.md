@@ -152,6 +152,19 @@ Migration `20261122000000_katalog_cetak.sql` dan `20261122000100_katalog_cetak_i
 
 **Status:** migration pengamanan dan undangan cetak di atas sudah masuk database produksi (dikonfirmasi pemilik 25 Nov 2026).
 
+## Supaya muncul di Google
+
+Website sudah menyiapkan daftar halaman untuk Google di `/sitemap.xml` dan aturannya di `/robots.txt`. Halaman undangan klien sengaja tidak ikut muncul di pencarian demi privasi. Yang perlu dilakukan sekali saja:
+
+1. Buka https://search.google.com/search-console dan masuk dengan akun Google.
+2. Pilih **Awalan URL** (URL prefix), isi `https://nauvite.my.id`, klik **Lanjutkan**.
+3. Pilih cara verifikasi **Tag HTML**. Salin kodenya, pasang di `src/app/layout.tsx` pada `metadata.verification.google` (isi bagian `content` saja), lalu deploy.
+4. Setelah deploy selesai, klik **Verifikasi**.
+5. Buka menu **Peta Situs** (Sitemaps), isi `sitemap.xml`, klik **Kirim**.
+6. Tempel alamat halaman penting di kotak pencarian paling atas, lalu klik **Minta Pengindeksan**: halaman depan, `/tema`, `/undangan-digital/pernikahan`, `/undangan-digital/khitanan`, `/undangan-digital/ulang-tahun`, `/undangan-digital/adat`.
+
+Halaman untuk jenis acara baru ditambah di `src/lib/landing/occasion-pages.ts`; sitemap ikut bertambah sendiri.
+
 ## Undangan demo untuk landing page
 Tombol "Lihat demo" di katalog membuka undangan demo. Saat rilis, undangan berikut harus dibuat di database produksi (status aktif, masa aktif tanpa batas) dengan menjalankan `supabase/demo-produksi.sql` (langkah C di atas). Kalau ada tema baru, file itu dibuat ulang dari data lokal.
 
@@ -163,11 +176,9 @@ Tombol "Lihat demo" di katalog membuka undangan demo. Saat rilis, undangan berik
 | Sundanese Elegance | `contoh-sundanese-elegance` |
 | Javanese Keraton | `contoh-javanese-keraton` |
 | Betawi Heritage | `contoh-betawi-heritage` |
-| Bioskop (beludru, malam, sepia) | `contoh-bioskop`, `contoh-bioskop-malam`, `contoh-bioskop-sepia` |
 | Album Polaroid (krem, kraft, hitam) | `contoh-album-polaroid`, `contoh-album-polaroid-kraft`, `contoh-album-polaroid-hitam` |
 | Lengkung Boho (terakota, zaitun, mawar) | `contoh-lengkung-boho`, `contoh-lengkung-boho-zaitun`, `contoh-lengkung-boho-mawar` |
 | Senja Pantai (jingga, lembayung, toska) | `contoh-senja-pantai`, `contoh-senja-pantai-lembayung`, `contoh-senja-pantai-toska` |
-| Galeri Seni (putih, zamrud, anggur) | `contoh-galeri-seni`, `contoh-galeri-seni-zamrud`, `contoh-galeri-seni-anggur` |
 | Paspor Cinta (biru, merah, hijau) | `contoh-paspor-cinta`, `contoh-paspor-cinta-merah`, `contoh-paspor-cinta-hijau` |
 | Sampul Majalah (merah, monokrom, merah muda) | `contoh-sampul-majalah`, `contoh-sampul-majalah-monokrom`, `contoh-sampul-majalah-merah-muda` |
 | Tiket Kereta (tiga warna) | `contoh-tiket-kereta`, `contoh-tiket-kereta-biru`, `contoh-tiket-kereta-jambu` |
@@ -176,9 +187,9 @@ Tombol "Lihat demo" di katalog membuka undangan demo. Saat rilis, undangan berik
 | Koran Pagi (tiga warna) | `contoh-koran-pagi`, `contoh-koran-pagi-salem`, `contoh-koran-pagi-melati` |
 | Surat Cinta (merah anggur, biru laut, hijau zaitun) | `contoh-surat-cinta`, `contoh-surat-cinta-laut`, `contoh-surat-cinta-zaitun` |
 | Minimalist & Clean | `dimas-laras` |
-| Royal Gold | `contoh-royal-gold` |
-| Floral Light | `contoh-floral-light` |
-| Midnight Dark | `contoh-midnight-dark` |
+| Royal Classic (Royal Gold, Floral Light, Midnight Dark) | `contoh-royal-gold`, `contoh-royal-gold-floral`, `contoh-royal-gold-midnight` |
+| Floral Light (link lama) | `contoh-floral-light` |
+| Midnight Dark (link lama) | `contoh-midnight-dark` |
 
 Menambah demo tema baru tanpa menjalankan ulang seluruh file: buat demonya di database lokal, lalu jalankan `node scripts/demo-ke-cloud.mjs <slug>`. Skrip ini menyalin undangan dari lokal ke produksi memakai `.env.cloud` (alamat dan kunci service_role Supabase cloud, tidak ikut di-commit).
 

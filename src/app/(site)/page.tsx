@@ -10,6 +10,7 @@ import { CostCalculator } from "@/components/landing/cost-calculator";
 import { TryNames } from "@/components/landing/try-names";
 import { SiteFooter } from "@/components/landing/footer";
 import { LandingNav } from "@/components/landing/nav";
+import { BUSINESS_LD, JsonLd } from "@/components/landing/json-ld";
 import { Phone } from "@/components/landing/phone";
 import s from "@/components/landing/landing.module.css";
 import { getFullCatalog, getOtherCatalog } from "@/lib/demos";
@@ -20,7 +21,8 @@ import { getSiteSettings, HEMAT_FILL_FEE, priceLabels, rupiah, waLink } from "@/
 import { Stars } from "@/components/reviews/review-form";
 
 export const metadata: Metadata = {
-  title: "Nauvite | Undangan digital dan cetak",
+  title: "Undangan Digital Pernikahan, Khitanan, dan Ulang Tahun | Nauvite",
+  alternates: { canonical: "/" },
   description:
     "Undangan digital dan cetak untuk pernikahan, khitanan, dan ulang tahun. Ada nama tamu di sampul, RSVP, ucapan, amplop digital, dan musik. Bayar sekali, tamu tanpa batas.",
   openGraph: {
@@ -105,7 +107,12 @@ export default async function LandingPage() {
     ],
     [
       "Untuk acara apa saja?",
-      "Pernikahan, khitanan, dan ulang tahun sudah punya tema sendiri. Untuk acara lain, chat admin dulu supaya kami cek tema yang cocok.",
+      <>
+        <Link href="/undangan-digital/pernikahan" className="font-semibold text-brass underline">Pernikahan</Link>,{" "}
+        <Link href="/undangan-digital/khitanan" className="font-semibold text-brass underline">khitanan</Link>, dan{" "}
+        <Link href="/undangan-digital/ulang-tahun" className="font-semibold text-brass underline">ulang tahun</Link> sudah punya
+        tema sendiri. Untuk acara lain, chat admin dulu supaya kami cek tema yang cocok.
+      </>,
     ],
     ["Bisa pakai lagu sendiri?", "Bisa. Unggah file MP3 dari dasbor, lagu diputar saat tamu membuka undangan."],
     [
@@ -116,6 +123,7 @@ export default async function LandingPage() {
 
   return (
     <>
+      <JsonLd data={BUSINESS_LD} />
       <LandingNav waHref={waHello} businessName={site.businessName} />
 
       <main>
@@ -126,7 +134,7 @@ export default async function LandingPage() {
             <div className="text-center lg:text-left">
               <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-brass">Undangan digital dan cetak</p>
               <h1 className="mt-4 font-display text-[42px] font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-[68px]">
-                Satu link undangan, nama setiap tamu di sampulnya.
+                Undangan digital dengan nama setiap tamu di sampulnya.
               </h1>
               <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-ink/75 lg:mx-0">
                 Pilih tema, isi data sendiri dari HP, lalu kirim lewat WhatsApp. RSVP, ucapan, amplop digital, dan musik

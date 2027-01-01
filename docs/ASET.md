@@ -38,7 +38,7 @@ Sejak 21 Des 2026 foto lama (foto AI dari Nauvite v1) diganti foto asli dari Pex
 | `story4.webp` | https://www.pexels.com/photo/31619510/ |
 
 ## Foto demo pasangan kedua (`public/demo/pasangan-2/`)
-Pexels (lisensi Pexels), satu pasangan tanpa hijab, fotografer casper somia. Nama file sama dengan `signature/`. Dipakai pilihan warna kedua tema Basic: `contoh-bioskop-sepia`, `contoh-album-polaroid-kraft`, `contoh-lengkung-boho-zaitun`, `contoh-senja-pantai-lembayung`, `contoh-galeri-seni-zamrud`, `contoh-paspor-cinta-merah`, `contoh-sampul-majalah-monokrom`, `contoh-midnight-dark`.
+Pexels (lisensi Pexels), satu pasangan tanpa hijab, fotografer casper somia. Nama file sama dengan `signature/`. Dipakai pilihan warna kedua tema Basic: `contoh-album-polaroid-kraft`, `contoh-lengkung-boho-zaitun`, `contoh-senja-pantai-lembayung`, `contoh-paspor-cinta-merah`, `contoh-sampul-majalah-monokrom`, `contoh-midnight-dark`.
 
 | File | Sumber |
 |---|---|
@@ -166,9 +166,6 @@ Demo `contoh-lavender-mist` memakai foto Pexels `public/demo/signature/`, sampul
 ## Tema Tiket Kereta (`tiket-kereta`)
 Tanpa file gambar: ilustrasi SVG buatan sendiri di `src/templates/tiket-kereta/art.tsx`. Font Besley, Barlow, Barlow Condensed dari Google Fonts (OFL).
 
-## Tema Bioskop (`bioskop`)
-Tanpa file gambar baru: tirai, papan lampu, roll film, dan butiran film dibuat dengan CSS di `src/templates/bioskop/template.module.css`. Demo `contoh-bioskop` memakai foto demo Signature (`public/demo/signature/`). Font DM Serif Display, Oswald, Figtree dari Google Fonts (OFL).
-
 ## Tema Album Polaroid (`album-polaroid`)
 Tanpa file gambar baru: sampul album, polaroid, selotip, dan kertas bergaris dibuat dengan CSS di `src/templates/album-polaroid/template.module.css`. Demo `contoh-album-polaroid` memakai foto demo Signature (`public/demo/signature/`). Font Kalam, Karla, Courier Prime dari Google Fonts (OFL).
 
@@ -177,9 +174,6 @@ Tanpa file gambar baru: lengkung, matahari, dan pelangi boho dibuat dengan CSS d
 
 ## Tema Senja Pantai (`senja-pantai`)
 Tanpa file gambar baru: langit, matahari, dan ombak dibuat dengan CSS (gradien dan mask SVG) di `src/templates/senja-pantai/`. Demo `contoh-senja-pantai` memakai foto demo Signature (`public/demo/signature/`). Font DM Serif Display dan Figtree dari Google Fonts (OFL).
-
-## Tema Galeri Seni (`galeri-seni`)
-Tanpa file gambar baru: dinding, lampu sorot, bingkai, tiang dan tali beludru dibuat dengan CSS dan SVG di `src/templates/galeri-seni/`. Demo `contoh-galeri-seni` memakai foto demo Signature (`public/demo/signature/`). Font Libre Caslon Text dan Manrope dari Google Fonts (OFL).
 
 ## Tema Paspor Cinta (`paspor-cinta`)
 Tanpa file gambar baru: paspor, peta, stempel, label bagasi, dan boarding pass dibuat dengan CSS dan SVG di `src/templates/paspor-cinta/`. Ikon pesawat mengikuti bentuk ikon "flight" Material Icons (Apache 2.0). Demo `contoh-paspor-cinta` memakai foto demo Signature (`public/demo/signature/`). Font Young Serif, Work Sans, IBM Plex Mono dari Google Fonts (OFL).
