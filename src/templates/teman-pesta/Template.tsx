@@ -121,7 +121,7 @@ export default function TemanPesta({ invitation, guestName }: TemplateProps) {
                 <Friend k={friend} className={s.footerFriend} />
               )}
             </div>
-            <Credit invitation={invitation} />
+            <Credit invitation={invitation} plain={own} />
           </footer>
         </main>
 

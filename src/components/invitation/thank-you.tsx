@@ -122,9 +122,11 @@ export async function ThankYou({ invitation, guestName }: { invitation: PublicIn
 
       <footer className={s.footer}>
         <PartnerCredit partner={invitation.partner} />
-        <p>
-          Dibuat dengan <Link href="/">Nauvite</Link>
-        </p>
+        {palette === "stiker" ? null : (
+          <p>
+            Dibuat dengan <Link href="/">Nauvite</Link>
+          </p>
+        )}
       </footer>
     </div>
   );

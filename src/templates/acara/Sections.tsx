@@ -329,14 +329,16 @@ function EventCard({ event, title }: { event: InvitationEvent; title: string }) 
   );
 }
 
-/** Baris paling bawah: nama mitra dan Nauvite. */
-export function Credit({ invitation }: { invitation: PublicInvitation }) {
+/** Baris paling bawah: nama mitra dan Nauvite. `plain` menyembunyikan nama Nauvite (undangan dengan gambar milik klien). */
+export function Credit({ invitation, plain }: { invitation: PublicInvitation; plain?: boolean }) {
   return (
     <div className={b.made}>
       <PartnerCredit partner={invitation.partner} />
-      <p>
-        Dibuat dengan <Link href="/">Nauvite</Link>
-      </p>
+      {plain ? null : (
+        <p>
+          Dibuat dengan <Link href="/">Nauvite</Link>
+        </p>
+      )}
     </div>
   );
 }
