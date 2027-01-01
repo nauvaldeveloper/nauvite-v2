@@ -13,6 +13,7 @@ import { SITE_SETTINGS_TAG } from "@/lib/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
+import { TRIAL_FOREVER } from "@/lib/trial/until";
 import { getManifest, isTemplateId } from "@/templates/registry";
 
 /**
@@ -195,7 +196,7 @@ export async function setInvitationStatus(id: string, formData: FormData) {
   } else if (kind === "draft") {
     patch = { status: "draft" };
   } else if (kind === "trial") {
-    patch = { status: "draft", trial_until: addDays(new Date(), 1).toISOString() };
+    patch = { status: "draft", trial_until: TRIAL_FOREVER };
   } else {
     return;
   }

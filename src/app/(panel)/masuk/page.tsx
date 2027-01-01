@@ -41,7 +41,7 @@ export default function LoginPage({ searchParams }: PageProps<"/masuk">) {
           <p className="mt-5 text-center text-[14px] text-muted">
             Belum punya akun?{" "}
             <Link href="/daftar" className="font-semibold text-brass hover:underline">
-              Coba gratis 1 hari
+              Coba gratis
             </Link>
           </p>
         </div>

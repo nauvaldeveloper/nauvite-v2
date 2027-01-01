@@ -37,7 +37,7 @@ export function effectiveStatus(status: string, activeUntil: string | null, tria
   if (trialUntil) {
     return new Date(trialUntil).getTime() > now
       ? { label: "Uji coba", tone: "amber" as const }
-      : { label: "Uji coba habis", tone: "gray" as const };
+      : { label: "Contoh ditutup", tone: "gray" as const };
   }
   return { label: "Draf", tone: "gray" as const };
 }

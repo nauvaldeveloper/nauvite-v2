@@ -25,11 +25,6 @@ export function daysLeft(activeUntil: string | null): number | null {
   return Math.ceil((new Date(activeUntil).getTime() - Date.now()) / 86400_000);
 }
 
-/** Sisa uji coba dalam jam (nol atau negatif kalau habis). */
-export function hoursLeft(until: string): number {
-  return Math.ceil((new Date(until).getTime() - Date.now()) / 3600_000);
-}
-
 /**
  * Potongan visual undangan: foto sampul kalau ada, kalau tidak warna khas tema.
  * Nama pasangan ditulis di atasnya dengan huruf serif.

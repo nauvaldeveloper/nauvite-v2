@@ -3,7 +3,7 @@ import { Badge, ButtonLink, Card, CardTitle } from "@/components/ui";
 import { IconExternal } from "@/components/invitation/icons";
 import { filledNames, occasionOf, OCCASION_TEXT } from "@/lib/invitation/occasion";
 import { GuestLinkTool } from "@/components/panel/guest-link";
-import { InvitationCard, InvitationVisual, dayCountdown, daysLeft, hoursLeft } from "@/components/panel/invitation-card";
+import { InvitationCard, InvitationVisual, dayCountdown, daysLeft } from "@/components/panel/invitation-card";
 import { PhonePreview } from "@/components/panel/phone-preview";
 import { effectiveStatus, shortDate, templateName } from "@/components/panel/format";
 import { ReviewForm } from "@/components/reviews/review-form";
@@ -77,7 +77,7 @@ function Empty({ text }: { text: string }) {
   );
 }
 
-/** Undangan uji coba: sisa waktu, link contoh, dan tombol menerbitkan. */
+/** Undangan yang belum dibayar: link contoh dan tombol mengaktifkan. */
 function TrialNotice({
   slug,
   templateId,
@@ -91,18 +91,18 @@ function TrialNotice({
   until: string;
   site: SiteSettings;
 }) {
-  const hours = hoursLeft(until);
+  const open = effectiveStatus("draft", null, until).label === "Uji coba";
   const tier = getManifest(templateId)?.tier ?? "basic";
   const price = { hemat: site.priceHemat, basic: site.priceBasic, premium: site.pricePremium }[tier];
-  const message = `Halo, saya mau menerbitkan undangan ${coupleName} (${slug}), tema ${templateName(templateId)}.`;
+  const message = `Halo, saya mau mengaktifkan undangan ${coupleName} (${slug}), tema ${templateName(templateId)}.`;
   return (
     <div className="grid gap-4 rounded-2xl border border-[#ead9b4] bg-[#fbf3e1] px-5 py-5 text-[15px] text-[#5e4410]">
       <div>
-        <p className="font-display text-2xl font-medium">{hours > 0 ? `Uji coba, sisa ${hours} jam` : "Uji coba sudah selesai"}</p>
+        <p className="font-display text-2xl font-medium">{open ? "Masih gratis, coba sepuasnya" : "Link contohnya sedang ditutup"}</p>
         <p className="mt-1">
-          {hours > 0
-            ? "Link undangan sudah bisa dibuka dengan tanda contoh. Terbitkan supaya bisa disebar ke tamu."
-            : "Link undangan sudah tidak bisa dibuka, tapi isinya masih tersimpan dan masih bisa diubah."}
+          {open
+            ? "Undangan sudah bisa dibuka dengan tanda contoh. Kalau sudah cocok, aktifkan supaya tandanya hilang dan tamu bisa mengirim ucapan."
+            : "Isinya masih tersimpan dan masih bisa diubah. Chat admin kalau mau dibuka lagi."}
         </p>
       </div>
       <div className="flex flex-wrap gap-2.5">
@@ -112,9 +112,9 @@ function TrialNotice({
           rel="noreferrer"
           className="rounded-full bg-ink px-5 py-3 font-semibold text-[#f6f1e7] hover:bg-ink-2"
         >
-          Terbitkan, {rupiah(price)}
+          Aktifkan, {rupiah(price)}
         </a>
-        {hours > 0 ? (
+        {open ? (
           <a href={`/${slug}`} target="_blank" rel="noreferrer" className="rounded-full border border-[#5e4410]/30 px-5 py-3 font-semibold hover:border-[#5e4410]/60">
             Lihat contohnya
           </a>

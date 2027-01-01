@@ -6,9 +6,9 @@ import { getSiteSettings, priceLabels } from "@/lib/site";
 import { TrialFlow } from "./form";
 
 export const metadata: Metadata = {
-  title: "Coba Buat Undangan Digital Gratis 1 Hari | Nauvite",
+  title: "Coba Buat Undangan Digital Gratis | Nauvite",
   alternates: { canonical: "/daftar" },
-  description: "Pilih tema, isi undangan digital kalian sendiri, dan lihat hasilnya selama 1 hari, tanpa bayar.",
+  description: "Pilih tema, isi undangan digital kalian sendiri, dan lihat hasilnya. Gratis tanpa batas waktu, bayar kalau sudah cocok dan mau diaktifkan.",
 };
 
 export default function TrialPage({ searchParams }: PageProps<"/daftar">) {

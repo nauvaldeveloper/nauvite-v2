@@ -68,7 +68,7 @@ export default async function OccasionLanding({ params }: PageProps<"/undangan-d
               <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink/80">{page.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href={`/daftar?tema=${page.trial}`} className="rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-[#f6f1e7] hover:bg-ink-2">
-                  Coba gratis 1 hari
+                  Coba gratis
                 </Link>
                 <a
                   href={waHref}

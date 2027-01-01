@@ -91,7 +91,7 @@ export default async function ThemePage({ params }: PageProps<"/tema/[id]">) {
                   Buka demo
                 </a>
                 <Link href={`/daftar?tema=${t.demos[0].slug}`} className="rounded-full border border-ink/20 bg-card px-6 py-3.5 text-[15px] font-semibold hover:border-ink/40">
-                  Coba gratis 1 hari
+                  Coba gratis
                 </Link>
                 <a href={waHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-card px-6 py-3.5 text-[15px] font-semibold hover:border-ink/40">
                   <IconWhatsapp className="text-lg" /> Pesan

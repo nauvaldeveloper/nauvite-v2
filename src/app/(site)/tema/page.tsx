@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Katalog Tema Undangan Digital | Nauvite",
   alternates: { canonical: "/tema" },
   description:
-    "Semua tema undangan digital Nauvite untuk pernikahan, khitanan, dan ulang tahun. Lihat demo dan coba gratis 24 jam.",
+    "Semua tema undangan digital Nauvite untuk pernikahan, khitanan, dan ulang tahun. Lihat demo dan coba gratis.",
   openGraph: {
     title: "Katalog tema Nauvite",
     description: "Lihat semua tema undangan digital, buka demonya, dan pilih yang paling cocok.",
@@ -38,7 +38,7 @@ export default async function ThemesPage() {
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-ink/75">
             {ready.length} tema dengan {colors} pilihan tampilan. Ketuk gambar untuk membuka demonya, ganti warnanya, lalu
-            pesan atau coba gratis 24 jam dengan data kalian sendiri.
+            pesan atau coba gratis dengan data kalian sendiri.
           </p>
           <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2 text-[13.5px] font-semibold text-ink/80">
             {["Nama tamu di sampul", "RSVP dan ucapan", "Amplop digital", "Musik", "Tamu tanpa batas"].map((f) => (

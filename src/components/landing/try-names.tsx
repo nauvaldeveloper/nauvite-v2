@@ -178,7 +178,7 @@ export function TryNames({ items, whatsapp, siteUrl }: { items: CatalogItem[]; w
         {shown ? (
           <div className="grid w-full max-w-sm gap-2.5 text-center text-[15px] font-semibold">
             <a href={trial} className="rounded-full bg-ink px-5 py-3 text-[#f6f1e7] hover:bg-ink-2">
-              Isi sendiri, gratis 1 hari
+              Isi sendiri, gratis
             </a>
             <div className="grid grid-cols-2 gap-2.5">
               <a href={share} target="_blank" rel="noreferrer" className="rounded-full border border-ink/25 bg-card px-4 py-3 hover:border-ink/50">

@@ -58,8 +58,8 @@ export function TrialFlow({
         </header>
         <h1 className="mt-10 font-display text-4xl font-medium tracking-tight sm:text-5xl">Pilih tema undangannya</h1>
         <p className="mb-7 mt-3 max-w-xl text-[16px] leading-relaxed text-muted">
-          Coba gratis 1 hari. Ketuk gambar yang kalian suka, lalu isi namanya. Harga di bawah tema baru dibayar kalau
-          undangannya mau diterbitkan.
+          Coba dulu sepuasnya, gratis. Ketuk gambar yang kalian suka, lalu isi namanya. Harga di bawah tema baru dibayar
+          kalau kalian sudah cocok dan mau mengaktifkan undangannya.
         </p>
         <ThemePicker
           key={lastOccasion}
@@ -102,7 +102,7 @@ export function TrialFlow({
               <p className="mt-2 text-[15px] text-[#c9d2cc]">
                 {item.demos.length > 1 ? `${demo.label}, ` : ""}
                 {normals[item.tier] ? <s className="mr-1.5 opacity-70">{normals[item.tier]}</s> : null}
-                {prices[item.tier]} kalau diterbitkan
+                {prices[item.tier]} kalau diaktifkan
               </p>
               {item.demos.length > 1 && !state.created ? (
                 <ColorDots
@@ -140,7 +140,7 @@ export function TrialFlow({
             <>
               <h1 className="font-display text-4xl font-medium tracking-tight">Isi data awalnya</h1>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Setelah ini undangan kalian langsung jadi dan bisa dilihat selama 24 jam. Menerbitkannya baru bayar.
+                Setelah ini undangan kalian langsung jadi. Ubah dan lihat sepuasnya, bayarnya nanti kalau sudah mau diaktifkan.
               </p>
 
               {/* Tema terpilih di HP */}
@@ -158,7 +158,7 @@ export function TrialFlow({
                   <p className="font-display text-[21px] font-medium leading-tight">{item.name}</p>
                   <p className="mt-0.5 text-[13.5px] text-muted">
                     {normals[item.tier] ? <s className="mr-1.5">{normals[item.tier]}</s> : null}
-                    <strong className="font-semibold text-brass">{prices[item.tier]}</strong> kalau diterbitkan
+                    <strong className="font-semibold text-brass">{prices[item.tier]}</strong> kalau diaktifkan
                   </p>
                   {item.demos.length > 1 ? (
                     <ColorDots
@@ -199,7 +199,7 @@ function Created({ created }: { created: NonNullable<TrialState["created"]> }) {
   return (
     <div className="grid gap-5">
       <h1 className="font-display text-4xl font-medium tracking-tight">Undangannya jadi</h1>
-      <Notice tone="success">Akun jadi. Undangan kalian bisa dilihat selama 24 jam.</Notice>
+      <Notice tone="success">Akun jadi. Undangannya gratis dicoba, tanpa batas waktu.</Notice>
       <div className="rounded-2xl border border-line bg-card p-5">
         <p className="text-[13px] font-semibold text-muted">Username untuk masuk lagi</p>
         <p className="mt-1 break-all font-display text-2xl font-medium">{created.login}</p>

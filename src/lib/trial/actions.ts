@@ -11,10 +11,10 @@ import { getPublicInvitation } from "@/lib/invitation/public";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
+import { TRIAL_FOREVER } from "@/lib/trial/until";
 
-/** Pendaftaran uji coba gratis: membuat akun klien dan undangan draf yang bisa dilihat 24 jam. */
+/** Pendaftaran uji coba gratis: membuat akun klien dan undangan draf yang bisa dilihat tanpa batas waktu, dengan bilah contoh, sampai admin mengaktifkannya. */
 
-const TRIAL_HOURS = 24;
 // Pembatas supaya pendaftaran tidak dibanjiri.
 const MAX_PER_IP_PER_DAY = 3;
 const MAX_TOTAL_PER_DAY = 60;
@@ -97,10 +97,10 @@ export async function startTrial(_prev: TrialState, formData: FormData): Promise
   ]);
   if (byIp.error || total.error || byWa.error) return { error: "Pendaftaran sedang bermasalah. Coba lagi sebentar lagi." };
   if (byWa.count) {
-    return { fieldErrors: { whatsapp: "Nomor ini sudah pernah dipakai uji coba. Silakan masuk, atau chat admin kalau lupa password." } };
+    return { fieldErrors: { whatsapp: "Nomor ini sudah punya akun. Silakan masuk, atau chat admin kalau lupa password." } };
   }
   if ((byIp.count ?? 0) >= MAX_PER_IP_PER_DAY || (total.count ?? 0) >= MAX_TOTAL_PER_DAY) {
-    return { error: "Pendaftaran uji coba hari ini sudah penuh. Chat admin lewat WhatsApp, nanti kami buatkan." };
+    return { error: "Pendaftaran hari ini sudah penuh. Chat admin lewat WhatsApp, nanti kami buatkan." };
   }
 
   // Catat dulu, supaya kiriman ganda yang bersamaan ikut terhitung.
@@ -140,7 +140,7 @@ export async function startTrial(_prev: TrialState, formData: FormData): Promise
         template_id: item.id,
         owner_id: account.userId,
         status: "draft",
-        trial_until: new Date(Date.now() + TRIAL_HOURS * 3600_000).toISOString(),
+        trial_until: TRIAL_FOREVER,
         content,
         // Warna pilihan ikut demo. Isian lain memakai bawaan tema.
         template_options: (typeof options.palette === "string" ? { [item.id]: { palette: options.palette } } : {}) as { [key: string]: Json },

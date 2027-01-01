@@ -88,8 +88,8 @@ export default async function LandingPage() {
     [
       "Bisa dicoba dulu sebelum bayar?",
       <>
-        Bisa. <Link href="/daftar" className="font-semibold text-brass underline">Buat akun uji coba</Link>, isi undangannya, dan lihat hasilnya
-        selama 24 jam. Kalau cocok, chat admin untuk menerbitkan. Isinya tidak perlu diulang.
+        Bisa. <Link href="/daftar" className="font-semibold text-brass underline">Buat akun gratis</Link>, isi undangannya, dan lihat hasilnya
+        sepuasnya tanpa batas waktu. Kalau sudah cocok, baru bayar dan kami aktifkan supaya bisa disebar ke tamu. Isinya tidak perlu diulang.
       </>,
     ],
     ["Berapa banyak tamu yang bisa diundang?", "Tanpa batas. Bagikan link ke sebanyak mungkin keluarga dan kerabat tanpa biaya tambahan."],

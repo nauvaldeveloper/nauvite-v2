@@ -167,11 +167,11 @@ export default async function InvitationDetail({ params, searchParams }: PagePro
                     </Button>
                   </form>
                 ) : null}
-                {inv.status === "draft" ? (
+                {inv.status === "draft" && st.label !== "Uji coba" ? (
                   <form action={setStatus}>
                     <input type="hidden" name="kind" value="trial" />
                     <Button variant="secondary" className="w-full">
-                      Uji coba 24 jam
+                      Buka sebagai contoh
                     </Button>
                   </form>
                 ) : null}
