@@ -12,7 +12,7 @@ async function logoPng(path: string | null) {
   try {
     const res = await fetch(url);
     if (!res.ok) return null;
-    const png = await sharp(Buffer.from(await res.arrayBuffer())).resize(260, 260, { fit: "cover" }).png().toBuffer();
+    const png = await sharp(Buffer.from(await res.arrayBuffer())).resize(480, 480, { fit: "cover" }).png().toBuffer();
     return `data:image/png;base64,${png.toString("base64")}`;
   } catch {
     return null; // tanpa logo, huruf depan nama mitra yang tampil
@@ -30,7 +30,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ mitra: 
     readFile(join(process.cwd(), "assets/og-katalog.jpg")),
     logoPng(partner.logo),
   ]);
-  const long = partner.name.length > 18;
+  const long = partner.name.length > 14;
 
   const image = new ImageResponse(
     (
@@ -38,18 +38,18 @@ export async function GET(_req: Request, { params }: { params: Promise<{ mitra: 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`data:image/jpeg;base64,${background.toString("base64")}`} width={1200} height={630} alt="" style={{ position: "absolute", inset: 0 }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", width: 600, paddingLeft: 70 }}>
-          <div style={{ display: "flex", width: 150, height: 150, borderRadius: 75, border: "3px solid #c99c34", padding: 8 }}>
+          <div style={{ display: "flex", width: 244, height: 244, borderRadius: 122, border: "3px solid #c99c34", padding: 7 }}>
             {logo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={logo} width={128} height={128} alt="" style={{ borderRadius: 64 }} />
+              <img src={logo} width={224} height={224} alt="" style={{ borderRadius: 112 }} />
             ) : (
-              <div style={{ display: "flex", width: 128, height: 128, borderRadius: 64, background: "#fffcf6", color: "#17261f", alignItems: "center", justifyContent: "center", fontSize: 66 }}>
+              <div style={{ display: "flex", width: 224, height: 224, borderRadius: 112, background: "#fffcf6", color: "#17261f", alignItems: "center", justifyContent: "center", fontSize: 110 }}>
                 {partner.name.charAt(0).toUpperCase()}
               </div>
             )}
           </div>
-          <div style={{ fontSize: long ? 50 : 66, lineHeight: 1.08, marginTop: 32 }}>{partner.name}</div>
-          <div style={{ fontSize: 34, lineHeight: 1.3, marginTop: 16, color: "#e3c67c" }}>Pilihan undangan digital</div>
+          <div style={{ fontSize: long ? 50 : 66, lineHeight: 1.08, marginTop: 26 }}>{partner.name}</div>
+          <div style={{ fontSize: 34, lineHeight: 1.3, marginTop: 12, color: "#e3c67c" }}>Pilihan undangan digital</div>
         </div>
       </div>
     ),

@@ -88,8 +88,8 @@
 .medal {
   position: relative;
   display: grid;
-  width: 108px;
-  height: 108px;
+  width: 172px;
+  height: 172px;
   place-items: center;
 }
 
@@ -103,8 +103,8 @@
 .medal img,
 .medal span {
   display: grid;
-  width: 84px;
-  height: 84px;
+  width: 144px;
+  height: 144px;
   place-items: center;
   border-radius: 50%;
   background: #fffcf6;

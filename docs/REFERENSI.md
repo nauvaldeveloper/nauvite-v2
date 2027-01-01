@@ -168,3 +168,11 @@ Katalog: https://fioricardandgift.com/template (21 template, Rp75.000 dan Rp99.0
 - Yang disukai pemilik: muncul di Google saat orang mencari "undangan khitanan digital" atau "undangan nikah digital".
 - Kekuatannya: sudah ada sejak 2022, punya sitemap, satu halaman khusus untuk tiap jenis acara, dan ribuan ulasan Google.
 - Versi Nauvite: halaman `/undangan-digital/<acara>` dan satu halaman per tema, dengan tulisan, contoh kata-kata WhatsApp, dan tanya jawab buatan sendiri.
+
+## Senarai Visual (1 Jan 2027)
+Katalog: https://senaraivisual-katalog.netlify.app/ dan contoh Bugis: https://senaraivisual-bugis.netlify.app/
+
+- Yang disukai pemilik: undangan berbentuk video, dan ingin tahu apakah Nauvite bisa menyediakan versi video juga.
+- Yang mereka jual: file MP4 (Rp65.000, Premium Rp85.000), atau MP4 ditambah link dan nama tamu (Rp95.000, Premium Rp115.000). Mereka menulis sendiri bahwa RSVP, ucapan, dan buku tamu tidak tersedia.
+- Contoh Bugis: sampul diam dengan nama tamu, lalu satu video 1080x1920 berdurasi 64 detik, 24 MB. Isinya rumah adat, pasangan berbaju adat, daun berjatuhan, teks yang muncul bergantian.
+- Versi Nauvite: masih dibahas, belum ada yang dibuat. Desain dan gambar mereka tidak disalin.

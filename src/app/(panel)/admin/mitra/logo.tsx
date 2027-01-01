@@ -5,7 +5,7 @@ import { Button } from "@/components/ui";
 import { setPartnerLogo } from "@/lib/admin/actions";
 import { mediaUrl } from "@/lib/invitation/format";
 
-const SIZE = 320;
+const SIZE = 480;
 
 /**
  * Logo mitra di tabel admin: lingkaran kecil, klik untuk mengunggah atau mengganti.

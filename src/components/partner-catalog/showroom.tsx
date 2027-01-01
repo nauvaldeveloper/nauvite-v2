@@ -317,13 +317,13 @@ function Medal({ partner }: { partner: Partner }) {
   return (
     <div className={s.medal}>
       <svg viewBox="0 0 108 108" fill="none" aria-hidden="true">
-        <path d="M22 97A52 52 0 1 1 86 97" stroke="var(--color-gold)" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M24 98A53 53 0 1 1 84 98" stroke="var(--color-gold)" strokeWidth="1.1" strokeLinecap="round" />
       </svg>
       {partner.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={partner.logo} alt={`Logo ${partner.name}`} />
       ) : (
-        <span className="font-display text-[38px] font-medium text-ink" aria-hidden="true">{partner.name.charAt(0).toUpperCase()}</span>
+        <span className="font-display text-[62px] font-medium text-ink" aria-hidden="true">{partner.name.charAt(0).toUpperCase()}</span>
       )}
     </div>
   );
