@@ -1,0 +1,262 @@
+/* Tema Kupu Biru. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #f5f8fc;
+  --bg-2: #e8eff8;
+  --surface: #ffffff;
+  --ink: #34476a;
+  --title: #35507c;
+  --soft: #5d6e8c;
+  --line: #c9d7ea;
+  --accent: #4a6ea5;
+  --on-accent: #ffffff;
+  --band: #e8eff8;
+  --on-band: #34476a;
+  --gold: #7c9ccb;
+  --card-shadow: rgb(70 100 150 / 14%);
+  --radius: 22px;
+  --side: url("/templates/kupu-biru/samping.webp");
+  --text-at: 2.3s;
+  --tail: 110px;
+  --melt: 150px;
+  --fr: 0.6422;
+  --fw: 1;
+  --room: max(150px, calc(var(--hh) * 0.172));
+  --foot: max(34px, calc(var(--hh) * 0.045));
+  --pt-y: 0.8%;
+  --pt-x: 12.4%;
+  --pt-w: 75%;
+  --pt-h: 84%;
+  --pt-r: 50%;
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="names"] {
+  font-family: var(--script), cursive;
+  color: #35507c;
+}
+
+.theme [data-el="names"] i {
+  color: var(--gold);
+}
+
+.theme [data-el="main"] :is(h2, h3) {
+  color: var(--title);
+}
+
+/* Foto di dalam bingkai mempelai */
+.theme [data-el="portrait"] {
+  aspect-ratio: var(--fr);
+}
+
+.theme [data-el="portrait-photo"] {
+  position: absolute;
+  top: var(--pt-y);
+  left: var(--pt-x);
+  width: var(--pt-w);
+  height: var(--pt-h);
+  border-radius: var(--pt-r, 0);
+}
+
+.theme [data-el="cover-head"],
+.theme [data-el="hero-text"] {
+  top: max(18px, calc(var(--hh) * 0.036));
+  color: #40598a;
+}
+
+.theme [data-el="card"] {
+  padding: 16px 30px 20px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 10px 28px rgb(60 90 140 / 20%);
+}
+
+/* ---------- Rangkaian bunga dan kupu-kupu ---------- */
+/* Sebelum dibuka, rangkaiannya sedikit lebih kecil supaya tidak tertutup nama tamu */
+.wreath {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hh);
+  transform: translateY(calc(var(--hh) * -0.042)) scale(0.84);
+  transform-origin: 50% 46%;
+}
+
+.theme [data-opened="true"] .wreath {
+  animation: grow 2.8s cubic-bezier(0.4, 0.02, 0.2, 1) 0.5s both;
+}
+
+@keyframes grow {
+  to {
+    transform: none;
+  }
+}
+
+.veil {
+  position: absolute;
+  top: var(--pt-y);
+  left: var(--pt-x);
+  width: var(--pt-w);
+  height: var(--pt-h);
+  border-radius: 50%;
+  background: #e4edf8;
+}
+
+.theme [data-opened="true"] .veil {
+  animation: unveil 1.5s ease-in-out 0.5s both;
+}
+
+@keyframes unveil {
+  to {
+    opacity: 0;
+  }
+}
+
+.swarm {
+  position: absolute;
+  top: var(--pt-y);
+  left: var(--pt-x);
+  width: var(--pt-w);
+  height: var(--pt-h);
+}
+
+.swarm span {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+
+.swarm img,
+.visitors img {
+  display: block;
+  width: 100%;
+  animation: flap var(--f, 1.1s) ease-in-out var(--fd, 0s) infinite alternate;
+}
+
+@keyframes flap {
+  to {
+    transform: scaleX(0.72);
+  }
+}
+
+@keyframes flutter {
+  to {
+    transform: scaleX(0.25);
+  }
+}
+
+.theme [data-opened="true"] .swarm span {
+  animation: fly 2.5s cubic-bezier(0.5, 0.05, 0.7, 0.9) var(--d) both;
+}
+
+.theme [data-opened="true"] .swarm img {
+  animation: flutter 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--tr)) scale(1.35);
+  }
+}
+
+/* Yang tetap tinggal di bunganya */
+.visitors {
+  position: absolute;
+  inset: 0;
+}
+
+.visitors span {
+  position: absolute;
+  width: 15%;
+  transform: rotate(var(--r));
+}
+
+.visitors span:nth-child(1) { top: 73%; left: 76%; --r: 28deg; --f: 1.3s; }
+.visitors span:nth-child(2) { top: 84%; left: 22%; --r: -32deg; --f: 1.5s; width: 13%; }
+.visitors span:nth-child(3) { top: 31%; left: 3%; --r: -18deg; --f: 1.2s; width: 12%; }
+.visitors span:nth-child(4) { top: 9%; left: 79%; --r: 36deg; --f: 1.4s; width: 13%; }
+
+/* ---------- Isi ---------- */
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.mark img {
+  width: 34px;
+  height: auto;
+  transform: rotate(-16deg);
+}
+
+.mark img:nth-child(2) {
+  width: 52px;
+  transform: none;
+}
+
+.mark img:nth-child(3) {
+  transform: rotate(16deg);
+}
+
+.theme [data-part="alt"] {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 84px 178px;
+  background: linear-gradient(var(--bg), var(--bg-2) 130px calc(100% - 130px), var(--bg));
+}
+
+/* Hydrangea rendah di bawah bagian ini, diambil dari rangkaian bunganya */
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  bottom: -6px;
+  left: -20px;
+  z-index: -1;
+  height: 196px;
+  background: url("/templates/kupu-biru/bingkai.webp") 50% 100% / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 84px);
+  mask-image: linear-gradient(transparent, #000 84px);
+}
+
+.theme [data-part="event"],
+.theme [data-part="gift"] {
+  padding: 40px 26px 36px;
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  outline-offset: -8px;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+.theme [data-part="band"] {
+  isolation: isolate;
+  padding-block: 110px 120px;
+  background: none;
+}
+
+.theme [data-el="footer"] {
+  background: var(--bg);
+}
+
+.theme [data-el="band-art"] {
+  --band-wash: radial-gradient(70% 60% at 50% 46%, rgb(250 252 255 / 72%), transparent);
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 150px;
+}
+
+.theme [data-el="footer"] .visitors span:nth-child(1) { top: 62%; left: 72%; width: 62px; }
+.theme [data-el="footer"] .visitors span:nth-child(2) { top: 72%; left: 20%; width: 54px; }
+.theme [data-el="footer"] .visitors span:nth-child(3) { top: 50%; left: 12%; width: 40px; }
+.theme [data-el="footer"] .visitors span:nth-child(4) { top: 46%; left: 82%; width: 38px; }
+
+.theme[data-moving="false"] .visitors img {
+  animation: none;
+}

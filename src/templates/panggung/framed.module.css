@@ -1,0 +1,123 @@
+/*
+ * Panggung berbingkai (lihat Framed.tsx). Yang diisi tema:
+ * --fr rasio bingkai (lebar / tinggi), --room ruang untuk tulisan di atasnya, --foot jarak dari bawah layar,
+ * --pt-y --pt-x --pt-w --pt-h --pt-r letak dan lengkung foto di dalam bingkai, --fall-img kelopak yang jatuh.
+ */
+.scenery {
+  position: absolute;
+  inset: 0;
+}
+
+.framed {
+  --fh: min(calc(var(--cw) * var(--fw, 0.94) / var(--fr)), calc(var(--hh) - var(--room, 160px) - var(--foot, 16px)));
+  position: absolute;
+  top: calc(var(--hh) - var(--foot, 16px) - var(--fh));
+  left: 50%;
+  width: calc(var(--fh) * var(--fr));
+  height: var(--fh);
+  margin-left: calc(var(--fh) * var(--fr) / -2);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photo {
+  position: absolute;
+  top: var(--pt-y);
+  left: var(--pt-x);
+  width: var(--pt-w);
+  height: var(--pt-h);
+  overflow: hidden;
+  border-radius: var(--pt-r, 0);
+}
+
+.photo {
+  background: var(--bg-2);
+}
+
+.photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* ---------- Kelopak jatuh ---------- */
+.falling {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling i {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: var(--s);
+  height: calc(var(--s) * 1.3);
+  border-radius: 78% 14% 78% 30%;
+  background: var(--fall-img);
+  animation: fall var(--t) linear var(--d) infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(24px, 27svh) rotate(110deg);
+  }
+  50% {
+    transform: translate(-8px, 54svh) rotate(200deg);
+  }
+  75% {
+    transform: translate(20px, 81svh) rotate(320deg);
+  }
+  100% {
+    transform: translate(-6px, 112svh) rotate(430deg);
+  }
+}
+
+/* ---------- Latar hitung mundur dan penutup ---------- */
+.band,
+.footer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.band {
+  -webkit-mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent);
+  mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent);
+}
+
+.band > div {
+  top: var(--band-y, -60px);
+}
+
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--band-wash, none);
+}
+
+.footer {
+  -webkit-mask-image: linear-gradient(transparent, #000 110px calc(100% - 70px), transparent);
+  mask-image: linear-gradient(transparent, #000 110px calc(100% - 70px), transparent);
+}
+
+.footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--footer-wash, none);
+}

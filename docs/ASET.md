@@ -273,6 +273,15 @@ Folder: `public/templates/india-gulabi/`. Saudara India Mahal untuk pernikahan I
 - `public/templates/gulungan-surat/`: medali sengaja kosong, inisialnya ditulis lewat kode. Bunganya memakai ulang Dusty Blue.
 - `public/templates/taman-kertas/`: lima lembar kertas, daun pintu, rumpun bunga, dan bukit, masing-masing gambar terpisah supaya bisa bergerak sendiri.
 
+### Tema Tirai Beludru, Jendela Toskana, Seribu Lentera, Kupu Biru, Beranda Sakura, Kabut Pinus
+2 Jan 2027. Semua gambar dibuat Claude dari deskripsi sendiri lewat konektor **Figma AI** (gpt-image-2.5-flare), tanpa gambar dari situs lain. File mentah ada di `aset-mentah/<id tema>/`, pemotongnya `aset-mentah/_bersama/olah-enam.py [tirai|jendela|lentera|kupu|sakura|pinus|hias]` (tidak ikut Git). Bagian bersamanya di `src/templates/panggung/Framed.tsx`. Font Pinyon Script, Cormorant Garamond, Parisienne, Gilda Display, Marcellus, Alex Brush, Shippori Mincho, Forum, dan Mulish (lisensi OFL).
+
+- `tirai-beludru/`: dua sisi tirai dan kain atasnya dipotong dari satu gambar. Bingkai emas dan mawar terpisah.
+- `jendela-toskana/`: daun jendela dipotong dari gambar dinding, lalu dindingnya dilubangi supaya foto terlihat di dalamnya.
+- `seribu-lentera/`: `gelap.webp` adalah versi malam dari `terang.webp`, diwarnai ulang lewat kode.
+- `kupu-biru/`: sembilan kupu-kupu dipotong dari satu lembar.
+- `beranda-sakura/`: pintu kertas dipotong dari gambar berandanya. `kabut-pinus/`: pohon terdekat dipisah jadi `depan.webp`, kabutnya dari CSS.
+
 ### Coretan Kita
 Folder: `public/templates/coretan-kita/`, 1 Jan 2027. Coretan spidol hitam dibuat Claude lewat konektor **Figma AI** (gpt-image-2.5-sunburst) dari deskripsi sendiri, tanpa gambar rujukan: pengantin naik vespa, jalan depan rumah, dan 12 coretan kecil. `olah.py` di `aset-mentah/coretan-kita/` (tidak ikut Git) mengubah tintanya jadi topeng transparan supaya bisa diwarnai lewat CSS, membuat dua versi garis untuk efek coretan hidup, dan menyambung ujung gambar jalan. Font Shantell Sans (lisensi OFL).
 

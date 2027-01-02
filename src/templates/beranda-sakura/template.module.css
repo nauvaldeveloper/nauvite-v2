@@ -1,0 +1,297 @@
+/* Tema Beranda Sakura. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #fdf7f3;
+  --bg-2: #f9eae6;
+  --surface: #fffdfb;
+  --ink: #5b413a;
+  --title: #5e3f38;
+  --soft: #7d635c;
+  --line: #e6cfc8;
+  --accent: #955a5e;
+  --on-accent: #fffaf7;
+  --band: #f9eae6;
+  --on-band: #5b413a;
+  --gold: #b9787c;
+  --card-shadow: rgb(140 80 70 / 13%);
+  --radius: 10px;
+  --side: url("/templates/beranda-sakura/samping.webp");
+  --text-at: 3.3s;
+  --tail: 110px;
+  --melt: 150px;
+  --fr: 0.6631;
+  --fw: 0.9;
+  --room: max(168px, calc(var(--hh) * 0.19));
+  --foot: max(14px, calc(var(--hh) * 0.022));
+  --pt-y: 7.4%;
+  --pt-x: 9.6%;
+  --pt-w: 77.2%;
+  --pt-h: 89%;
+  --fall-img: linear-gradient(135deg, #fff4f3, #f3bfc4);
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="names"] {
+  font-family: var(--display), serif;
+  font-weight: 500;
+  color: #5e3f38;
+}
+
+.theme [data-el="names"] i {
+  color: var(--gold);
+}
+
+.theme [data-el="main"] :is(h2, h3) {
+  color: var(--title);
+}
+
+/* Foto di dalam bingkai mempelai */
+.theme [data-el="portrait"] {
+  aspect-ratio: var(--fr);
+}
+
+.theme [data-el="portrait-photo"] {
+  position: absolute;
+  top: var(--pt-y);
+  left: var(--pt-x);
+  width: var(--pt-w);
+  height: var(--pt-h);
+  border-radius: var(--pt-r, 0);
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"], [data-el="footer-text"]) [data-el="names"] {
+  font-size: min(42px, calc(var(--hh) * 0.056), calc(var(--cw) * 1.28 / var(--all)));
+  line-height: 1.32;
+}
+
+.theme [data-el="cover-head"] {
+  top: calc(var(--hh) * 0.128);
+  color: #5e3f38;
+  text-shadow: 0 0 10px rgb(232 214 205 / 95%), 0 0 4px rgb(232 214 205 / 90%);
+}
+
+.theme [data-el="card"] {
+  padding: 16px 30px 20px;
+  border-radius: 12px;
+  background: rgb(255 252 249 / 95%);
+  box-shadow: 0 10px 28px rgb(80 45 35 / 24%);
+}
+
+.theme [data-el="card"] button {
+  border-radius: 10px;
+}
+
+.theme [data-el="hero-text"] {
+  top: max(24px, calc(var(--hh) * 0.044));
+}
+
+/* Cahaya lembut di dinding, supaya tulisan tetap terbaca di dekat bunganya */
+.theme [data-el="cover-head"]::before {
+  content: "";
+  position: absolute;
+  inset: -46px max(-4%, calc(50% - 235px)) -34px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(226 207 197 / 96%) 30%, rgb(226 207 197 / 70%) 62%, transparent);
+}
+
+/* ---------- Beranda dan pintu geser ---------- */
+/* Bukaan pintu: 12,96% dari kiri, 26,61% dari atas, lebar 74,17%, tinggi 48,23% */
+.porch {
+  transform-origin: 50% 50.7%;
+}
+
+.facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.doorway {
+  position: absolute;
+  top: 26.61%;
+  left: 12.96%;
+  width: 74.17%;
+  height: 48.23%;
+  overflow: hidden;
+}
+
+.doorway img {
+  position: absolute;
+  top: 0;
+  display: block;
+  height: 100%;
+}
+
+.left {
+  left: 0;
+  width: 49.82%;
+}
+
+.right {
+  right: 0;
+  width: 50.2%;
+}
+
+.theme [data-opened="true"] .left {
+  animation: slideLeft 1.9s cubic-bezier(0.5, 0.03, 0.25, 1) 0.2s both;
+}
+
+.theme [data-opened="true"] .right {
+  animation: slideRight 1.9s cubic-bezier(0.5, 0.03, 0.25, 1) 0.2s both;
+}
+
+@keyframes slideLeft {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slideRight {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.theme [data-opened="true"] .porch {
+  animation:
+    walk 2.6s cubic-bezier(0.55, 0, 0.35, 1) 1.05s both,
+    vanish 0.5s ease-in 2.9s both;
+}
+
+@keyframes walk {
+  to {
+    transform: scale(2.7);
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Taman ---------- */
+.inside {
+  position: absolute;
+  inset: 0;
+}
+
+.theme [data-opened="false"] .inside {
+  visibility: hidden;
+}
+
+.garden {
+  transform: scale(1.1);
+  transform-origin: 50% 50%;
+}
+
+.theme [data-opened="true"] .garden {
+  animation: closer 3.6s cubic-bezier(0.5, 0, 0.3, 1) 0.2s both;
+}
+
+@keyframes closer {
+  from {
+    transform: none;
+  }
+}
+
+.wash {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40%;
+  background: radial-gradient(66% 58% at 50% 26%, rgb(255 249 246 / 95%), rgb(255 249 246 / 66%) 54%, transparent);
+}
+
+.arrive {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hh);
+  transform-origin: 50% 52%;
+}
+
+.theme [data-opened="true"] .arrive {
+  animation: arrive 3.4s cubic-bezier(0.5, 0, 0.3, 1) 0.2s both;
+}
+
+@keyframes arrive {
+  0%,
+  12% {
+    transform: scale(0.44);
+  }
+}
+
+/* ---------- Isi ---------- */
+.mark {
+  width: 120px;
+  height: auto;
+  transform: rotate(-14deg);
+}
+
+.theme [data-part="alt"] {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 150px 168px;
+  background: linear-gradient(var(--bg), var(--bg-2) 130px calc(100% - 130px), var(--bg));
+}
+
+.theme [data-part="alt"] .mark {
+  display: none;
+}
+
+/* Ranting sakura masuk dari sudut kiri atas dan kanan bawah */
+.theme [data-part="alt"]::before,
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 250px;
+  height: 164px;
+  background: url("/templates/beranda-sakura/ranting.webp") 0 0 / 100% auto no-repeat;
+}
+
+.theme [data-part="alt"]::before {
+  top: 0;
+  left: -8px;
+}
+
+.theme [data-part="alt"]::after {
+  right: -60px;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.theme [data-part="event"],
+.theme [data-part="gift"] {
+  padding: 40px 26px 36px;
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  outline-offset: -8px;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+.theme [data-part="band"] {
+  isolation: isolate;
+  padding-block: 110px 120px;
+  background: none;
+}
+
+.theme [data-el="footer"] {
+  background: var(--bg);
+}
+
+.theme [data-el="band-art"] {
+  --band-wash: radial-gradient(74% 62% at 50% 46%, rgb(255 249 246 / 88%), rgb(255 249 246 / 40%) 72%, transparent);
+}
+
+.theme [data-el="footer-art"] {
+  --footer-wash: radial-gradient(70% 34% at 50% 33%, rgb(255 249 246 / 88%), rgb(255 249 246 / 50%) 60%, transparent);
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 178px;
+}
+
+.theme[data-moving="false"] [data-el="falling"] {
+  display: none;
+}

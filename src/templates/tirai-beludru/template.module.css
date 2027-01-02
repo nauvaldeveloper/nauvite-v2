@@ -1,0 +1,275 @@
+/* Tema Tirai Beludru. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #3a0d15;
+  --bg-2: #43111a;
+  --surface: #521823;
+  --ink: #fbeedb;
+  --title: #f6dca8;
+  --soft: #e5c9bb;
+  --line: #8a4a45;
+  --accent: #e3bd74;
+  --on-accent: #41101a;
+  --band: #3a0d15;
+  --on-band: #f6dca8;
+  --gold: #e0b766;
+  --error: #ffc2b0;
+  --card-shadow: rgb(20 2 6 / 34%);
+  --radius: 14px;
+  --side: url("/templates/tirai-beludru/samping.webp");
+  --text-at: 2.5s;
+  --tail: 110px;
+  --melt: 150px;
+  --fr: 0.6461;
+  --fw: 0.92;
+  --room: calc(var(--hh) * 0.19 + 114px);
+  --foot: max(10px, calc(var(--hh) * 0.018));
+  --pt-y: 14.2%;
+  --pt-x: 17.4%;
+  --pt-w: 66%;
+  --pt-h: 76.4%;
+  --pt-r: 46% 46% 0 0 / 7% 7% 0 0;
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="names"] {
+  font-family: var(--script), cursive;
+  color: #fbe9c8;
+}
+
+.theme [data-el="names"] i {
+  color: var(--gold);
+}
+
+.theme [data-el="main"] :is(h2, h3) {
+  color: var(--title);
+}
+
+/* Foto di dalam bingkai mempelai */
+.theme [data-el="portrait"] {
+  aspect-ratio: var(--fr);
+}
+
+.theme [data-el="portrait-photo"] {
+  position: absolute;
+  top: var(--pt-y);
+  left: var(--pt-x);
+  width: var(--pt-w);
+  height: var(--pt-h);
+  border-radius: var(--pt-r, 0);
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"]) {
+  color: #f9e6cb;
+  text-shadow: 0 2px 14px rgb(30 2 8 / 80%);
+}
+
+.theme [data-el="cover-head"] {
+  top: max(150px, 21svh);
+  gap: 8px;
+}
+
+.theme [data-el="cover-head"] [data-el="names"] {
+  font-size: min(calc(var(--cw) * 0.2), 11svh, calc(var(--cw) * 1.46 / var(--len)));
+  line-height: 0.98;
+}
+
+.theme [data-el="cover-head"] [data-el="names"] i {
+  font-size: 0.6em;
+}
+
+.theme [data-el="card"] {
+  padding: 16px 30px 20px;
+  border: 1px solid rgb(224 183 102 / 60%);
+  border-radius: 18px;
+  color: #fbeedb;
+  background: rgb(62 11 20 / 90%);
+  box-shadow: 0 12px 30px rgb(20 0 5 / 45%);
+}
+
+.theme [data-el="hero-text"] {
+  top: calc(var(--hh) * 0.192);
+}
+
+/* ---------- Tirai ---------- */
+.curtain {
+  pointer-events: none;
+}
+
+.left,
+.right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.1%;
+}
+
+.left {
+  left: 0;
+  transform-origin: 0 50%;
+}
+
+.right {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+.left img,
+.right img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  filter: drop-shadow(0 8px 10px rgb(12 0 3 / 55%));
+}
+
+.theme [data-opened="true"] :is(.left, .right) {
+  animation: gather 2.7s cubic-bezier(0.5, 0.02, 0.2, 1) 0.25s both;
+}
+
+@keyframes gather {
+  to {
+    transform: scaleX(0.33);
+  }
+}
+
+/* ---------- Di balik tirai ---------- */
+.inside {
+  position: absolute;
+  inset: 0;
+}
+
+.theme [data-opened="false"] .inside {
+  visibility: hidden;
+}
+
+.theme [data-opened="true"] .inside {
+  animation: lights 2.2s ease-out 0.5s both;
+}
+
+@keyframes lights {
+  from {
+    opacity: 0.25;
+  }
+}
+
+.glow {
+  position: absolute;
+  top: calc(var(--pt) + var(--ih) * 0.1 - var(--cw) * 0.5);
+  left: 50%;
+  width: calc(var(--cw) * 1.2);
+  height: calc(var(--cw) * 1.2);
+  margin-left: calc(var(--cw) * -0.6);
+  background: radial-gradient(closest-side, rgb(255 205 130 / 42%), rgb(255 190 110 / 14%) 50%, transparent);
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.55;
+  }
+}
+
+.theme [data-opened="true"] [data-el="framed"] {
+  animation: forward 2.8s cubic-bezier(0.3, 0.1, 0.2, 1) 0.55s both;
+}
+
+@keyframes forward {
+  from {
+    transform: translateY(26px) scale(0.84);
+  }
+}
+
+/* ---------- Isi ---------- */
+.mark {
+  width: 168px;
+  height: auto;
+}
+
+.roses {
+  width: 130px;
+  height: auto;
+}
+
+/* Hiasan tirai di atas bagian yang berwarna lain */
+.theme [data-part="alt"] {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 138px 84px;
+  background: linear-gradient(var(--bg-2), var(--bg-2) calc(100% - 130px), var(--bg));
+}
+
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 128px;
+  background: url("/templates/tirai-beludru/atas.webp") 50% 0 / 540px auto no-repeat;
+  filter: drop-shadow(0 7px 8px rgb(12 0 3 / 45%));
+}
+
+.theme [data-part="event"],
+.theme [data-part="gift"] {
+  padding: 40px 26px 36px;
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  outline-offset: -8px;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+.theme [data-part="gift"] img {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #fffaf0;
+}
+
+.theme [data-part="band"] {
+  isolation: isolate;
+  padding-block: 110px 120px;
+  background: none;
+}
+
+.theme [data-el="footer"] {
+  background: var(--bg);
+}
+
+.theme [data-el="band-art"] {
+  --band-y: -400px;
+  --band-wash: linear-gradient(rgb(40 8 14 / 46%), rgb(40 8 14 / 46%));
+}
+
+.footerArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.footerArt .curtain {
+  top: 0;
+}
+
+.footerArt::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 120px;
+  background: linear-gradient(transparent, var(--bg));
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 190px;
+  text-shadow: 0 2px 12px rgb(30 2 8 / 80%);
+}
+
+.theme[data-moving="false"] .glow {
+  animation: none;
+}

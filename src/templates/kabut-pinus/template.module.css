@@ -1,0 +1,263 @@
+/* Tema Kabut Pinus. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #f2f4ee;
+  --bg-2: #e4eae0;
+  --surface: #fbfcf8;
+  --ink: #2d4034;
+  --title: #24372b;
+  --soft: #56685b;
+  --line: #c6d1c3;
+  --accent: #3f5a46;
+  --on-accent: #f8faf4;
+  --band: #e4eae0;
+  --on-band: #24372b;
+  --gold: #8a7a4e;
+  --card-shadow: rgb(40 60 45 / 14%);
+  --radius: 14px;
+  --side: url("/templates/kabut-pinus/samping.webp");
+  --text-at: 2.9s;
+  --tail: 110px;
+  --melt: 150px;
+  --fr: 0.6682;
+  --fw: 0.9;
+  --room: max(150px, calc(var(--hh) * 0.172));
+  --foot: max(14px, calc(var(--hh) * 0.022));
+  --pt-y: 5%;
+  --pt-x: 11.5%;
+  --pt-w: 76%;
+  --pt-h: 88.5%;
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="names"] {
+  font-family: var(--display), Georgia, serif;
+  letter-spacing: 0.01em;
+  color: #24372b;
+}
+
+.theme [data-el="names"] i {
+  color: var(--gold);
+}
+
+.theme [data-el="main"] :is(h2, h3) {
+  color: var(--title);
+}
+
+/* Foto di dalam bingkai mempelai */
+.theme [data-el="portrait"] {
+  aspect-ratio: var(--fr);
+}
+
+.theme [data-el="portrait-photo"] {
+  position: absolute;
+  top: var(--pt-y);
+  left: var(--pt-x);
+  width: var(--pt-w);
+  height: var(--pt-h);
+  border-radius: var(--pt-r, 0);
+}
+
+.theme :is([data-el="hero-text"], [data-el="footer-text"]) [data-el="names"] {
+  font-size: min(48px, calc(var(--hh) * 0.066), calc(var(--cw) * 1.56 / var(--all)));
+  line-height: 1.16;
+}
+
+.theme [data-el="cover-head"] {
+  top: max(112px, 17svh);
+  gap: 8px;
+  color: #24372b;
+}
+
+.theme [data-el="cover-head"] [data-el="names"] {
+  font-size: min(calc(var(--cw) * 0.165), 9.5svh, calc(var(--cw) * 1.06 / var(--len)));
+  line-height: 1.02;
+}
+
+.theme [data-el="cover-head"] [data-el="names"] i {
+  font-size: 0.62em;
+}
+
+.theme [data-el="card"] {
+  padding: 16px 30px 20px;
+  border-radius: 18px;
+  background: rgb(250 252 246 / 94%);
+  box-shadow: 0 10px 28px rgb(16 30 20 / 34%);
+}
+
+.theme [data-el="hero-text"] {
+  top: max(20px, calc(var(--hh) * 0.034));
+}
+
+/* ---------- Hutan ---------- */
+.forest {
+  transform-origin: 50% 58%;
+}
+
+.theme [data-opened="true"] .forest {
+  animation: walk 4s cubic-bezier(0.4, 0.02, 0.2, 1) 0.1s both;
+}
+
+@keyframes walk {
+  to {
+    transform: scale(1.16);
+  }
+}
+
+/* Pohon dan pakis terdekat: terlewati di kiri kanan saat melangkah masuk */
+.near {
+  transform-origin: 50% 52%;
+  pointer-events: none;
+}
+
+.theme [data-opened="true"] .near {
+  animation: pass 3s cubic-bezier(0.5, 0.02, 0.4, 1) 0.1s both;
+}
+
+@keyframes pass {
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(2.5);
+  }
+}
+
+.wash {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 52%;
+  background: radial-gradient(70% 66% at 50% 34%, rgb(244 245 238 / 88%), rgb(244 245 238 / 52%) 56%, transparent);
+}
+
+/* ---------- Kabut ---------- */
+.fog {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fog i {
+  position: absolute;
+  top: var(--y);
+  left: -60%;
+  width: 220%;
+  height: var(--h);
+  background: radial-gradient(closest-side, rgb(243 245 238 / 92%), rgb(243 245 238 / 46%) 52%, transparent);
+  animation: drift 13s ease-in-out infinite alternate;
+}
+
+.fog i:nth-child(1) { --y: 34%; --h: 42%; }
+.fog i:nth-child(2) { --y: 50%; --h: 34%; animation-duration: 17s; animation-direction: alternate-reverse; }
+.fog i:nth-child(3) { --y: 62%; --h: 26%; animation-duration: 15s; }
+
+@keyframes drift {
+  from {
+    transform: translateX(-9%);
+  }
+  to {
+    transform: translateX(9%);
+  }
+}
+
+.theme [data-opened="true"] .fog {
+  animation: clear 3s ease-in-out 0.5s both;
+}
+
+@keyframes clear {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.5);
+  }
+}
+
+.arrive {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hh);
+  transform-origin: 50% 58%;
+}
+
+.theme [data-opened="false"] .arrive {
+  visibility: hidden;
+}
+
+.theme [data-opened="true"] .arrive {
+  animation: arrive 3.3s cubic-bezier(0.4, 0.02, 0.2, 1) 0.6s both;
+}
+
+@keyframes arrive {
+  0% {
+    opacity: 0;
+    transform: scale(0.56);
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Isi ---------- */
+.mark {
+  width: 150px;
+  height: auto;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent 94%);
+  mask-image: linear-gradient(#000 40%, transparent 94%);
+}
+
+.theme [data-part="alt"] {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 84px 210px;
+  background: linear-gradient(var(--bg), var(--bg-2) 130px calc(100% - 120px), var(--bg));
+}
+
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  bottom: -2px;
+  left: -12px;
+  z-index: -1;
+  height: 300px;
+  background: url("/templates/kabut-pinus/pakis.webp") 50% 100% / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+
+.theme [data-part="event"],
+.theme [data-part="gift"] {
+  padding: 40px 26px 36px;
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  outline-offset: -8px;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+.theme [data-part="band"] {
+  isolation: isolate;
+  padding-block: 110px 120px;
+  background: none;
+}
+
+.theme [data-el="footer"] {
+  background: var(--bg);
+}
+
+.theme [data-el="band-art"] {
+  --band-wash: radial-gradient(74% 62% at 50% 46%, rgb(244 246 240 / 86%), rgb(244 246 240 / 36%) 72%, transparent);
+}
+
+.theme [data-el="footer-art"] {
+  --footer-wash: radial-gradient(70% 40% at 50% 34%, rgb(244 246 240 / 80%), transparent);
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 150px;
+}
+
+.theme[data-moving="false"] .fog i {
+  animation: none;
+}

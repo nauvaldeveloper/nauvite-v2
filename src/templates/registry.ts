@@ -34,6 +34,12 @@ import tudungPengantin from "./tudung-pengantin/manifest";
 import kipasSutra from "./kipas-sutra/manifest";
 import gulunganSurat from "./gulungan-surat/manifest";
 import tamanKertas from "./taman-kertas/manifest";
+import tiraiBeludru from "./tirai-beludru/manifest";
+import jendelaToskana from "./jendela-toskana/manifest";
+import seribuLentera from "./seribu-lentera/manifest";
+import kupuBiru from "./kupu-biru/manifest";
+import berandaSakura from "./beranda-sakura/manifest";
+import kabutPinus from "./kabut-pinus/manifest";
 import amplopUkir from "./amplop-ukir/manifest";
 import negeriRajut from "./negeri-rajut/manifest";
 import kacaPatri from "./kaca-patri/manifest";
@@ -97,6 +103,12 @@ export const TEMPLATES = [
   kipasSutra,
   gulunganSurat,
   tamanKertas,
+  tiraiBeludru,
+  jendelaToskana,
+  seribuLentera,
+  kupuBiru,
+  berandaSakura,
+  kabutPinus,
   amplopUkir,
   coretanKita,
   satuGaris,

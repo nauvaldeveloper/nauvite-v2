@@ -20,6 +20,12 @@ import TudungPengantin from "./tudung-pengantin/Template";
 import KipasSutra from "./kipas-sutra/Template";
 import GulunganSurat from "./gulungan-surat/Template";
 import TamanKertas from "./taman-kertas/Template";
+import TiraiBeludru from "./tirai-beludru/Template";
+import JendelaToskana from "./jendela-toskana/Template";
+import SeribuLentera from "./seribu-lentera/Template";
+import KupuBiru from "./kupu-biru/Template";
+import BerandaSakura from "./beranda-sakura/Template";
+import KabutPinus from "./kabut-pinus/Template";
 import AmplopUkir from "./amplop-ukir/Template";
 import NegeriRajut from "./negeri-rajut/Template";
 import KacaPatri from "./kaca-patri/Template";
@@ -162,6 +168,18 @@ function Template(props: TemplateProps) {
       return <GulunganSurat {...props} />;
     case "taman-kertas":
       return <TamanKertas {...props} />;
+    case "tirai-beludru":
+      return <TiraiBeludru {...props} />;
+    case "jendela-toskana":
+      return <JendelaToskana {...props} />;
+    case "seribu-lentera":
+      return <SeribuLentera {...props} />;
+    case "kupu-biru":
+      return <KupuBiru {...props} />;
+    case "beranda-sakura":
+      return <BerandaSakura {...props} />;
+    case "kabut-pinus":
+      return <KabutPinus {...props} />;
     case "amplop-ukir":
       return <AmplopUkir {...props} />;
     case "danau-angsa":

@@ -1,0 +1,310 @@
+/* Tema Seribu Lentera. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #0b1938;
+  --bg-2: #102249;
+  --surface: #172b57;
+  --ink: #f8ecd6;
+  --title: #f6dca6;
+  --soft: #c9d0e2;
+  --line: #41558a;
+  --accent: #e9c27c;
+  --on-accent: #17234a;
+  --band: #0b1938;
+  --on-band: #f6dca6;
+  --gold: #e6bd76;
+  --error: #ffb9a6;
+  --card-shadow: rgb(3 8 24 / 40%);
+  --radius: 18px;
+  --side: url("/templates/seribu-lentera/samping.webp");
+  --text-at: 3s;
+  --tail: 110px;
+  --melt: 150px;
+  --fr: 0.619;
+  --pt-y: 13%;
+  --pt-x: 10%;
+  --pt-w: 80%;
+  --pt-h: 84.5%;
+  --zoom: 1.14;
+}
+
+/* Layar pendek: adegannya tidak terlalu didekatkan supaya tulisan di atasnya punya tempat */
+@media (max-height: 800px) {
+  .theme {
+    --zoom: 1.03;
+  }
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="names"] {
+  font-family: var(--display), Georgia, serif;
+  letter-spacing: 0.01em;
+  color: #fbe9c4;
+}
+
+.theme [data-el="names"] i {
+  color: var(--gold);
+}
+
+.theme [data-el="main"] :is(h2, h3) {
+  color: var(--title);
+}
+
+/* Foto di dalam bingkai mempelai */
+.theme [data-el="portrait"] {
+  aspect-ratio: var(--fr);
+}
+
+.theme [data-el="portrait-photo"] {
+  position: absolute;
+  top: var(--pt-y);
+  left: var(--pt-x);
+  width: var(--pt-w);
+  height: var(--pt-h);
+  border-radius: var(--pt-r, 0);
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"], [data-el="footer-text"]) [data-el="names"] {
+  font-size: min(44px, calc(var(--hh) * 0.058), calc(var(--cw) * 1.16 / var(--all)));
+  line-height: 1.24;
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"]) {
+  color: #f6ead2;
+  text-shadow: 0 2px 14px rgb(4 10 30 / 90%), 0 0 6px rgb(4 10 30 / 70%);
+}
+
+.theme [data-el="cover-head"] {
+  top: max(34px, calc(var(--hh) * 0.066));
+}
+
+.theme [data-el="card"] {
+  padding: 16px 30px 20px;
+  border: 1px solid rgb(230 189 118 / 55%);
+  border-radius: 20px;
+  color: #f8ecd6;
+  background: rgb(13 27 62 / 92%);
+  box-shadow: 0 12px 30px rgb(3 8 24 / 50%);
+}
+
+.theme [data-el="hero-text"] {
+  top: calc(var(--hh) * 0.026);
+}
+
+/* ---------- Halaman istana ---------- */
+.court {
+  transform-origin: 50% 86%;
+}
+
+.theme [data-opened="true"] .court {
+  animation: near 4.2s cubic-bezier(0.4, 0.02, 0.2, 1) 0.3s both;
+}
+
+@keyframes near {
+  to {
+    transform: scale(var(--zoom));
+  }
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lit {
+  opacity: 0;
+}
+
+.theme [data-opened="true"] .lit {
+  animation: dawn 2.9s cubic-bezier(0.35, 0, 0.4, 1) 0.35s both;
+}
+
+@keyframes dawn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Lubang gapura: 25,3% dari kiri, 31% dari atas */
+.gate {
+  position: absolute;
+  top: 30.6%;
+  left: 24.8%;
+  width: 50.2%;
+  height: 48.6%;
+  background: #0a1533;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+.photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.dusk {
+  position: absolute;
+  inset: 0;
+  background: #0a1533;
+  opacity: 0.9;
+}
+
+.theme [data-opened="true"] .dusk {
+  animation: dusk 2.6s ease-in-out 0.9s both;
+}
+
+@keyframes dusk {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Cahaya tiap lentera: dua yang di kolam sudah menyala sejak awal */
+.lights {
+  position: absolute;
+  inset: 0;
+}
+
+.lights i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--r) * 1.7);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.3);
+  background: radial-gradient(closest-side, rgb(255 236 180 / 95%), rgb(255 186 88 / 52%) 26%, rgb(255 160 60 / 16%) 58%, transparent);
+  opacity: 0;
+}
+
+.lights i:nth-child(-n + 4) {
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+}
+
+.theme [data-opened="true"] .lights i {
+  animation: light 1s ease-out calc(0.1s + var(--i) * 0.13s) both;
+}
+
+.theme [data-opened="true"] .lights i:nth-child(-n + 4) {
+  animation: settle 2s ease-in-out 1s both;
+}
+
+@keyframes light {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.42;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes settle {
+  to {
+    opacity: 0.42;
+  }
+}
+
+/* ---------- Isi ---------- */
+.mark {
+  width: 46px;
+  height: auto;
+  margin-top: -40px;
+}
+
+.theme [data-el="portrait"] {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #0a1533;
+}
+
+.theme [data-part="alt"] {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 128px 96px;
+  background: linear-gradient(var(--bg), var(--bg-2) 130px calc(100% - 130px), var(--bg));
+}
+
+.theme [data-part="alt"] .mark {
+  display: none;
+}
+
+/* Dua lentera bergantung di sudut atas */
+.theme [data-part="alt"]::before,
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  width: 54px;
+  height: 208px;
+  background: url("/templates/seribu-lentera/lentera.webp") 50% 100% / 100% auto no-repeat;
+}
+
+.theme [data-part="alt"]::before {
+  left: 18px;
+}
+
+.theme [data-part="alt"]::after {
+  top: -56px;
+  right: 18px;
+}
+
+.theme [data-part="event"],
+.theme [data-part="gift"] {
+  padding: 40px 26px 36px;
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  outline-offset: -8px;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+.theme [data-part="gift"] img {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #fffaf0;
+}
+
+.theme [data-part="band"] {
+  isolation: isolate;
+  padding-block: 110px 120px;
+  background: none;
+}
+
+.theme [data-el="footer"] {
+  background: var(--bg);
+}
+
+.theme [data-el="band-art"] {
+  --band-y: -330px;
+  --band-wash: linear-gradient(rgb(9 20 48 / 58%), rgb(9 20 48 / 58%));
+}
+
+.theme :is([data-el="band-art"], [data-el="footer-art"]) {
+  background: #061230;
+}
+
+.theme [data-el="footer-art"] {
+  --footer-wash: radial-gradient(60% 34% at 50% 20%, rgb(6 16 44 / 70%), transparent);
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 112px;
+  text-shadow: 0 2px 12px rgb(4 10 30 / 90%);
+}
+
+.theme[data-moving="false"] .lights {
+  display: none;
+}
