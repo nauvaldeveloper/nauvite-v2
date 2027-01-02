@@ -9,7 +9,7 @@ const SIZE = 480;
 
 /**
  * Logo mitra di tabel admin: lingkaran kecil, klik untuk mengunggah atau mengganti.
- * Gambar dipotong persegi di browser (dengan pengatur perbesaran, karena banyak logo
+ * Gambar dipasang utuh di dalam lingkaran (dengan pengatur ukuran, karena banyak logo
  * punya ruang kosong di pinggir), lalu dikirim sebagai WebP kecil.
  */
 export function PartnerLogo({ partnerId, logo, name }: { partnerId: string; logo: string | null; name: string }) {
@@ -29,7 +29,7 @@ export function PartnerLogo({ partnerId, logo, name }: { partnerId: string; logo
     const url = URL.createObjectURL(file);
     const el = new Image();
     el.onload = () => {
-      setZoom(1);
+      setZoom(startZoom(el));
       setImg(el);
       URL.revokeObjectURL(url);
     };
@@ -97,7 +97,7 @@ export function PartnerLogo({ partnerId, logo, name }: { partnerId: string; logo
           <div className="w-full max-w-sm rounded-2xl bg-card p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <h3 className="font-display text-xl">Logo {name}</h3>
             <p className="mt-1 text-sm text-[#5b655f]">
-              Tampil bulat di akhir setiap undangan klien mitra ini. Perbesar sampai logonya mengisi lingkaran.
+              Tampil bulat di halaman katalog dan di akhir undangan kliennya. Geser paling kiri supaya seluruh logo terlihat, ke kanan kalau pinggirnya banyak yang kosong.
             </p>
             <div className="mt-5 flex items-center justify-center gap-6 rounded-xl bg-ink py-6">
               {preview ? (
@@ -105,12 +105,12 @@ export function PartnerLogo({ partnerId, logo, name }: { partnerId: string; logo
               ) : null}
             </div>
             <label className="mt-5 block text-sm">
-              Perbesar
+              Ukuran logo
               <input
                 type="range"
-                min={1}
-                max={2.5}
-                step={0.05}
+                min={wholeZoom(img)}
+                max={3}
+                step="any"
                 value={zoom}
                 onChange={(e) => setZoom(Number(e.target.value))}
                 className="mt-2 w-full accent-[#96711f]"
@@ -132,16 +132,41 @@ export function PartnerLogo({ partnerId, logo, name }: { partnerId: string; logo
   );
 }
 
-/** Potong persegi dari tengah, diperbesar sesuai zoom, di atas latar putih. */
+/** Perbesaran terkecil: seluruh gambar, sampai ke sudutnya, masuk di dalam lingkaran. */
+function wholeZoom(img: HTMLImageElement) {
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+  return (Math.max(w, h) / Math.hypot(w, h)) * 0.97;
+}
+
+/** Gambar persegi langsung memenuhi lingkaran seperti foto profil, gambar memanjang tampil utuh. */
+function startZoom(img: HTMLImageElement) {
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+  return Math.max(w, h) / Math.min(w, h) < 1.1 ? 1 : wholeZoom(img);
+}
+
+/** Warna latar logo diambil dari sudut kiri atasnya, supaya sisa lingkaran menyatu. Transparan jadi putih. */
+function backdrop(img: HTMLImageElement) {
+  const dot = document.createElement("canvas");
+  dot.width = dot.height = 1;
+  const ctx = dot.getContext("2d")!;
+  ctx.drawImage(img, 1, 1, 1, 1, 0, 0, 1, 1);
+  const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+  return a > 250 ? `rgb(${r} ${g} ${b})` : "#fff";
+}
+
+/** Gambar di tengah kanvas persegi. Perbesaran 1 berarti sisi terpanjangnya pas selebar lingkaran. */
 function draw(img: HTMLImageElement, zoom: number) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = SIZE;
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = backdrop(img);
   ctx.fillRect(0, 0, SIZE, SIZE);
-  const side = Math.min(img.naturalWidth, img.naturalHeight) / zoom;
-  const sx = (img.naturalWidth - side) / 2;
-  const sy = (img.naturalHeight - side) / 2;
-  ctx.drawImage(img, sx, sy, side, side, 0, 0, SIZE, SIZE);
+  const scale = (SIZE / Math.max(img.naturalWidth, img.naturalHeight)) * zoom;
+  const w = img.naturalWidth * scale;
+  const h = img.naturalHeight * scale;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, (SIZE - w) / 2, (SIZE - h) / 2, w, h);
   return canvas;
 }

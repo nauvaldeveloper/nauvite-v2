@@ -324,24 +324,30 @@ export async function deleteInvitation(id: string, formData: FormData) {
 
 export type PartnerState = { error?: string; credentials?: Credentials & { businessName: string } };
 
+/** Data mitra yang diisi admin, dipakai saat membuat akun dan saat mengubahnya. */
+const partnerFields = {
+  businessName: z.string().trim().min(2, "Isi nama usaha").max(100),
+  businessUrl: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => v || undefined)
+    .pipe(z.string().url("Link harus diawali https://").regex(/^https?:\/\//i, "Link harus diawali https://").optional()),
+  whatsapp: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v.replace(/[^\d]/g, "").replace(/^0/, "62").replace(/^8/, "628") : undefined))
+    .pipe(z.string().min(10, "Nomor WhatsApp kurang lengkap").max(16, "Nomor WhatsApp terlalu panjang").optional()),
+};
+
 export async function createPartner(_prev: PartnerState, formData: FormData): Promise<PartnerState> {
   await requireAdmin();
   const parsed = z
     .object({
-      businessName: z.string().trim().min(2, "Isi nama usaha").max(100),
-      businessUrl: z
-        .string()
-        .trim()
-        .optional()
-        .transform((v) => v || undefined)
-        .pipe(z.string().url("Link harus diawali https://").optional()),
+      ...partnerFields,
       fullName: z.string().trim().max(100).optional(),
       login: z.string().trim().toLowerCase().min(3, "Isi username login"),
-      whatsapp: z
-        .string()
-        .trim()
-        .optional()
-        .transform((v) => (v ? v.replace(/[^\d]/g, "").replace(/^0/, "62") : undefined)),
     })
     .safeParse({
       businessName: formData.get("businessName") ?? "",
@@ -370,6 +376,41 @@ export async function createPartner(_prev: PartnerState, formData: FormData): Pr
 function catalogSlugOf(name: string) {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 46).replace(/^-+|-+$/g, "");
   return SLUG_RE.test(slug) ? slug : null;
+}
+
+/** Ubah nama usaha, link, dan nomor WhatsApp mitra. Alamat katalog dan username login tidak ikut berubah. */
+export async function updatePartner(partnerId: string, _prev: SimpleState, formData: FormData): Promise<SimpleState> {
+  await requireAdmin();
+  if (!uuid.safeParse(partnerId).success) return { error: "Mitra tidak dikenal" };
+  const parsed = z.object(partnerFields).safeParse({
+    businessName: formData.get("businessName") ?? "",
+    businessUrl: formData.get("businessUrl") ?? undefined,
+    whatsapp: formData.get("whatsapp") ?? undefined,
+  });
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  const d = parsed.data;
+
+  const supabase = await createClient();
+  const { data: saved, error } = await supabase
+    .from("profiles")
+    .update({ business_name: d.businessName, business_url: d.businessUrl ?? null, whatsapp: d.whatsapp ?? null })
+    .eq("id", partnerId)
+    .eq("role", "partner")
+    .select("catalog_slug")
+    .maybeSingle();
+  if (error) return { error: friendlyDbError(error.message, error.code) };
+  if (!saved) return { error: "Mitra tidak ditemukan" };
+
+  await refreshPartnerPages(supabase, partnerId, saved.catalog_slug);
+  return { ok: "Tersimpan." };
+}
+
+/** Undangan klien dan halaman katalog mitra langsung memakai data mitra yang baru. */
+async function refreshPartnerPages(supabase: Awaited<ReturnType<typeof createClient>>, partnerId: string, catalogSlug: string | null) {
+  const { data: invs } = await supabase.from("invitations").select("slug").eq("partner_id", partnerId);
+  for (const inv of invs ?? []) updateTag(invitationTag(inv.slug));
+  if (catalogSlug) updateTag(partnerCatalogTag(catalogSlug));
+  refresh();
 }
 
 /** Ubah alamat halaman katalog mitra. Dikosongkan berarti halamannya dimatikan. */
@@ -493,10 +534,6 @@ export async function setPartnerLogo(partnerId: string, formData: FormData): Pro
   }
   if (before.business_logo) await supabase.storage.from("invitation-media").remove([before.business_logo]);
 
-  // Undangan klien mitra ini langsung memakai logo baru.
-  const { data: invs } = await supabase.from("invitations").select("slug").eq("partner_id", partnerId);
-  for (const inv of invs ?? []) updateTag(invitationTag(inv.slug));
-  if (before.catalog_slug) updateTag(partnerCatalogTag(before.catalog_slug));
-  refresh();
+  await refreshPartnerPages(supabase, partnerId, before.catalog_slug);
   return { ok: path ? "Logo disimpan" : "Logo dihapus" };
 }

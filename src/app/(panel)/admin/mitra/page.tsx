@@ -3,7 +3,7 @@ import { Card, CardTitle, PageHeader } from "@/components/ui";
 import { shortDate } from "@/components/panel/format";
 import { countByPartner, getAccounts, listPartners } from "@/lib/admin/data";
 import { SITE_URL } from "@/lib/site-url";
-import { PartnerCatalogLink, PartnerForm, PartnerResetPassword } from "./form";
+import { PartnerCatalogLink, PartnerEdit, PartnerForm, PartnerResetPassword } from "./form";
 import { PartnerLogo } from "./logo";
 
 export const metadata: Metadata = { title: "Mitra | Admin Nauvite" };
@@ -30,12 +30,11 @@ export default async function PartnersPage() {
               Belum ada mitra.
             </p>
           ) : (
-            <table className="w-full min-w-[640px] text-left text-sm">
+            <table className="w-full min-w-[560px] text-left text-sm">
               <thead className="border-b border-black/10 text-[13px] text-[#5b655f]">
                 <tr>
                   <th className="px-4 py-3 font-medium">Nama usaha</th>
                   <th className="px-4 py-3 font-medium">Login</th>
-                  <th className="px-4 py-3 font-medium">WhatsApp</th>
                   <th className="px-4 py-3 font-medium">Undangan</th>
                   <th className="px-4 py-3 font-medium">Bergabung</th>
                 </tr>
@@ -62,6 +61,10 @@ export default async function PartnersPage() {
                               {p.business_url.replace(/^https?:\/\//, "")}
                             </a>
                           ) : null}
+                          <span className="block text-[13px] text-[#5b655f]">
+                            {p.whatsapp ? `WA ${p.whatsapp.replace(/^62/, "0")}` : "Nomor WA belum ada"}
+                          </span>
+                          <PartnerEdit partnerId={p.id} name={p.business_name} url={p.business_url} whatsapp={p.whatsapp} />
                         </div>
                       </div>
                       <PartnerCatalogLink partnerId={p.id} slug={p.catalog_slug} siteUrl={SITE_URL} />
@@ -74,7 +77,6 @@ export default async function PartnersPage() {
                         businessName={p.business_name}
                       />
                     </td>
-                    <td className="px-4 py-3">{p.whatsapp ?? "-"}</td>
                     <td className="px-4 py-3">{counts.get(p.id) ?? 0}</td>
                     <td className="px-4 py-3">{shortDate(p.created_at)}</td>
                   </tr>

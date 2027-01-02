@@ -4,7 +4,7 @@ import { useActionState, useState, useTransition } from "react";
 import { Button, Field, Input, Notice } from "@/components/ui";
 import { CredentialsCard } from "@/components/panel/credentials";
 import { CopyButton } from "@/components/invitation/copy-button";
-import { createPartner, resetPassword, setPartnerCatalogSlug, type AccountState, type PartnerState, type SimpleState } from "@/lib/admin/actions";
+import { createPartner, resetPassword, setPartnerCatalogSlug, updatePartner, type AccountState, type PartnerState, type SimpleState } from "@/lib/admin/actions";
 
 /** Tombol "Buat password baru" di tabel mitra. Password tidak pernah bisa dilihat ulang, jadi caranya dibuat baru. */
 export function PartnerResetPassword({
@@ -57,6 +57,86 @@ export function PartnerResetPassword({
           </div>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/** Tombol "Ubah data": nama usaha, link, dan nomor WhatsApp mitra. */
+export function PartnerEdit({
+  partnerId,
+  name,
+  url,
+  whatsapp,
+}: {
+  partnerId: string;
+  name: string | null;
+  url: string | null;
+  whatsapp: string | null;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="block text-[13px] font-medium text-[#96711f] hover:underline">
+        {whatsapp ? "Ubah data" : "Isi nomor WA"}
+      </button>
+      {open ? <PartnerEditDialog partnerId={partnerId} name={name} url={url} whatsapp={whatsapp} onClose={() => setOpen(false)} /> : null}
+    </>
+  );
+}
+
+function PartnerEditDialog({
+  partnerId,
+  name,
+  url,
+  whatsapp,
+  onClose,
+}: {
+  partnerId: string;
+  name: string | null;
+  url: string | null;
+  whatsapp: string | null;
+  onClose: () => void;
+}) {
+  const [values, setValues] = useState({
+    businessName: name ?? "",
+    businessUrl: url ?? "",
+    whatsapp: whatsapp?.replace(/^62/, "0") ?? "",
+  });
+  const [state, action, pending] = useActionState<SimpleState, FormData>(async (prev, form) => {
+    const res = await updatePartner(partnerId, prev, form);
+    if (!res.error) onClose();
+    return res;
+  }, {});
+  // Isian dipegang di sini supaya tidak kembali ke data lama kalau ada yang salah ketik.
+  const bind = (key: keyof typeof values) => ({
+    name: key,
+    value: values[key],
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => setValues((v) => ({ ...v, [key]: e.target.value })),
+  });
+
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-[#17261f]/50 p-4" role="dialog" aria-modal="true" aria-label="Ubah data mitra">
+      <form action={action} className="grid w-full max-w-md gap-4 rounded-2xl bg-[#fffdf8] p-6 shadow-xl">
+        <h3 className="font-display text-xl">Ubah data mitra</h3>
+        {state.error ? <Notice tone="error">{state.error}</Notice> : null}
+        <Field label="Nama usaha" htmlFor="e-name" hint="Tampil di undangan dan halaman katalognya. Alamat link katalog tidak berubah.">
+          <Input id="e-name" required {...bind("businessName")} />
+        </Field>
+        <Field label="Link Instagram atau website" htmlFor="e-url">
+          <Input id="e-url" type="url" placeholder="https://instagram.com/..." {...bind("businessUrl")} />
+        </Field>
+        <Field label="Nomor WhatsApp" htmlFor="e-wa" hint="Pilihan tema dari halaman katalog dikirim ke nomor ini.">
+          <Input id="e-wa" inputMode="tel" placeholder="08xxxxxxxxxx" {...bind("whatsapp")} />
+        </Field>
+        <div className="flex justify-end gap-2">
+          <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
+            Batal
+          </Button>
+          <Button type="submit" disabled={pending}>
+            {pending ? "Menyimpan..." : "Simpan"}
+          </Button>
+        </div>
+      </form>
     </div>
   );
 }
