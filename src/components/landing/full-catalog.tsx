@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { CatalogItem } from "@/lib/demos";
+import { categoryOf } from "@/lib/landing/categories";
+import { demoHref, trialHref } from "@/lib/landing/links";
 
 type Tier = CatalogItem["tier"];
 
@@ -40,17 +42,15 @@ const EVENTS = [
   },
 ] as const;
 
-/** Katalog lengkap: semua tema dikelompokkan per paket, dengan sampul, isi, pilihan warna, dan tombol langsung. */
+/** Katalog lengkap: semua tema dikelompokkan per paket, dengan sampul, isi, pilihan warna, demo, dan tombol coba gratis. */
 export function FullCatalog({
   items,
   prices,
   normals,
-  whatsapp,
 }: {
   items: CatalogItem[];
   prices: Record<Tier, string>;
   normals: Record<Tier, string | null>;
-  whatsapp: string;
 }) {
   const ready = items.filter((i) => i.demos.length > 0);
   const soon = items.filter((i) => i.demos.length === 0);
@@ -122,7 +122,6 @@ export function FullCatalog({
                   item={t}
                   at={variant[t.id] ?? 0}
                   onPick={(n) => setVariant((v) => ({ ...v, [t.id]: n }))}
-                  whatsapp={whatsapp}
                 />
               ))}
             </div>
@@ -143,22 +142,18 @@ function ThemeCard({
   item,
   at,
   onPick,
-  whatsapp,
 }: {
   item: CatalogItem;
   at: number;
   onPick: (n: number) => void;
-  whatsapp: string;
 }) {
   const demo = item.demos[at];
   const color = item.demos.length > 1 ? ` warna ${demo.label}` : "";
-  const order = `https://wa.me/${whatsapp}?text=${encodeURIComponent(`Halo, saya mau pesan undangan tema ${item.name}${color}.`)}`;
-  const demoHref = `/${demo.slug}?to=Tamu+Undangan`;
 
   return (
     <article className="flex flex-col">
       <a
-        href={demoHref}
+        href={demoHref(demo.slug)}
         target="_blank"
         rel="noreferrer"
         className="group relative block overflow-hidden rounded-2xl border border-line bg-card"
@@ -186,8 +181,7 @@ function ThemeCard({
         <Link href={`/tema/${item.id}`} className="hover:underline">{item.name}</Link>
       </h3>
       <p className="mt-0.5 text-[12.5px] font-semibold text-muted">
-        {item.region ?? item.categoryLabel}
-        {item.withPhoto ? "" : ", tanpa foto"}
+        {item.region ?? categoryOf(item).label}
       </p>
 
       {item.demos.length > 1 ? (
@@ -212,12 +206,12 @@ function ThemeCard({
       ) : null}
 
       <div className="mt-auto flex gap-1.5 pt-2.5 text-[13px] font-semibold">
-        <a href={demoHref} target="_blank" rel="noreferrer" className="flex-1 rounded-full border border-ink/20 bg-card py-2 text-center hover:border-ink/45">
+        <a href={demoHref(demo.slug)} target="_blank" rel="noreferrer" className="flex-1 rounded-full border border-ink/20 bg-card py-2 text-center hover:border-ink/45">
           Demo
         </a>
-        <a href={order} target="_blank" rel="noreferrer" className="flex-1 rounded-full bg-ink py-2 text-center text-[#f6f1e7] hover:bg-ink-2">
-          Pesan
-        </a>
+        <Link href={trialHref(demo.slug)} className="flex-[1.35] rounded-full bg-ink py-2 text-center text-[#f6f1e7] hover:bg-ink-2">
+          Coba gratis
+        </Link>
       </div>
     </article>
   );

@@ -13,7 +13,7 @@ export type SiteSettings = {
   pricePremium: number;
   /** Harga normal per paket, tanpa promo. */
   normal: Record<TemplateTier, number>;
-  /** Tanggal terakhir promo, "2026-12-31". null kalau tidak ada paket yang promo. */
+  /** Tanggal terakhir promo, "2027-01-31". null kalau tidak ada paket yang promo. */
   promoUntil: string | null;
   /** Harga mitra per paket */
   partnerHemat: number;
@@ -38,7 +38,7 @@ export type Pricing = {
   partnerHemat?: number;
 };
 
-export const HEMAT_DEFAULTS = { hemat: 50000, hematPromo: 39000, hematPromoUntil: "2026-12-31", partnerHemat: 25000 };
+export const HEMAT_DEFAULTS = { hemat: 50000, hematPromo: 39000, hematPromoUntil: "2027-01-31", partnerHemat: 25000 };
 export const PROMO_DEFAULTS = { basic: 49000, premium: 69000 };
 
 /** Biaya opsional kalau klien paket Hemat minta isinya diisikan admin. Basic dan Premium gratis. */
@@ -85,6 +85,18 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     partnerHemat: pricing.partnerHemat ?? HEMAT_DEFAULTS.partnerHemat,
     partnerBasic: pricing.partner ?? DEFAULTS.partnerBasic,
     partnerPremium: pricing.partnerPremium ?? DEFAULTS.partnerPremium,
+  };
+}
+
+/** Tulisan promo untuk pita di atas halaman dan kartu harga. null kalau sedang tidak ada promo. */
+export function promoInfo(site: SiteSettings) {
+  if (!site.promoUntil) return null;
+  const format = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("id-ID", { ...options, timeZone: "UTC" }).format(new Date(`${site.promoUntil}T00:00:00Z`));
+  return {
+    name: site.promoUntil.slice(5, 7) === "01" ? "Promo awal tahun" : "Promo",
+    until: format({ day: "numeric", month: "long" }),
+    from: rupiah(Math.min(site.priceHemat, site.priceBasic, site.pricePremium)),
   };
 }
 

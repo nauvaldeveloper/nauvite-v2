@@ -9,7 +9,8 @@ import { LandingNav } from "@/components/landing/nav";
 import { Phone } from "@/components/landing/phone";
 import { ColorGrid, ThemeGrid } from "@/components/landing/theme-grid";
 import { getFullCatalog, type CatalogItem } from "@/lib/demos";
-import { getSiteSettings, priceLabels, waLink } from "@/lib/site";
+import { demoHref, trialHref } from "@/lib/landing/links";
+import { getSiteSettings, priceLabels, waLink, promoInfo } from "@/lib/site";
 import { SITE_URL } from "@/lib/site-url";
 import { getManifest } from "@/templates/registry";
 
@@ -47,6 +48,7 @@ export default async function ThemePage({ params }: PageProps<"/tema/[id]">) {
 
   const site = await getSiteSettings();
   const { prices, normals } = priceLabels(site);
+  const promo = promoInfo(site);
   const price = { hemat: site.priceHemat, basic: site.priceBasic, premium: site.pricePremium }[t.tier];
   const waHref = waLink(site.whatsapp, `Halo ${site.businessName}, saya mau pesan undangan tema ${t.name}.`);
   // Pengaturan khusus tema, diambil dari manifest supaya selalu sesuai isi editor.
@@ -69,10 +71,10 @@ export default async function ThemePage({ params }: PageProps<"/tema/[id]">) {
           offers: { "@type": "Offer", price, priceCurrency: "IDR", availability: "https://schema.org/InStock", url: `${SITE_URL}/tema/${t.id}` },
         }}
       />
-      <LandingNav waHref={waHref} businessName={site.businessName} />
+      <LandingNav waHref={waHref} businessName={site.businessName} promo={promo} trial={trialHref(t.demos[0].slug)} />
 
       <main>
-        <section className={`${s.paper} px-5 pb-16 pt-28 sm:pb-20 sm:pt-36`}>
+        <section className={`${s.paper} px-5 pb-16 pt-32 sm:pb-20 sm:pt-40`}>
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
             <div>
               <Link href="/tema" className="text-[14px] font-semibold text-brass hover:underline">Katalog tema</Link>
@@ -85,14 +87,17 @@ export default async function ThemePage({ params }: PageProps<"/tema/[id]">) {
                 {normals[t.tier] ? <s className="mr-3 text-[18px] text-muted">{normals[t.tier]}</s> : null}
                 {prices[t.tier]}
               </p>
-              <p className="mt-1 text-[15px] text-muted">Paket {t.tierLabel}, bayar sekali</p>
+              <p className="mt-1 text-[15px] text-muted">
+                Paket {t.tierLabel}, bayar sekali{normals[t.tier] && promo ? `. ${promo.name} sampai ${promo.until}` : ""}
+              </p>
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/80">Isi dan lihat hasilnya dulu, gratis tanpa batas waktu. Bayar kalau sudah cocok dan mau disebar ke tamu.</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href={`/${t.demos[0].slug}?to=Tamu+Undangan`} target="_blank" rel="noreferrer" className="rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-[#f6f1e7] hover:bg-ink-2">
+                <Link href={trialHref(t.demos[0].slug)} className="rounded-full bg-ink px-7 py-3.5 text-[15px] font-semibold text-[#f6f1e7] hover:bg-ink-2">
+                  Coba gratis tema ini
+                </Link>
+                <a href={demoHref(t.demos[0].slug)} target="_blank" rel="noreferrer" className="rounded-full border border-ink/20 bg-card px-6 py-3.5 text-[15px] font-semibold hover:border-ink/40">
                   Buka demo
                 </a>
-                <Link href={`/daftar?tema=${t.demos[0].slug}`} className="rounded-full border border-ink/20 bg-card px-6 py-3.5 text-[15px] font-semibold hover:border-ink/40">
-                  Coba gratis
-                </Link>
                 <a href={waHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-card px-6 py-3.5 text-[15px] font-semibold hover:border-ink/40">
                   <IconWhatsapp className="text-lg" /> Pesan
                 </a>

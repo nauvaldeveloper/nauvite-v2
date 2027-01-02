@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { cx } from "@/components/ui";
+import { WEDDING_CATEGORIES } from "@/lib/landing/categories";
 import type { CatalogItem } from "@/lib/demos";
 import type { Occasion } from "@/templates/manifest";
 
@@ -14,19 +15,6 @@ const OCCASIONS: { value: Occasion; label: string; image: string; position: stri
   { value: "pernikahan", label: "Pernikahan", image: "/landing/sage-garden-isi.webp", position: "50% 42%" },
   { value: "khitanan", label: "Khitanan", image: "/landing/kain-sarung-isi.webp", position: "50% 45%" },
   { value: "ulang-tahun", label: "Ulang tahun", image: "/landing/tiup-lilin-sampul.webp", position: "50% 78%" },
-];
-
-/** Kategori tema nikah memakai bahasa sehari-hari. Setiap tema masuk tepat satu kategori. */
-const CATEGORIES: { key: string; label: string; note: string; match: (t: CatalogItem) => boolean }[] = [
-  { key: "adat", label: "Adat", note: "Ilustrasi dan pembuka khas daerah", match: (t) => t.withPhoto && t.category === "adat" },
-  { key: "bunga", label: "Bunga", note: "Lukisan bunga yang bergerak lembut", match: (t) => t.withPhoto && t.category === "floral" },
-  {
-    key: "modern",
-    label: "Modern",
-    note: "Foto kalian jadi pusatnya, tiap tema punya konsep sendiri",
-    match: (t) => t.withPhoto && t.category !== "adat" && t.category !== "floral",
-  },
-  { key: "tanpa-foto", label: "Tanpa foto", note: "Tetap ramai tanpa foto, harganya paling ringan", match: (t) => !t.withPhoto },
 ];
 
 /** Langkah pertama: pilih acara, lalu tema dari gambarnya. */
@@ -47,7 +35,7 @@ export function ThemePicker({
   const [category, setCategory] = useState("semua");
   const list = items.filter((t) => t.occasion === occasion);
   const wedding = occasion === "pernikahan";
-  const groups = CATEGORIES.map((c) => ({ ...c, list: list.filter(c.match) })).filter((c) => c.list.length > 0);
+  const groups = WEDDING_CATEGORIES.map((c) => ({ ...c, list: list.filter(c.match) })).filter((c) => c.list.length > 0);
   const active = groups.find((g) => g.key === category);
 
   return (

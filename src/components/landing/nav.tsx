@@ -6,15 +6,26 @@ import { Logo } from "@/components/brand/logo";
 
 const LINKS = [
   { href: "/tema", label: "Tema" },
-  { href: "/#fitur", label: "Fitur" },
+  { href: "/#cara", label: "Cara kerja" },
   { href: "/#harga", label: "Harga" },
   { href: "/cetak", label: "Cetak" },
   { href: "/mitra", label: "Mitra" },
   { href: "/#tanya", label: "Tanya jawab" },
 ];
 
-/** Menu atas. Latar muncul setelah halaman di-scroll; di HP jadi menu lipat. */
-export function LandingNav({ waHref, businessName }: { waHref: string; businessName: string }) {
+/** Menu atas. Latar muncul setelah halaman di-scroll; di HP jadi menu lipat. Tombol "Coba gratis" selalu terlihat. */
+export function LandingNav({
+  waHref,
+  businessName,
+  promo,
+  trial = "/daftar",
+}: {
+  waHref: string;
+  businessName: string;
+  /** Pita promo di atas menu, menghilang saat halaman digulir. */
+  promo?: { name: string; until: string; from: string } | null;
+  trial?: string;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -31,6 +42,11 @@ export function LandingNav({ waHref, businessName }: { waHref: string; businessN
         scrolled || open ? "border-b border-line bg-[#f3eee5]/92 backdrop-blur" : ""
       }`}
     >
+      {promo && !scrolled ? (
+        <Link href="/#harga" className="block bg-ink px-4 py-2 text-center text-[13px] font-semibold leading-snug text-[#f3eee5]">
+          {promo.name} sampai {promo.until}, <span className="text-[#f0cd7c]">mulai {promo.from}</span>
+        </Link>
+      ) : null}
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3.5">
         <Link href="/" aria-label={businessName}>
           <Logo tone="gelap" size={32} textClassName="text-[25px]" />
@@ -46,14 +62,9 @@ export function LandingNav({ waHref, businessName }: { waHref: string; businessN
           <Link href="/masuk" className="hidden rounded-full px-4 py-2 text-[14px] font-semibold hover:bg-ink/5 sm:block">
             Masuk
           </Link>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden rounded-full bg-ink px-5 py-2.5 text-[14px] font-semibold text-[#f6f1e7] hover:bg-ink-2 sm:block"
-          >
-            Pesan undangan
-          </a>
+          <Link href={trial} className="rounded-full bg-ink px-4 py-2.5 text-[14px] font-semibold text-[#f6f1e7] hover:bg-ink-2 sm:px-5">
+            Coba gratis
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -80,7 +91,7 @@ export function LandingNav({ waHref, businessName }: { waHref: string; businessN
               Masuk
             </Link>
             <a href={waHref} target="_blank" rel="noreferrer" className="rounded-full bg-ink py-3 text-center text-[15px] font-semibold text-[#f6f1e7]">
-              Pesan
+              Chat admin
             </a>
           </div>
         </nav>

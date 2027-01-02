@@ -4,10 +4,12 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { SampleBar } from "@/components/invitation/sample-bar";
 import { ThankYou } from "@/components/invitation/thank-you";
+import { getFullCatalog } from "@/lib/demos";
 import { cleanGuestName, formatLongDate, isAfterWedding, mainEventDate, mediaUrl } from "@/lib/invitation/format";
 import { stripFocus } from "@/lib/invitation/focus";
 import { hostTitle, occasionOf, OCCASION_TEXT } from "@/lib/invitation/occasion";
 import { getPublicInvitation } from "@/lib/invitation/public";
+import { trialHref } from "@/lib/landing/links";
 import { getManifest } from "@/templates/registry";
 import { RenderTemplate } from "@/templates/renderers";
 
@@ -46,6 +48,8 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   };
 }
 
+const isDemo = (slug: string) => getFullCatalog().some((t) => t.demos.some((d) => d.slug === slug));
+
 export default function InvitationPage(props: PageProps<"/[slug]">) {
   return (
     <Suspense fallback={<div style={{ minHeight: "100vh", background: "#1f2a24" }} />}>
@@ -59,7 +63,7 @@ async function Invitation({ params, searchParams }: PageProps<"/[slug]">) {
   const invitation = await getPublicInvitation(slug);
   if (!invitation) notFound();
 
-  const { to, undangan, terimakasih } = await searchParams;
+  const { to, undangan, terimakasih, coba } = await searchParams;
   const guestName = cleanGuestName(to);
 
   // Mulai sehari setelah acara terakhir, tamu melihat halaman terima kasih.
@@ -74,6 +78,7 @@ async function Invitation({ params, searchParams }: PageProps<"/[slug]">) {
   return (
     <>
       {invitation.trial ? <SampleBar text="Contoh, undangan ini belum terbit" href="/daftar" action="Buat juga" /> : null}
+      {coba && isDemo(slug) ? <SampleBar text="Suka tema ini?" href={trialHref(slug)} action="Coba gratis" /> : null}
       <RenderTemplate invitation={invitation} guestName={guestName} />
     </>
   );

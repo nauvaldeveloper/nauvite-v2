@@ -11,7 +11,7 @@ import { Phone } from "@/components/landing/phone";
 import { ColorGrid, ThemeGrid } from "@/components/landing/theme-grid";
 import { getFullCatalog } from "@/lib/demos";
 import { getOccasionPage, OCCASION_PAGES } from "@/lib/landing/occasion-pages";
-import { getSiteSettings, priceLabels, waLink } from "@/lib/site";
+import { getSiteSettings, priceLabels, waLink, promoInfo } from "@/lib/site";
 
 export function generateStaticParams() {
   return OCCASION_PAGES.map((p) => ({ acara: p.slug }));
@@ -58,7 +58,7 @@ export default async function OccasionLanding({ params }: PageProps<"/undangan-d
           mainEntity: page.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
         }}
       />
-      <LandingNav waHref={waHref} businessName={site.businessName} />
+      <LandingNav waHref={waHref} businessName={site.businessName} promo={promoInfo(site)} trial={`/daftar?tema=${page.trial}`} />
 
       <main>
         <section className={`${s.paper} overflow-hidden px-5 pb-16 pt-28 sm:pt-36`}>

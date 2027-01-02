@@ -3,7 +3,7 @@ import { FullCatalog } from "@/components/landing/full-catalog";
 import { SiteFooter } from "@/components/landing/footer";
 import { LandingNav } from "@/components/landing/nav";
 import { getCatalog, getOtherCatalog } from "@/lib/demos";
-import { getSiteSettings, priceLabels, waLink } from "@/lib/site";
+import { getSiteSettings, promoInfo, priceLabels, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Katalog Tema Undangan Digital | Nauvite",
@@ -28,7 +28,7 @@ export default async function ThemesPage() {
 
   return (
     <>
-      <LandingNav waHref={waHello} businessName={site.businessName} />
+      <LandingNav waHref={waHello} businessName={site.businessName} promo={promoInfo(site)} />
 
       <main className="px-5 pb-24">
         <section className="mx-auto max-w-6xl pb-10 pt-28 text-center sm:pt-36">
@@ -37,8 +37,8 @@ export default async function ThemesPage() {
             Semua tema undangan Nauvite
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-ink/75">
-            {ready.length} tema dengan {colors} pilihan tampilan. Ketuk gambar untuk membuka demonya, ganti warnanya, lalu
-            pesan atau coba gratis dengan data kalian sendiri.
+            {ready.length} tema dengan {colors} pilihan tampilan. Ketuk gambar untuk membuka demonya. Kalau ada yang cocok, coba
+            gratis dengan nama dan foto kalian sendiri.
           </p>
           <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2 text-[13.5px] font-semibold text-ink/80">
             {["Nama tamu di sampul", "RSVP dan ucapan", "Amplop digital", "Musik", "Tamu tanpa batas"].map((f) => (
@@ -54,7 +54,6 @@ export default async function ThemesPage() {
           <FullCatalog
             items={catalog}
             {...priceLabels(site)}
-            whatsapp={site.whatsapp}
           />
         </div>
 

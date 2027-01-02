@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CatalogItem } from "@/lib/demos";
+import { demoHref } from "@/lib/landing/links";
 
 /** Deretan kartu tema yang menuju halaman temanya. */
 export function ThemeGrid({ items }: { items: CatalogItem[] }) {
@@ -32,7 +33,7 @@ export function ColorGrid({ items }: { items: CatalogItem[] }) {
     <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
       {items.flatMap((t) =>
         t.demos.map((d) => (
-          <a key={d.slug} href={`/${d.slug}?to=Tamu+Undangan`} target="_blank" rel="noreferrer" className="group block">
+          <a key={d.slug} href={demoHref(d.slug)} target="_blank" rel="noreferrer" className="group block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={d.cover}
