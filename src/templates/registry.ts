@@ -30,6 +30,10 @@ import rumahKaca from "./rumah-kaca/manifest";
 import kotakCincin from "./kotak-cincin/manifest";
 import amplopBeludru from "./amplop-beludru/manifest";
 import amplopTaman from "./amplop-taman/manifest";
+import tudungPengantin from "./tudung-pengantin/manifest";
+import kipasSutra from "./kipas-sutra/manifest";
+import gulunganSurat from "./gulungan-surat/manifest";
+import tamanKertas from "./taman-kertas/manifest";
 import amplopUkir from "./amplop-ukir/manifest";
 import negeriRajut from "./negeri-rajut/manifest";
 import kacaPatri from "./kaca-patri/manifest";
@@ -89,6 +93,10 @@ export const TEMPLATES = [
   kotakCincin,
   amplopBeludru,
   amplopTaman,
+  tudungPengantin,
+  kipasSutra,
+  gulunganSurat,
+  tamanKertas,
   amplopUkir,
   coretanKita,
   satuGaris,

@@ -265,6 +265,14 @@ Folder: `public/templates/india-gulabi/`. Saudara India Mahal untuk pernikahan I
 - `belakang`, `dalam`, `saku`, `tutup`, `tali`, `medali`: lapisan amplop dengan bingkai yang sama, tinggal ditumpuk.
 - `utuh.webp`: amplop tertutup untuk bagian kado dan penutup. Medali di Amplop Ukir sengaja kosong, inisialnya ditulis lewat kode.
 
+### Tema Tudung Pengantin, Kipas Sutra, Gulungan Surat, Taman Kertas
+2 Jan 2027. Semua bendanya dirender sendiri dalam 3D lewat kode (three.js dan three-gpu-pathtracer), tanpa gambar dari situs lain dan tanpa gambar AI baru. Tekstur satin `crepe_satin` dan HDRI studio dari **Poly Haven** (lisensi CC0, bebas komersial). Sumbernya (`buat-empat.py`, `empat.html`, `emp.sh`, `olah-empat.py`, `poster-tudung.mjs`) ada di `aset-mentah/_render3d/` (tidak ikut Git). Font Cinzel, Marcellus, Cormorant Garamond, Pinyon Script, dan Mulish (lisensi OFL).
+
+- `public/templates/tudung-pengantin/`: tudungnya digambar langsung di browser lewat WebGL (`Veil.tsx`), `tudung.webp` dan `tudung-buka.webp` cadangan untuk HP yang tidak mendukung. Bunganya memakai ulang Melati Putih.
+- `public/templates/kipas-sutra/`: kipas disusun dari satu gambar bilah yang diputar lewat CSS, lukisan bunganya memakai ulang bunga Burgundy. Aksara 囍 adalah SVG buatan sendiri.
+- `public/templates/gulungan-surat/`: medali sengaja kosong, inisialnya ditulis lewat kode. Bunganya memakai ulang Dusty Blue.
+- `public/templates/taman-kertas/`: lima lembar kertas, daun pintu, rumpun bunga, dan bukit, masing-masing gambar terpisah supaya bisa bergerak sendiri.
+
 ### Coretan Kita
 Folder: `public/templates/coretan-kita/`, 1 Jan 2027. Coretan spidol hitam dibuat Claude lewat konektor **Figma AI** (gpt-image-2.5-sunburst) dari deskripsi sendiri, tanpa gambar rujukan: pengantin naik vespa, jalan depan rumah, dan 12 coretan kecil. `olah.py` di `aset-mentah/coretan-kita/` (tidak ikut Git) mengubah tintanya jadi topeng transparan supaya bisa diwarnai lewat CSS, membuat dua versi garis untuk efek coretan hidup, dan menyambung ujung gambar jalan. Font Shantell Sans (lisensi OFL).
 

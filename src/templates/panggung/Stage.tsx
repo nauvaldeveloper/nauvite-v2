@@ -49,7 +49,8 @@ export type StageTheme = {
   bandArt: ReactNode;
   storyArt?: ReactNode;
   giftArt?: ReactNode;
-  footerArt: ReactNode;
+  /** Hiasan penutup. Bentuk fungsi menerima inisial, sama seperti scene. */
+  footerArt: ReactNode | ((initials: [string, string]) => ReactNode);
   /** Jeda sebelum gulir otomatis, supaya adegannya selesai dulu. */
   startDelay: number;
 };
@@ -71,6 +72,7 @@ export function Stage({ invitation, guestName, theme }: TemplateProps & { theme:
     "--all": first.name.length + second.name.length + 3,
   } as CSSProperties;
   const cover = mediaUrl(content.coverImage ?? content.gallery[0]) || undefined;
+  const initials: [string, string] = [first.name.charAt(0), second.name.charAt(0)];
   const islami = o.greeting === "islami";
   const names = (
     <>
@@ -101,7 +103,7 @@ export function Stage({ invitation, guestName, theme }: TemplateProps & { theme:
         <span className={b.shore} aria-hidden="true" />
         <main className={b.main} data-el="main">
           <HeroStage>
-            {theme.scene(photo, [first.name.charAt(0), second.name.charAt(0)])}
+            {theme.scene(photo, initials)}
             <div className={b.heroText} data-el="hero-text" style={len}>
               <p className={b.kicker}>Kami menikah</p>
               <h2 className={b.oneLine} data-el="names">
@@ -138,7 +140,7 @@ export function Stage({ invitation, guestName, theme }: TemplateProps & { theme:
 
           <footer className={b.footer} data-el="footer">
             <div className={b.footerScene}>
-              {theme.footerArt}
+              {typeof theme.footerArt === "function" ? theme.footerArt(initials) : theme.footerArt}
               <div className={b.footerText} data-el="footer-text">
                 <p>Terima kasih atas doa dan kehadiran Anda</p>
                 {islami ? <p>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh</p> : null}

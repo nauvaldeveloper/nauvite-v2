@@ -1,0 +1,644 @@
+/* Tema Taman Kertas. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #f6f3e7;
+  --bg-2: #e2e6d2;
+  --surface: #fffdf5;
+  --ink: #37422c;
+  --title: #3c4c2b;
+  --soft: #5f6a51;
+  --line: #d3d6bb;
+  --accent: #4f613a;
+  --on-accent: #fbf7e8;
+  --band: #586944;
+  --on-band: #fbf6e6;
+  --gold: #a0772a;
+  --radius: 16px;
+  --side: linear-gradient(#73894f, #6b8049);
+  --text-at: 2.5s;
+  --tail: 96px;
+  --melt: 1px;
+  /* satu satuan adegan: gambarnya 2,7 x 4,8 satuan */
+  --u: calc(var(--ih) / 4.8);
+  /* letak titik nol adegan di dalam gambar */
+  --mid: 50%;
+  /* Selama sampul, bukit depan naik sampai di atas nama tamu, dan rumpun bunganya ikut naik */
+  --rise: max(0px, calc(var(--pt) + var(--ih) * 0.5 + var(--u) * 1.98 - var(--hh) + 190px));
+}
+
+@media (min-width: 620px) {
+  .theme {
+    --fade: 0px;
+    --column-edge: none;
+    --column: linear-gradient(
+      90deg,
+      transparent calc(50% - 300px),
+      rgb(28 40 16 / 9%) calc(50% - 284px),
+      rgb(28 40 16 / 30%) calc(50% - 270.5px),
+      var(--bg) calc(50% - 270px) calc(50% + 270px),
+      rgb(28 40 16 / 30%) calc(50% + 270.5px),
+      rgb(28 40 16 / 9%) calc(50% + 284px),
+      transparent calc(50% + 300px)
+    );
+    /* Di laptop isinya selembar kertas di atas dua lembar hijau yang lebih lebar */
+    --side: linear-gradient(
+      90deg,
+      #56673f calc(50% - 424px),
+      #3f4d2d calc(50% - 404px),
+      #63764a calc(50% - 403px) calc(50% - 356px),
+      #495a35 calc(50% - 336px),
+      #71864f calc(50% - 335px) calc(50% + 335px),
+      #495a35 calc(50% + 336px),
+      #63764a calc(50% + 356px) calc(50% + 403px),
+      #3f4d2d calc(50% + 404px),
+      #56673f calc(50% + 424px)
+    );
+  }
+  .theme [data-el="hero"] {
+    background: linear-gradient(#73894f, #6b8049);
+    box-shadow: 0 0 22px rgb(28 40 16 / 45%);
+  }
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="cover-head"] {
+  top: max(22px, 5.4svh);
+  gap: 3px;
+  color: #fbf6e6;
+}
+
+.theme [data-el="names"] {
+  font-family: var(--display), Georgia, serif;
+  font-weight: 500;
+  color: var(--title);
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"]) [data-el="names"] {
+  color: #fffaec;
+}
+
+.theme [data-el="names"] i {
+  display: inline-block;
+  margin: 0 0.04em;
+  font-family: var(--script), cursive;
+  font-size: 1.06em;
+  line-height: 0.6;
+  color: var(--gold);
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"]) [data-el="names"] i {
+  color: #f3d48c;
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"], [data-el="footer-text"]) [data-el="names"] {
+  font-size: min(52px, calc(var(--hh) * 0.066), calc(var(--cw) * 1.72 / var(--all)));
+  line-height: 1.08;
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"]) {
+  text-shadow: 0 1px 8px rgb(40 56 24 / 55%);
+}
+
+.theme [data-el="hero-text"] {
+  top: max(14px, calc(var(--hh) * 0.04));
+  gap: 1px;
+  color: #fbf6e6;
+}
+
+.theme [data-el="card"] {
+  color: #303d22;
+}
+
+/* ---------- Adegan ---------- */
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.photo {
+  position: absolute;
+  top: calc(var(--mid) - var(--u) * 0.9);
+  left: calc(50% - var(--u) * 0.79);
+  width: calc(var(--u) * 1.58);
+  height: calc(var(--u) * 2.66);
+  overflow: hidden;
+  background: #b9c49f;
+}
+
+.photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.photo > p {
+  color: #fffaf0;
+}
+
+.theme [data-opened="true"] .photo > img {
+  animation: approach 2.9s cubic-bezier(0.25, 0, 0.15, 1) 0.2s backwards;
+}
+
+@keyframes approach {
+  from {
+    transform: scale(1.16);
+  }
+}
+
+.gate {
+  position: absolute;
+  top: calc(var(--mid) - var(--u) * 0.95);
+  left: calc(50% - var(--u) * 0.82);
+  width: calc(var(--u) * 1.64);
+  height: calc(var(--u) * 3);
+  perspective: calc(var(--u) * 7);
+}
+
+.gate img {
+  position: absolute;
+  top: 0;
+  width: calc(var(--u) * 0.84);
+  max-width: none;
+  height: 100%;
+}
+
+.doorLeft {
+  left: 0;
+  --swing: 88deg;
+  transform-origin: 2.400% 50%;
+}
+
+.doorRight {
+  right: 0;
+  --swing: -88deg;
+  transform-origin: 97.600% 50%;
+}
+
+.theme [data-opened="true"] .gate img {
+  animation: swing 2s cubic-bezier(0.5, 0, 0.25, 1) 0.25s both;
+}
+
+@keyframes swing {
+  99% {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+    transform: rotateY(var(--swing));
+  }
+}
+
+/* Lima lembar kertas. Saat dibuka, lembar depan menjauh lebih cepat seperti buku timbul */
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(var(--near));
+  transform-origin: 50% 50%;
+}
+
+@media (min-width: 620px) {
+  .theme .scene > div {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .sheet {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+  }
+}
+
+.sheet1 { --near: 1.07; }
+.sheet2 { --near: 1.05; }
+.sheet3 { --near: 1.032; }
+.sheet4 { --near: 1.015; }
+.sheet5 { --near: 1; }
+
+.theme [data-opened="false"] .sheet {
+  transform: none;
+}
+
+.theme [data-opened="true"] .sheet {
+  animation: part 2.4s cubic-bezier(0.35, 0, 0.15, 1) 0.3s backwards;
+}
+
+@keyframes part {
+  from {
+    transform: none;
+  }
+}
+
+.twig {
+  position: absolute;
+  top: calc(var(--mid) - var(--u) * 1.69);
+  left: calc(50% - var(--u) * 1.42);
+  width: calc(var(--u) * 1.24);
+  max-width: none;
+  height: auto;
+  transform-origin: 18% 40%;
+}
+
+.cluster {
+  position: absolute;
+  top: calc(var(--mid) - var(--u) * 0.08);
+  width: calc(var(--u) * 1.3);
+  max-width: none;
+  height: auto;
+}
+
+.clusterLeft {
+  --lean: 1.8deg;
+  left: calc(50% - var(--u) * 1.51);
+  transform-origin: 30% 92%;
+}
+
+.clusterRight {
+  --lean: -1.8deg;
+  right: calc(50% - var(--u) * 1.51);
+  transform-origin: 70% 92%;
+}
+
+.theme [data-opened="false"] .cluster {
+  transform: translateY(calc(var(--rise) * -0.55));
+}
+
+.theme [data-opened="false"] .hill2 {
+  transform: translateY(calc(var(--rise) * -1));
+}
+
+.theme [data-opened="false"] .ground {
+  transform: translateY(70px);
+}
+
+.theme [data-opened="true"] .ground {
+  animation: surface 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.8s backwards;
+}
+
+@keyframes surface {
+  from {
+    transform: translateY(70px);
+  }
+}
+
+.theme [data-opened="true"] .hill2 {
+  animation: lower 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s backwards;
+}
+
+@keyframes lower {
+  from {
+    transform: translateY(calc(var(--rise) * -1));
+  }
+}
+
+.theme [data-opened="true"] .cluster {
+  animation:
+    settle 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s,
+    breeze 7.5s ease-in-out 2.6s infinite;
+}
+
+.theme [data-opened="true"] .twig {
+  --lean: -2.4deg;
+  animation:
+    lean 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s,
+    breeze 8.5s ease-in-out 2.6s infinite;
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(calc(var(--rise) * -0.55));
+  }
+  50% {
+    transform: rotate(calc(var(--lean) * -2)) scale(1.03);
+  }
+}
+
+@keyframes lean {
+  45% {
+    transform: rotate(calc(var(--lean) * -2)) scale(1.03);
+  }
+}
+
+@keyframes breeze {
+  50% {
+    transform: rotate(var(--lean));
+  }
+}
+
+/* Perbukitan kertas di kaki gambar, menyambung ke kertas tempat isi undangan */
+.hill {
+  position: absolute;
+  right: -200px;
+  left: -200px;
+  height: calc(var(--u) * 2);
+  background-position: 50% 0;
+  background-repeat: repeat-x;
+  background-size: calc(var(--u) * 2.7) auto;
+}
+
+.hill1 {
+  top: calc(var(--mid) + var(--u) * 1.3);
+  background-image: url("/templates/taman-kertas/bukit1.webp");
+}
+
+.hill2 {
+  top: calc(var(--mid) + var(--u) * 1.98);
+  background-image: url("/templates/taman-kertas/bukit2.webp");
+}
+
+/* Badan bukit di bawah gambarnya, terlihat saat bukitnya naik di sampul */
+.hill2::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * 1) 0 0;
+  background: #a6b08b;
+}
+
+.ground {
+  position: absolute;
+  right: 0;
+  bottom: -290px;
+  left: 0;
+  height: 390px;
+  background: url("/templates/taman-kertas/bukit3.webp") 50% 0 / 1002px 390px repeat-x;
+}
+
+/* ---------- Isi ---------- */
+.theme [data-el="main"] :is(h2, h3) {
+  font-weight: 600;
+  color: var(--title);
+}
+
+.garland {
+  width: 216px;
+  height: auto;
+}
+
+/* Foto mempelai di dalam lengkung kertas bertumpuk */
+.theme [data-el="portrait"] {
+  isolation: isolate;
+  width: min(70vw, 276px);
+  padding: 34px 34px 0;
+  margin-bottom: 26px;
+  box-sizing: border-box;
+}
+
+.theme [data-el="portrait-photo"] {
+  aspect-ratio: 1 / 1.34;
+  border-radius: 999px 999px 0 0;
+}
+
+.arch,
+.arch::before,
+.arch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px 999px 0 0;
+  background: #83946a;
+  box-shadow: 0 3px 9px rgb(45 60 28 / 40%);
+}
+
+.arch::before {
+  inset: 12px 12px 0;
+  background: #b4bf98;
+}
+
+.arch::after {
+  inset: 23px 23px 0;
+  background: #f3efdf;
+}
+
+.portraitLeft {
+  position: absolute;
+  bottom: -8%;
+  left: -19%;
+  width: 62%;
+  height: auto;
+}
+
+.portraitRight {
+  position: absolute;
+  right: -5%;
+  bottom: -5%;
+  width: 31%;
+  height: auto;
+}
+
+/* Bagian hijau muda: tepinya guntingan kertas bergelombang */
+.theme [data-part="alt"] {
+  padding-block: 96px 104px;
+  background: #e2e6d2;
+}
+
+.theme [data-part="alt"]::before,
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 65px;
+  background: url("/templates/taman-kertas/tepi-sage.webp") 50% 0 / 540px 65px repeat-x;
+  pointer-events: none;
+}
+
+.theme [data-part="alt"]::before {
+  top: -32px;
+}
+
+.theme [data-part="alt"]::after {
+  bottom: -32px;
+  transform: scaleY(-1);
+}
+
+.theme [data-part="band"] {
+  overflow: visible;
+  z-index: 1;
+  padding-block: 84px 90px;
+  background: #586944;
+}
+
+.cut {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 65px;
+  background: url("/templates/taman-kertas/tepi-tua.webp") 50% 0 / 540px 65px repeat-x;
+}
+
+.cutTop {
+  top: -32px;
+}
+
+.cutBottom {
+  bottom: -32px;
+  transform: scaleY(-1);
+}
+
+.theme [data-part="band"] h2 {
+  color: var(--on-band);
+}
+
+/* Kartu: selembar kertas di atas lembar hijau */
+.theme :is([data-part="event"], [data-part="gift"], [data-part="story"]) {
+  border: 0;
+  box-shadow:
+    0 2px 5px rgb(50 66 32 / 22%),
+    0 12px 26px rgb(50 66 32 / 13%);
+}
+
+.theme [data-part="event"] {
+  overflow: visible;
+  margin-top: 14px;
+  padding: 92px 24px 36px;
+  border-radius: 180px 180px 16px 16px;
+}
+
+.theme [data-part="event"]::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 176px;
+  height: 66px;
+  margin-left: -88px;
+  background: url("/templates/taman-kertas/karangan.webp") 50% 50% / contain no-repeat;
+}
+
+.theme [data-part="event"]::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  border-radius: 190px 190px 24px 24px;
+  background: #b4bf98;
+  box-shadow: 0 3px 10px rgb(50 66 32 / 26%);
+}
+
+.theme #acara {
+  isolation: isolate;
+}
+
+.theme [data-part="gift"] {
+  padding: 34px 24px 32px;
+  outline: 1px solid #b4bf98;
+  outline-offset: -9px;
+}
+
+.theme [data-part="shot"] {
+  box-sizing: border-box;
+  border: 6px solid #fffdf5;
+  border-radius: 8px;
+  box-shadow: 0 3px 11px rgb(50 66 32 / 24%);
+}
+
+/* ---------- Penutup ---------- */
+.theme [data-el="footer"] {
+  background: #c7cdaf;
+}
+
+.theme [data-el="footer"] > div:first-child {
+  height: 800px;
+  background: #6f8450;
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 112px;
+  color: #fbf6e6;
+}
+
+.theme [data-el="footer-text"] [data-el="names"] {
+  color: #fffaec;
+}
+
+.theme [data-el="footer-text"] [data-el="names"] i {
+  color: #f3d48c;
+}
+
+.footerArt {
+  --u: 148px;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.footerCut {
+  position: absolute;
+  top: -32px;
+  right: 0;
+  left: 0;
+  height: 65px;
+  transform: scaleY(-1);
+  background: url("/templates/taman-kertas/tepi-sage.webp") 50% 0 / 540px 65px repeat-x;
+}
+
+.footerGate {
+  position: absolute;
+  top: 326px;
+  left: 50%;
+  width: calc(var(--u) * 1.6);
+  height: calc(var(--u) * 2.95);
+  margin-left: calc(var(--u) * -0.8);
+}
+
+.footerGate > span,
+.footerGate > span::before {
+  content: "";
+  position: absolute;
+  inset: -24px -24px 0;
+  border-radius: 999px 999px 0 0;
+  background: #98a67c;
+  box-shadow: 0 4px 12px rgb(30 44 16 / 42%);
+}
+
+.footerGate > span::before {
+  inset: 12px 12px 0;
+  background: #e6e4cf;
+}
+
+.footerGate img {
+  position: absolute;
+  top: calc(var(--u) * -0.03);
+  width: calc(var(--u) * 0.84);
+  max-width: none;
+  height: auto;
+}
+
+.footerGate img:nth-of-type(1) {
+  left: calc(var(--u) * -0.02);
+}
+
+.footerGate img:nth-of-type(2) {
+  right: calc(var(--u) * -0.02);
+}
+
+.footerFlower {
+  position: absolute;
+  bottom: 62px;
+  width: calc(var(--u) * 1.3);
+  height: auto;
+}
+
+.footerLeft {
+  left: -34px;
+}
+
+.footerRight {
+  right: -34px;
+}
+
+.footerHill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 132px;
+  background: url("/templates/taman-kertas/bukit1.webp") 50% 0 / 800px auto repeat-x;
+}
+
+.theme[data-moving="false"] [data-opened="true"] :is(.cluster, .twig) {
+  animation: lean 2.2s ease 0.4s;
+}

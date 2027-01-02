@@ -81,11 +81,12 @@
     right: 0;
     left: 0;
     z-index: -1;
-    background: var(--soft);
+    /* --column: tema yang ingin kolom isinya bertepi tegas memberi latarnya sendiri */
+    background: var(--column, var(--soft));
   }
   .shore {
-    top: calc(var(--hh) * 0.72);
-    height: calc(var(--hh) * 0.28 + var(--tail));
+    top: calc(var(--hh) * var(--shore, 0.72));
+    height: calc(var(--hh) * (1 - var(--shore, 0.72)) + var(--tail));
     -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / 50%) 55%, #000);
     mask-image: linear-gradient(transparent, rgb(0 0 0 / 50%) 55%, #000);
   }
@@ -108,7 +109,7 @@
     right: 0;
     bottom: 0;
     left: 0;
-    background: linear-gradient(90deg, var(--bg), transparent 30px calc(100% - 30px), var(--bg));
+    background: var(--column-edge, linear-gradient(90deg, var(--bg), transparent 30px calc(100% - 30px), var(--bg)));
     pointer-events: none;
   }
   .main {

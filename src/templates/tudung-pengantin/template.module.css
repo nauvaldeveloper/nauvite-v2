@@ -1,0 +1,462 @@
+/* Tema Tudung Pengantin. Kerangkanya di ../panggung, gaya isi di ../acara/base.module.css. */
+.theme {
+  --bg: #f7f0e9;
+  --bg-2: #efe4da;
+  --surface: #fffcf8;
+  --ink: #4b3b34;
+  --title: #5d443a;
+  --soft: #7a665c;
+  --line: #dfcdbf;
+  --accent: #74564a;
+  --on-accent: #fff8f0;
+  --band: #8a6f63;
+  --on-band: #fff6ec;
+  --gold: #a47b35;
+  --radius: 14px;
+  --side: url("/templates/tudung-pengantin/samping.webp");
+  --text-at: 1.9s;
+  --tail: 96px;
+  --melt: 126px;
+  /* satu satuan adegan: lubang bingkainya selebar 1,6 dan setinggi 2,37 satuan */
+  --u: min(calc(var(--cw) * 0.43), calc((var(--hh) - 162px) / 2.9));
+  /* letak titik nol adegan */
+  --top: max(152px, calc(var(--hh) * 0.262));
+  --zero: calc(var(--top) + var(--u) * 1.02);
+  --head: max(28px, calc(var(--hh) * 0.09));
+  --small: 1;
+}
+
+/* Sampul butuh tempat untuk nama tamu dan tombol, jadi di layar pendek bingkainya dikecilkan dulu */
+@media (max-height: 860px) {
+  .theme {
+    --small: 0.8;
+  }
+}
+
+@media (max-height: 740px) {
+  .theme {
+    --small: 0.65;
+  }
+}
+
+@media (max-height: 700px) {
+  .theme {
+    --head: calc(var(--hh) * 0.045);
+  }
+}
+
+/* Ukuran pasnya: tudung setinggi 3,1 satuan mengisi ruang sampai tepat di atas nama tamu */
+@supports (scale: tan(atan2(1px, 2px))) {
+  .theme {
+    --small: min(1, tan(atan2(var(--hh) - 168px - var(--top), var(--u) * 3.1)));
+  }
+}
+
+@media (min-width: 620px) {
+  .theme {
+    --fade: 40px;
+    --shore: 1;
+    --column-edge: none;
+    --column: linear-gradient(
+      90deg,
+      transparent calc(50% - 300px),
+      rgb(60 38 28 / 9%) calc(50% - 284px),
+      rgb(60 38 28 / 30%) calc(50% - 270.5px),
+      var(--bg) calc(50% - 270px) calc(50% + 270px),
+      rgb(60 38 28 / 30%) calc(50% + 270.5px),
+      rgb(60 38 28 / 9%) calc(50% + 284px),
+      transparent calc(50% + 300px)
+    );
+  }
+}
+
+/* ---------- Tulisan ---------- */
+.theme [data-el="cover-head"] {
+  top: var(--head);
+  gap: 6px;
+  color: #fff6ec;
+}
+
+.theme [data-el="names"] {
+  font-family: var(--display), Georgia, serif;
+  color: var(--title);
+}
+
+.theme :is([data-el="cover"], [data-el="hero-text"], [data-el="footer-text"]) [data-el="names"] {
+  color: #fffaf3;
+}
+
+.theme [data-el="names"] i {
+  display: inline-block;
+  margin: 0 0.04em;
+  font-family: var(--script), cursive;
+  font-size: 1.12em;
+  line-height: 0.6;
+  color: #f3d3ae;
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"], [data-el="footer-text"]) [data-el="names"] {
+  font-size: min(48px, calc(var(--hh) * 0.068), calc(var(--cw) * 1.56 / var(--all)));
+  line-height: 1.16;
+}
+
+.theme :is([data-el="cover-head"], [data-el="hero-text"], [data-el="card"], [data-el="footer-text"]) {
+  color: #fff6ec;
+  text-shadow: 0 1px 10px rgb(60 38 28 / 55%);
+}
+
+.theme [data-el="hero-text"] {
+  top: max(18px, calc(var(--hh) * 0.055));
+}
+
+.theme [data-el="card"] button {
+  color: #5d443a;
+  text-shadow: none;
+  background: #fff6ec;
+  box-shadow: 0 6px 20px rgb(50 30 20 / 26%);
+}
+
+/* ---------- Adegan ---------- */
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.cloth {
+  height: calc(var(--ih) * 1.3725);
+}
+
+@media (min-width: 620px) {
+  .scene .cloth {
+    display: none;
+  }
+}
+
+.rig {
+  position: absolute;
+  top: var(--zero);
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 calc(var(--u) * -1.02);
+}
+
+.theme [data-opened="false"] .rig {
+  transform: scale(var(--small));
+}
+
+.theme [data-opened="true"] .rig {
+  animation: nearer 2s cubic-bezier(0.4, 0, 0.15, 1) 0.2s backwards;
+}
+
+@keyframes nearer {
+  from {
+    transform: scale(var(--small));
+  }
+}
+
+.photo {
+  position: absolute;
+  top: calc(var(--u) * -0.7);
+  left: calc(var(--u) * -0.8);
+  width: calc(var(--u) * 1.6);
+  height: calc(var(--u) * 2.37);
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 33.760% 33.760% 0 0;
+  background: #6d554b;
+}
+
+.photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.photo > p {
+  color: #fbe9d4;
+}
+
+.theme [data-opened="true"] .photo > img {
+  animation: focus 2.6s cubic-bezier(0.3, 0, 0.2, 1) 0.2s backwards;
+}
+
+@keyframes focus {
+  from {
+    transform: scale(1.07);
+  }
+}
+
+.frame {
+  position: absolute;
+  top: calc(var(--u) * -0.94);
+  left: calc(var(--u) * -1.05);
+  width: calc(var(--u) * 2.1);
+  max-width: none;
+  height: calc(var(--u) * 2.85);
+}
+
+.veil {
+  position: absolute;
+  top: calc(var(--u) * -1.05);
+  left: calc(var(--u) * -1.35);
+  width: calc(var(--u) * 2.7);
+  height: calc(var(--u) * 3.1);
+}
+
+.veil > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.veil[data-live="true"] img,
+.veil[data-live="false"] canvas {
+  visibility: hidden;
+}
+
+.veilShut,
+.veilOpen {
+  transition: opacity 1.4s ease;
+}
+
+.theme [data-opened="false"] .veilOpen,
+.theme [data-opened="true"] .veilShut {
+  opacity: 0;
+}
+
+.crown {
+  position: absolute;
+  top: calc(var(--u) * -1.15);
+  left: calc(var(--u) * -0.57);
+  width: calc(var(--u) * 1.14);
+  max-width: none;
+  height: auto;
+}
+
+/* Bunga di kedua sudut bawah, masuk setelah tudungnya tersingkap */
+.corner {
+  position: absolute;
+  bottom: calc(var(--tail) * 0.12);
+  width: min(calc(var(--cw) * 0.47), calc(var(--hh) * 0.215));
+  height: auto;
+}
+
+.left {
+  --off: -40%;
+  left: calc(50% - var(--cw) * 0.5 - 6%);
+  transform-origin: 0 60%;
+}
+
+.right {
+  --off: 40%;
+  right: calc(50% - var(--cw) * 0.5 - 6%);
+  transform-origin: 100% 60%;
+}
+
+.theme [data-opened="false"] .corner {
+  transform: translateX(var(--off));
+}
+
+.theme [data-opened="true"] .corner {
+  animation:
+    enter 1.7s cubic-bezier(0.3, 0, 0.15, 1) 1.3s backwards,
+    nod 8s ease-in-out 3s infinite;
+}
+
+@keyframes enter {
+  from {
+    transform: translateX(var(--off));
+  }
+}
+
+@keyframes nod {
+  50% {
+    transform: rotate(1.3deg);
+  }
+}
+
+/* ---------- Isi ---------- */
+.theme [data-el="main"] :is(h2, h3) {
+  color: var(--title);
+}
+
+.mark {
+  width: 158px;
+  height: auto;
+}
+
+.theme [data-el="portrait"] {
+  --p: min(76vw, 300px);
+  width: var(--p);
+  aspect-ratio: 1 / 1.35;
+  margin: 24px 0 26px;
+}
+
+.theme [data-el="portrait-photo"] {
+  position: absolute;
+  top: 5.500%;
+  left: 13%;
+  width: 74%;
+  height: 81.200%;
+  border-radius: 50% 50% 0 0 / 33.760% 33.760% 0 0;
+}
+
+.portraitFrame {
+  position: absolute;
+  top: -3%;
+  left: 1.440%;
+  width: 97.125%;
+  height: auto;
+}
+
+.portraitVeil {
+  position: absolute;
+  top: -6.800%;
+  left: -12.440%;
+  width: 124.875%;
+  max-width: none;
+  height: auto;
+}
+
+.portraitCrown {
+  position: absolute;
+  top: -10%;
+  left: 23%;
+  width: 54%;
+  height: auto;
+}
+
+.theme [data-part="alt"] {
+  isolation: isolate;
+  padding-block: 84px 92px;
+  background: linear-gradient(var(--bg), var(--bg-2) 130px calc(100% - 130px), var(--bg));
+}
+
+/* Lipatan kain tipis di latar. Pakai gambar kecil yang diulang: gradasi berulang atau mask seluas ini membuat gulir tersendat di HP */
+.theme [data-part="alt"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--bg), transparent 170px calc(100% - 170px), var(--bg)),
+    url("/templates/tudung-pengantin/lipatan.webp") 50% 0 / 540px 8px;
+}
+
+/* Kartu dengan renda mutiara di tepi atasnya */
+.theme :is([data-part="event"], [data-part="gift"]) {
+  border-color: transparent;
+  box-shadow: 0 12px 30px rgb(90 62 48 / 14%);
+}
+
+.theme [data-part="event"] {
+  border-radius: 190px 190px 14px 14px;
+  padding: 104px 26px 38px;
+  outline: 1px solid #cda45f;
+  outline-offset: -9px;
+}
+
+.theme [data-part="event"]::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 136px;
+  height: 80px;
+  margin-left: -68px;
+  background: url("/templates/tudung-pengantin/mahkota.webp") 50% 50% / contain no-repeat;
+}
+
+.theme [data-part="gift"] {
+  padding: 34px 24px 32px;
+  outline: 1px solid #cda45f;
+  outline-offset: -9px;
+}
+
+.theme [data-part="shot"] {
+  box-sizing: border-box;
+  border: 6px solid #fffdf9;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgb(90 62 48 / 18%);
+}
+
+/* Hitung mundur di atas satin yang sama dengan sampul, tepinya deretan mutiara */
+.theme [data-part="band"] {
+  padding-block: 74px 80px;
+  background: linear-gradient(rgb(60 38 28 / 20%), transparent 26px calc(100% - 26px), rgb(60 38 28 / 20%)), url("/templates/tudung-pengantin/samping.webp") 40% 40% / cover;
+}
+
+.theme [data-part="band"]::before,
+.theme [data-part="band"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 11px;
+  background: radial-gradient(circle at 38% 34%, #fff 0 12%, #f1e7dc 34%, #c8b5a6 62%, #96806f 66%, transparent 70%) 50% 0 / 11px 11px repeat-x;
+}
+
+.theme [data-part="band"]::before {
+  top: 9px;
+}
+
+.theme [data-part="band"]::after {
+  bottom: 9px;
+}
+
+.theme [data-part="band"] h2 {
+  color: var(--on-band);
+}
+
+/* ---------- Penutup ---------- */
+.footerArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 150px calc(100% - 110px), transparent);
+  mask-image: linear-gradient(transparent, #000 150px calc(100% - 110px), transparent);
+}
+
+.footerArt > div:first-child {
+  top: -160px;
+}
+
+.theme .footerArt > div:first-child {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.footerVeil {
+  --u: min(36vw, 148px);
+  position: absolute;
+  top: calc(322px + var(--u) * 1.05);
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.footerVeil > img:first-child {
+  position: absolute;
+  top: calc(var(--u) * -1.05);
+  left: calc(var(--u) * -1.35);
+  width: calc(var(--u) * 2.7);
+  max-width: none;
+  height: auto;
+}
+
+.theme [data-el="footer"] > div:first-child {
+  height: 820px;
+}
+
+.theme [data-el="footer-text"] {
+  padding-top: 148px;
+}
+
+.theme[data-moving="false"] [data-opened="true"] .corner {
+  animation: enter 1.7s ease 1.3s backwards;
+}
